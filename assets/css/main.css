@@ -717,6 +717,8 @@ button { background: none; border: none; cursor: pointer; }
 .omm-leads a:hover { color: var(--cyan); }
 .leads-kicker { font-family: var(--font-mono); font-size: 0.71rem; font-weight: 700; text-transform: uppercase; color: var(--ink-3); display: block; margin-bottom: 0.25rem; }
 .leads-line { display: block; }
+.leads-row { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.32rem; }
+.leads-amp { color: var(--ink-3); }
 
 .orbital-system {
   position: relative; width: 100%; max-width: 440px; aspect-ratio: 1 / 1; margin: 0 auto;
