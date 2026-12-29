@@ -749,13 +749,14 @@ button { background: none; border: none; cursor: pointer; }
 .about-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 1.5rem; align-items: stretch; margin-bottom: 1.4rem; }
 .portrait-glass { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
 .portrait-lens {
-  position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3.9;
+  position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 1 / 1;
   border: 2px solid transparent;
   background-image: linear-gradient(var(--bg-2), var(--bg-2)), conic-gradient(from var(--border-angle) in oklch, var(--cyan), var(--purple), var(--green), var(--cyan));
   background-origin: border-box; background-clip: padding-box, border-box;
   animation: spin-conic 8s linear infinite;
 }
-.portrait-lens img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+.portrait-lens picture { display: block; width: 100%; height: 100%; }
+.portrait-lens img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .portrait-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); }
 
 .bio-glass { padding: clamp(1.6rem, 3vw, 2.5rem); display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
