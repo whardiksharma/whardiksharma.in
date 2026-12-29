@@ -818,7 +818,7 @@ button { background: none; border: none; cursor: pointer; }
 }
 .sp-meta { min-width: 0; flex: 1; }
 .sp-meta small { display: block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
-.sp-meta strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--ink); overflow-wrap: anywhere; }
+.sp-meta strong { display: block; font-family: var(--font-display); font-size: 1rem; color: var(--cyan); overflow-wrap: anywhere; }
 .sp-arr { font-family: var(--font-mono); font-size: 0.95rem; color: var(--ink-3); transition: color 0.2s ease, transform 0.2s ease; }
 .sp-card:hover .sp-arr { color: var(--cyan); transform: translate(2px, -2px); }
 
