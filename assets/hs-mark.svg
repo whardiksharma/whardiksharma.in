@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="HS Monogram">
+  <defs>
+    <linearGradient id="hs-cyan" x1="20" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="hs-steel" x1="8" y1="8" x2="60" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F254A"/>
+      <stop offset="100%" stop-color="#061224"/>
+    </linearGradient>
+  </defs>
+  <!-- H Stem & Crossbar with top-right circuit trace -->
+  <path d="M12 14L24 14L24 52L46 52L46 28L66 8L96 8" stroke="url(#hs-steel)" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M18 14L18 100" stroke="url(#hs-steel)" stroke-width="11" stroke-linecap="square"/>
+  <path d="M46 52L46 100" stroke="url(#hs-steel)" stroke-width="11" stroke-linecap="square"/>
+  <path d="M46 30L66 10L95 10" stroke="url(#hs-cyan)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="101" cy="10" r="7" fill="#061224" stroke="#38BDF8" stroke-width="4"/>
+  <!-- Geometric chamfered S with bottom-left circuit trace -->
+  <path d="M108 32L76 32L66 42L66 56L76 66L96 66L106 76L106 88L96 98L54 98L38 111L24 111" stroke="url(#hs-cyan)" stroke-width="10.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="18" cy="111" r="7" fill="#061224" stroke="#38BDF8" stroke-width="4"/>
+</svg>

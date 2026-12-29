@@ -1,1562 +1,744 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hardik Sharma — Assistant Developer & Product R&D Lead</title>
-    <meta name="description" content="Hardik Sharma is an Assistant Developer and Product R&D Lead at OmmNoMi, specializing in AppSheet, Google Workspace, Frappe Ecosystem, and enterprise workflow automation.">
-    
-    <!-- Favicon tags -->
-    <link rel="shortcut icon" href="./favicon.ico?v=10" type="image/x-icon">
-    <link rel="icon" href="./favicon.ico?v=10" type="image/x-icon">
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png?v=10">
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon.png?v=10">
-    <link rel="apple-touch-icon" href="./assets/favicon.png?v=10">
-
-    <!-- Google Fonts: Google Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* GOOGLE MATERIAL DESIGN 3 (MATERIAL YOU) DESIGN TOKENS */
-        :root {
-            --md-sys-color-primary: #0b57d0;              /* Google Blue */
-            --md-sys-color-on-primary: #ffffff;
-            --md-sys-color-primary-container: #d3e3fd;    /* Soft Google Blue Container */
-            --md-sys-color-on-primary-container: #041e49;
-            --md-sys-color-secondary: #00639b;
-            --md-sys-color-secondary-container: #c2e7ff;
-            --md-sys-color-surface: #f8fafc;
-            --md-sys-color-surface-container-low: #f0f4f9;
-            --md-sys-color-surface-container: #e9eef6;
-            --md-sys-color-surface-container-high: #e1e8f5;
-            --md-sys-color-surface-bright: #ffffff;
-            --md-sys-color-outline: #c4c7c5;
-            --md-sys-color-outline-variant: #e0e3e1;
-            --md-sys-color-text: #1f1f1f;
-            --md-sys-color-text-variant: #444746;
-            
-            --md-shape-corner-small: 8px;
-            --md-shape-corner-medium: 16px;
-            --md-shape-corner-large: 24px;
-            --md-shape-corner-extra-large: 28px;
-            --md-shape-corner-full: 9999px;
-            
-            --font-sans: 'Google Sans', 'Inter', system-ui, -apple-system, sans-serif;
-            --font-heading: 'Google Sans', 'Space Grotesk', system-ui, sans-serif;
-        }
-
-        html, body {
-            overflow-x: hidden;
-            width: 100%;
-            position: relative;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--md-sys-color-surface-container-low);
-            color: var(--md-sys-color-text);
-            font-family: var(--font-sans);
-            line-height: 1.6;
-            font-size: 1rem;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* WCAG 2.1 AA Keyboard Focus Rings */
-        :focus-visible {
-            outline: 3px solid var(--md-sys-color-primary) !important;
-            outline-offset: 3px !important;
-        }
-
-        /* Skip Link for Accessibility */
-        .skip-link {
-            position: absolute;
-            top: -100px;
-            left: 1rem;
-            background: var(--md-sys-color-primary);
-            color: #ffffff;
-            padding: 0.75rem 1.25rem;
-            border-radius: var(--md-shape-corner-small);
-            z-index: 1000;
-            font-weight: 700;
-            text-decoration: none;
-            transition: top 0.2s ease;
-        }
-
-        .skip-link:focus {
-            top: 1rem;
-        }
-
-        /* Ambient Background Blur Blobs */
-        .bg-anims {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .glowing-blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.3;
-        }
-
-        .blob-1 {
-            top: -5%;
-            right: -5%;
-            width: 550px;
-            height: 550px;
-            background: radial-gradient(circle, rgba(11, 87, 208, 0.25) 0%, rgba(11, 87, 208, 0) 70%);
-        }
-
-        .blob-2 {
-            top: 35%;
-            left: -8%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(194, 231, 255, 0.4) 0%, rgba(194, 231, 255, 0) 70%);
-        }
-
-        /* Layout Container */
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        /* GOOGLE MATERIAL 3 HEADER NAVIGATION */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            background: rgba(240, 244, 249, 0.92);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--md-sys-color-outline-variant);
-        }
-
-        .nav-wrapper {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 72px;
-        }
-
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 40px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-        }
-
-        /* Material 3 Pill Nav Links */
-        nav {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        nav a {
-            color: var(--md-sys-color-text-variant);
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-            padding: 0 1.2rem;
-            border-radius: var(--md-shape-corner-full);
-            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
-        }
-
-        nav a:hover, nav a:focus {
-            background: var(--md-sys-color-surface-container);
-            color: var(--md-sys-color-primary);
-        }
-
-        .nav-card-studio {
-            color: var(--md-sys-color-primary) !important;
-            font-weight: 700 !important;
-            background: var(--md-sys-color-primary-container) !important;
-        }
-
-        .btn-md-cta {
-            background: var(--md-sys-color-primary);
-            color: var(--md-sys-color-on-primary) !important;
-            padding: 0 1.5rem !important;
-            border-radius: var(--md-shape-corner-full);
-            font-size: 0.92rem;
-            font-weight: 700;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
-            transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-        }
-
-        .btn-md-cta:hover {
-            box-shadow: 0 4px 12px rgba(11, 87, 208, 0.28);
-            transform: translateY(-1px);
-        }
-
-        /* Material 3 Mobile Hamburger Circle Button */
-        .mobile-menu-toggle {
-            display: none;
-            background: var(--md-sys-color-surface-container);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-full);
-            width: 44px;
-            height: 44px;
-            cursor: pointer;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .hamburger-bar {
-            width: 20px;
-            height: 2px;
-            background-color: var(--md-sys-color-text);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-
-        .mobile-menu-toggle[aria-expanded="true"] .hamburger-bar:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
-        .mobile-menu-toggle[aria-expanded="true"] .hamburger-bar:nth-child(2) {
-            opacity: 0;
-        }
-        .mobile-menu-toggle[aria-expanded="true"] .hamburger-bar:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        /* Material 3 Marquee Chip Ticker */
-        .crawler-wrapper {
-            margin-top: 72px;
-            background: var(--md-sys-color-surface-container);
-            border-bottom: 1px solid var(--md-sys-color-outline-variant);
-            overflow: hidden;
-            white-space: nowrap;
-            padding: 0.75rem 0;
-            display: flex;
-        }
-
-        .crawler {
-            display: inline-flex;
-            align-items: center;
-            animation: marquee 28s linear infinite;
-        }
-
-        .ticker-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: var(--font-heading);
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--md-sys-color-text);
-            padding: 0.4rem 1.2rem;
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-full);
-            margin: 0 0.5rem;
-        }
-
-        .ticker-item img {
-            width: 24px;
-            height: 24px;
-            object-fit: contain;
-        }
-
-        @keyframes marquee {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-50%, 0, 0); }
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 4.5rem 0 3.5rem 0;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .badge-hero {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.4rem 1.1rem;
-            background: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-on-primary-container);
-            border-radius: var(--md-shape-corner-full);
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-bottom: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .badge-hero::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--md-sys-color-primary);
-        }
-
-        .hero h1 {
-            font-family: var(--font-heading);
-            font-size: clamp(2.3rem, 5.5vw, 3.6rem);
-            font-weight: 700;
-            line-height: 1.15;
-            margin-bottom: 1rem;
-            letter-spacing: -0.02em;
-            color: var(--md-sys-color-text);
-        }
-
-        .hero h1 span {
-            color: var(--md-sys-color-primary);
-        }
-
-        .hero h2 {
-            font-size: clamp(1.2rem, 2.8vw, 1.5rem);
-            color: var(--md-sys-color-text-variant);
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero p {
-            font-size: clamp(0.98rem, 1.8vw, 1.05rem);
-            color: var(--md-sys-color-text-variant);
-            margin-bottom: 2.2rem;
-            max-width: 580px;
-            line-height: 1.7;
-        }
-
-        .hero-ctas {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-md-tonal {
-            background: var(--md-sys-color-surface-container);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            color: var(--md-sys-color-on-primary-container);
-            padding: 0.65rem 1.4rem;
-            border-radius: var(--md-shape-corner-full);
-            text-decoration: none;
-            font-size: 0.92rem;
-            font-weight: 600;
-            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
-            min-height: 44px;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .btn-md-tonal:hover {
-            background: var(--md-sys-color-primary-container);
-            color: var(--md-sys-color-primary);
-        }
-
-        /* Material 3 Core Dashboard Card */
-        .hero-card-wrapper {
-            position: relative;
-            display: flex;
-            justify-content: center;
-        }
-
-        .hero-core-card {
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-extra-large);
-            padding: 2rem;
-            width: 100%;
-            max-width: 440px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid var(--md-sys-color-outline-variant);
-            margin-bottom: 1.2rem;
-        }
-
-        .card-header-title {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.05rem;
-        }
-
-        .status-indicator {
-            width: 10px;
-            height: 10px;
-            background-color: #146c2e;
-            border-radius: 50%;
-        }
-
-        .live-pill {
-            background: #c6edd5;
-            color: #0a3818;
-            padding: 0.3rem 0.8rem;
-            border-radius: var(--md-shape-corner-full);
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .core-metric-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-        }
-
-        .metric-row {
-            background: var(--md-sys-color-surface-container-low);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-medium);
-            padding: 0.9rem 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .metric-row img {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-        }
-
-        .metric-details h4 {
-            font-size: 0.92rem;
-            font-weight: 700;
-        }
-
-        .metric-details p {
-            font-size: 0.8rem;
-            color: var(--md-sys-color-text-variant);
-        }
-
-        .metric-tag {
-            font-weight: 700;
-            font-size: 0.98rem;
-            color: var(--md-sys-color-primary);
-        }
-
-        /* Material Sections */
-        section {
-            padding: 4.5rem 0;
-            border-top: 1px solid var(--md-sys-color-outline-variant);
-        }
-
-        .section-header {
-            margin-bottom: 3rem;
-        }
-
-        .section-header h2 {
-            font-family: var(--font-heading);
-            font-size: clamp(1.8rem, 3.8vw, 2.4rem);
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-
-        .section-header p {
-            color: var(--md-sys-color-text-variant);
-            font-size: 1.05rem;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.8fr;
-            gap: 3rem;
-        }
-
-        .stats-panel {
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-large);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .stat-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2rem;
-        }
-
-        .stat-label {
-            font-size: 0.78rem;
-            color: var(--md-sys-color-primary);
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-        }
-
-        .stat-value {
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-
-        .bio-text p {
-            color: var(--md-sys-color-text-variant);
-            font-size: 1.05rem;
-            line-height: 1.75;
-            margin-bottom: 1.2rem;
-        }
-
-        /* Tech Stack Bar */
-        .tech-brands-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 1.2rem;
-            padding: 2rem;
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-large);
-            margin-bottom: 3.5rem;
-        }
-
-        .brand-pill {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.65rem 1.3rem;
-            background: var(--md-sys-color-surface-container-low);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-full);
-            font-weight: 700;
-            font-size: 0.92rem;
-            min-height: 44px;
-        }
-
-        .brand-pill img {
-            width: 26px;
-            height: 26px;
-            object-fit: contain;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.4rem;
-        }
-
-        .skill-card {
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-large);
-            padding: 1.8rem;
-            transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
-        }
-
-        .skill-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-            border-color: var(--md-sys-color-primary);
-        }
-
-        .skill-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: var(--md-shape-corner-medium);
-            background: var(--md-sys-color-primary-container);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.2rem;
-        }
-
-        .skill-icon img {
-            width: 28px;
-            height: 28px;
-            object-fit: contain;
-        }
-
-        .skill-card h3 {
-            font-family: var(--font-heading);
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .skill-card p {
-            font-size: 0.92rem;
-            color: var(--md-sys-color-text-variant);
-            line-height: 1.6;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 3rem;
-        }
-
-        .project-card {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-extra-large);
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-        }
-
-        .project-image-box {
-            padding: 2.5rem;
-            background: var(--md-sys-color-surface-container-low);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-right: 1px solid var(--md-sys-color-outline-variant);
-        }
-
-        .project-graphic {
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-medium);
-            padding: 1.8rem;
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .project-graphic-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--md-sys-color-outline-variant);
-            padding-bottom: 0.75rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .graphic-stat-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-            font-size: 0.88rem;
-            padding: 0.45rem 0;
-        }
-
-        .graphic-stat-row span:first-child {
-            color: var(--md-sys-color-text-variant);
-            flex-shrink: 0;
-            min-width: 80px;
-        }
-
-        .graphic-stat-row span:last-child {
-            font-weight: 700;
-            color: var(--md-sys-color-primary);
-            text-align: right;
-            word-break: break-word;
-        }
-
-        .project-info {
-            padding: 2.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .project-tag {
-            font-size: 0.78rem;
-            color: var(--md-sys-color-primary);
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-info h3 {
-            font-family: var(--font-heading);
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 0.8rem;
-        }
-
-        .project-info p {
-            color: var(--md-sys-color-text-variant);
-            font-size: 0.98rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-highlights {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
-
-        .highlight-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 0.92rem;
-            font-weight: 500;
-        }
-
-        .highlight-item svg {
-            color: var(--md-sys-color-primary);
-            flex-shrink: 0;
-        }
-
-        /* GOOGLE MATERIAL 3 EXPRESSIVE CONTACT CARDS (MOBILE REDESIGN) */
-        .contact-box {
-            background: var(--md-sys-color-surface-bright);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            border-radius: var(--md-shape-corner-extra-large);
-            padding: 3.5rem 2rem;
-            text-align: center;
-            max-width: 860px;
-            margin: 0 auto;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-        }
-
-        .contact-box h3 {
-            font-family: var(--font-heading);
-            font-size: clamp(1.8rem, 4vw, 2.2rem);
-            font-weight: 700;
-            margin-bottom: 0.6rem;
-        }
-
-        .contact-box p {
-            color: var(--md-sys-color-text-variant);
-            margin-bottom: 2.2rem;
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
-            font-size: 1.02rem;
-        }
-
-        /* Material 3 Expressive Tonal Grid */
-        .m3-social-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.2rem;
-            margin-bottom: 2.2rem;
-        }
-
-        .m3-social-card {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.2rem 1.4rem;
-            border-radius: var(--md-shape-corner-large);
-            text-decoration: none;
-            color: var(--md-sys-color-text);
-            font-weight: 700;
-            font-size: 0.98rem;
-            transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
-            border: 1px solid var(--md-sys-color-outline-variant);
-            min-height: 64px;
-        }
-
-        .m3-social-card .icon-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--md-shape-corner-medium);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            transition: transform 0.2s ease;
-        }
-
-        .m3-social-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-        }
-
-        .m3-social-card:hover .icon-avatar {
-            transform: scale(1.1);
-        }
-
-        /* Custom Material Brand Tonal Themes */
-        .card-linkedin {
-            background: #f0f4fe;
-            border-color: #d0e1fd;
-        }
-        .card-linkedin .icon-avatar {
-            background: #0a66c2;
-            color: #ffffff;
-        }
-
-        .card-github {
-            background: #f4f6f8;
-            border-color: #dcdfe4;
-        }
-        .card-github .icon-avatar {
-            background: #24292e;
-            color: #ffffff;
-        }
-
-        .card-x {
-            background: #f8fafc;
-            border-color: #e2e8f0;
-        }
-        .card-x .icon-avatar {
-            background: #0f172a;
-            color: #ffffff;
-        }
-
-        .card-email {
-            background: #fdf2f2;
-            border-color: #f8d7da;
-        }
-        .card-email .icon-avatar {
-            background: #ea4335;
-            color: #ffffff;
-        }
-
-        .m3-card-text {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .m3-card-title {
-            font-size: 1rem;
-            font-weight: 700;
-        }
-
-        .m3-card-sub {
-            font-size: 0.78rem;
-            color: var(--md-sys-color-text-variant);
-            font-weight: 500;
-        }
-
-        .location-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.6rem 1.4rem;
-            background: var(--md-sys-color-surface-container);
-            border-radius: var(--md-shape-corner-full);
-            color: var(--md-sys-color-text-variant);
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        /* Footer */
-        footer {
-            padding: 3.5rem 0 2.5rem 0;
-            background: var(--md-sys-color-surface-bright);
-            border-top: 1px solid var(--md-sys-color-outline-variant);
-            font-size: 0.9rem;
-            color: var(--md-sys-color-text-variant);
-        }
-
-        .footer-wrapper {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-
-        .footer-logo img {
-            height: 36px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        /* Scroll Reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: all 0.7s cubic-bezier(0.2, 0, 0, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* MOBILE RESPONSIVE MEDIA QUERIES (320px - 768px) */
-        @media (max-width: 900px) {
-            .hero {
-                grid-template-columns: 1fr;
-                padding: 3rem 0 2rem 0;
-                gap: 2.5rem;
-            }
-
-            .project-card {
-                grid-template-columns: 1fr;
-            }
-
-            .project-image-box {
-                border-right: none;
-                border-bottom: 1px solid var(--md-sys-color-outline-variant);
-                padding: 1.25rem;
-                background: var(--md-sys-color-surface-container-low);
-            }
-
-            .project-graphic {
-                max-width: 100%;
-                padding: 1.25rem;
-                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .mobile-menu-toggle {
-                display: flex;
-            }
-
-            nav#primary-nav {
-                position: fixed;
-                top: 72px;
-                left: 0;
-                right: 0;
-                background: rgba(240, 244, 249, 0.98);
-                backdrop-filter: blur(20px);
-                flex-direction: column;
-                padding: 1.5rem;
-                gap: 0.8rem;
-                border-bottom: 1px solid var(--md-sys-color-outline-variant);
-                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-                transform: translateY(-120%);
-                opacity: 0;
-                visibility: hidden;
-                transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
-            }
-
-            nav#primary-nav.active {
-                transform: translateY(0);
-                opacity: 1;
-                visibility: visible;
-            }
-
-            nav a {
-                width: 100%;
-                justify-content: center;
-                font-size: 1.05rem;
-                padding: 0.85rem 0;
-            }
-
-            .btn-md-cta {
-                width: 100%;
-                margin-top: 0.5rem;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .project-info {
-                padding: 1.8rem 1.5rem;
-            }
-
-            .contact-box {
-                padding: 2.5rem 1.25rem;
-            }
-
-            .m3-social-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 0.85rem;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .m3-social-grid {
-                grid-template-columns: 1fr; /* Clean horizontal rows on mobile */
-            }
-
-            .container {
-                padding: 0 1.2rem;
-            }
-
-            .hero-core-card {
-                padding: 1.4rem;
-            }
-
-            .footer-wrapper {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardik Sharma — Product R&amp;D Lead &amp; Systems Architect</title>
+  <meta name="description" content="Hardik Sharma is an Assistant Developer and Product R&D Lead at OmmNoMi, architecting Frappe v16, ERPNext, AppSheet, offline-first PWAs, and autonomous workflow ecosystems.">
+  <meta name="author" content="Hardik Sharma">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#05070B">
+  <link rel="canonical" href="https://whardiksharma.in/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://whardiksharma.in/">
+  <meta property="og:title" content="Hardik Sharma — Product R&amp;D Lead &amp; Systems Architect">
+  <meta property="og:description" content="Engineering 2050-grade operational ecosystems across Frappe v16, ERPNext, Google AppSheet, offline-first PWAs, and AI toolchains.">
+  <meta property="og:image" content="https://whardiksharma.in/assets/whardiksharma.png">
+  <meta property="og:site_name" content="Hardik Sharma">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@whardiksharma">
+  <meta name="twitter:title" content="Hardik Sharma — Product R&amp;D Lead &amp; Systems Architect">
+  <meta name="twitter:description" content="Assistant Developer & Product R&D Lead at OmmNoMi. Building Frappe v16, AppSheet, and offline-first automation ecosystems.">
+  <meta name="twitter:image" content="https://whardiksharma.in/assets/whardiksharma.png">
+
+  <!-- Favicons & Manifest -->
+  <link rel="shortcut icon" href="./favicon.ico?v=2050" type="image/x-icon">
+  <link rel="icon" type="image/svg+xml" href="./assets/hs-mark.svg?v=2050">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png?v=2050">
+  <link rel="apple-touch-icon" href="./assets/favicon.png?v=2050">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    try {
+      var t = localStorage.getItem('hs_theme_2050');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./assets/css/main.css?v=2050.2">
+
+  <!-- Structured Data (JSON-LD Person Graph) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Hardik Sharma",
+    "url": "https://whardiksharma.in",
+    "image": "https://whardiksharma.in/assets/whardiksharma.png",
+    "jobTitle": "Assistant Developer & Product R&D Lead",
+    "email": "mailto:me@whardiksharma.in",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "OmmNoMi Automation LLP",
+      "url": "https://ommnomi.in"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Karsog, Mandi",
+      "addressRegion": "Himachal Pradesh",
+      "postalCode": "175010",
+      "addressCountry": "IN"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/whardiksharma",
+      "https://github.com/whardiksharma",
+      "https://x.com/whardiksharma",
+      "https://www.instagram.com/whardiksharma",
+      "https://ommnomi.in/associate/whardiksharma"
+    ],
+    "knowsAbout": [
+      "Frappe Framework",
+      "ERPNext",
+      "Google AppSheet",
+      "Google Apps Script",
+      "Google Workspace",
+      "Offline-First Progressive Web Apps",
+      "Enterprise Workflow Automation",
+      "AI Tools Integration"
+    ]
+  }
+  </script>
 </head>
 <body>
 
-    <!-- Skip Link for Keyboard Navigation (WCAG 2.1 AA) -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Skip Navigation Link (WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Ambient Glowing Orbs -->
-    <div class="bg-anims" aria-hidden="true">
-        <div class="glowing-blob blob-1"></div>
-        <div class="glowing-blob blob-2"></div>
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Procedural Spatial Layers -->
+  <canvas id="orbital-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+  <div class="spatial-grain" aria-hidden="true"></div>
+
+  <!-- Shared Inline SVG Gradients (Zero Duplicate Definitions) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hsDockGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="100%" stop-color="#2563EB"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Floating Orbital Command Dock -->
+  <header id="site-header" class="site-header" role="banner">
+    <div class="dock">
+      <a href="#top" class="brand-link" aria-label="Hardik Sharma — Home">
+        <svg class="hs-logo-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path class="hs-h" d="M12 14L24 14L24 52L46 52L46 28L66 8L96 8" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path class="hs-h" d="M18 14L18 100" stroke-width="11" stroke-linecap="square"/>
+          <path class="hs-h" d="M46 52L46 100" stroke-width="11" stroke-linecap="square"/>
+          <path class="hs-trace" d="M46 30L66 10L95 10" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="hs-node" cx="101" cy="10" r="7" stroke-width="4"/>
+          <path class="hs-s" d="M108 32L76 32L66 42L66 56L76 66L96 66L106 76L106 88L96 98L54 98L38 111L24 111" stroke-width="10.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <circle class="hs-node" cx="18" cy="111" r="7" stroke-width="4"/>
+        </svg>
+        <div class="brand-meta">
+          <span class="brand-name">Hardik Sharma</span>
+          <span class="brand-sub">Systems // 2050</span>
+        </div>
+      </a>
+
+      <nav class="dock-nav" aria-label="Primary Navigation">
+        <a href="#about">Identity</a>
+        <a href="#projects">Systems</a>
+        <a href="#skills">Capabilities</a>
+        <a href="#lab" class="nav-hide-md">Lab</a>
+        <a href="./card-studio.html" class="nav-studio">Card Studio</a>
+      </nav>
+
+      <div class="dock-actions">
+        <button type="button" class="cmd-trigger" data-open-cmd aria-label="Open command palette">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-label">Command</span>
+          <span class="kbd">⌘K</span>
+        </button>
+
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light Helios theme" aria-pressed="false">
+          <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <a href="#contact" class="btn-dock-cta">Connect</a>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Google Material 3 Header Navigation -->
-    <header role="banner">
-        <div class="container nav-wrapper">
-            <a href="#" class="logo" aria-label="Hardik Sharma Homepage">
-                <img src="./assets/horizontal" alt="Hardik Sharma Developer and Product Research Logo">
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#about">Identity &amp; Bio <span aria-hidden="true">→</span></a>
+    <a href="#projects">Featured Systems <span aria-hidden="true">→</span></a>
+    <a href="#skills">Capabilities Matrix <span aria-hidden="true">→</span></a>
+    <a href="#lab">Interactive Lab <span aria-hidden="true">→</span></a>
+    <a href="./card-studio.html">Business Card Studio <span aria-hidden="true">↗</span></a>
+    <button type="button" class="drawer-cmd" data-open-cmd>Open Command Palette <span class="kbd">⌘K</span></button>
+    <a href="#contact" class="drawer-cta">Get in Touch</a>
+  </nav>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content">
+
+    <!-- 00 // HERO STAGE -->
+    <section id="top" class="hero" aria-label="Introduction">
+      <div class="hero-grid-floor" aria-hidden="true"></div>
+      <div class="container hero-layout">
+
+        <div class="hero-copy">
+          <div class="telemetry-pill">
+            <span class="pill-status"><span class="pulse-dot" aria-hidden="true"></span><span>ONLINE · R&amp;D LEAD</span></span>
+            <span class="pill-sep" aria-hidden="true">|</span>
+            <span class="pill-coords">31.38° N · 77.20° E <span class="pill-sep-inner" aria-hidden="true">·</span> <span data-live-ist>IST</span></span>
+          </div>
+
+          <h1 class="hero-title">
+            Engineering<br>
+            <span class="gradient-text">2050-grade</span><br>
+            digital systems.
+          </h1>
+
+          <p class="hero-subtitle">
+            I'm <strong>Hardik Sharma</strong> — Assistant Developer &amp; Product R&amp;D Lead at <strong>OmmNoMi</strong>.
+          </p>
+
+          <p class="hero-desc">
+            I architect autonomous backend engines across Frappe v16, ERPNext, Google AppSheet, and zero-data-loss offline PWAs — turning fragmented enterprise workflows into effortless operating systems built for real human adoption.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">
+              Explore Systems
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
-            
-            <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
+            <button type="button" class="btn btn-glass" data-open-cmd>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              Launch Command
+              <span class="kbd">⌘K</span>
             </button>
+            <a href="./card-studio.html" class="btn btn-ghost">Card Studio</a>
+          </div>
 
-            <nav id="primary-nav" aria-label="Main Navigation">
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="./card-studio.html" class="nav-card-studio">🎴 Business Card Studio</a>
-                <a href="#contact" class="btn-md-cta">Get in Touch</a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Material 3 Ticker -->
-    <div class="crawler-wrapper" aria-hidden="true">
-        <div class="crawler">
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/frappe.svg" alt="Frappe Framework Logo">
-                Frappe Framework
-            </div>
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/appsheet.png" alt="Google AppSheet Logo">
-                Google AppSheet
-            </div>
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/apps_script.png" alt="Google Apps Script Logo">
-                Google Apps Script
-            </div>
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/workspace.png" alt="Google Workspace Logo">
-                Google Workspace
-            </div>
-
-            <!-- Duplicated for seamless loop -->
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/frappe.svg" alt="Frappe Framework Logo">
-                Frappe Framework
-            </div>
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/appsheet.png" alt="Google AppSheet Logo">
-                Google AppSheet
-            </div>
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/apps_script.png" alt="Google Apps Script Logo">
-                Google Apps Script
-            </div>
-            <div class="ticker-item">
-                <img src="./assets/brand-logos/workspace.png" alt="Google Workspace Logo">
-                Google Workspace
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Landmark -->
-    <main id="main-content">
-
-        <!-- Hero Section -->
-        <section class="hero container" aria-label="Introduction">
-            <div class="hero-content">
-                <div class="badge-hero">Product R&amp;D &amp; Operational Architect</div>
-                <h1>Hi, I'm <span>Hardik Sharma</span></h1>
-                <h2>Assistant Developer &amp; Product R&amp;D Lead</h2>
-                <p>I engineer robust backend automation engines at OmmNoMi, integrating Google Workspace, Frappe Cloud, and custom AppSheet solutions to transform business operations into effortless digital systems.</p>
-                <div class="hero-ctas">
-                    <a href="#projects" class="btn-md-cta">Explore Projects</a>
-                    <a href="#about" class="btn-md-tonal">Read Biography</a>
-                    <a href="./card-studio.html" class="btn-md-tonal" style="border-color:var(--md-sys-color-primary); color:var(--md-sys-color-primary); font-weight:700;">🎴 Business Card Studio</a>
-                </div>
-            </div>
-
-            <!-- HERO RIGHT COLUMN: Material 3 Dashboard Card -->
-            <div class="hero-card-wrapper">
-                <div class="hero-core-card">
-                    <div class="card-header">
-                        <div class="card-header-title">
-                            <div class="status-indicator" aria-hidden="true"></div>
-                            <span>Automation Engine Core</span>
-                        </div>
-                        <span class="live-pill">Live System</span>
-                    </div>
-
-                    <div class="core-metric-list">
-                        <div class="metric-row">
-                            <img src="./assets/brand-logos/appsheet.png" alt="Google AppSheet Logo">
-                            <div class="metric-details">
-                                <h4>Orbit HRMS Engine</h4>
-                                <p>AppSheet + Google Cloud</p>
-                            </div>
-                            <div class="metric-tag">28+ Workflows</div>
-                        </div>
-                        <div class="metric-row">
-                            <img src="./assets/brand-logos/frappe.svg" alt="Frappe Framework Logo">
-                            <div class="metric-details">
-                                <h4>Yangon Broom ERP</h4>
-                                <p>Frappe Cloud Framework</p>
-                            </div>
-                            <div class="metric-tag">100% ERP</div>
-                        </div>
-                        <div class="metric-row">
-                            <img src="./assets/brand-logos/apps_script.png" alt="Google Apps Script Logo">
-                            <div class="metric-details">
-                                <h4>Compliance Exporter</h4>
-                                <p>Google Apps Script RBAC</p>
-                            </div>
-                            <div class="metric-tag">Native CSV</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Tech Stack Bar -->
-        <div class="container">
-            <div class="tech-brands-bar reveal" aria-label="Core Technology Stack">
-                <div class="brand-pill">
-                    <img src="./assets/brand-logos/frappe.svg" alt="Frappe Framework Logo">
-                    Frappe Framework
-                </div>
-                <div class="brand-pill">
-                    <img src="./assets/brand-logos/appsheet.png" alt="Google AppSheet Logo">
-                    Google AppSheet
-                </div>
-                <div class="brand-pill">
-                    <img src="./assets/brand-logos/apps_script.png" alt="Google Apps Script Logo">
-                    Google Apps Script
-                </div>
-                <div class="brand-pill">
-                    <img src="./assets/brand-logos/workspace.png" alt="Google Workspace Logo">
-                    Google Workspace
-                </div>
-            </div>
+          <div class="hero-quick-meta">
+            <span class="quick-meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Karsog · Himachal Pradesh, India
+            </span>
+            <span class="quick-meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg>
+              me@whardiksharma.in
+            </span>
+          </div>
         </div>
 
-        <!-- About Section -->
-        <section id="about" class="container reveal" aria-labelledby="about-heading">
-            <div class="section-header">
-                <h2 id="about-heading">Biography</h2>
-                <p>My career focus and operational role at OmmNoMi Automation LLP.</p>
+        <!-- 3D Tilt Holographic Identity / Telemetry / Terminal Deck -->
+        <div class="hero-deck-wrap">
+          <div id="holo-deck" class="holo-deck" aria-label="Interactive Identity Console">
+            <span class="holo-corner hc-tl" aria-hidden="true"></span>
+            <span class="holo-corner hc-tr" aria-hidden="true"></span>
+            <span class="holo-corner hc-bl" aria-hidden="true"></span>
+            <span class="holo-corner hc-br" aria-hidden="true"></span>
+
+            <div class="deck-topbar">
+              <div class="deck-id">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="3"/></svg>
+                HARDIK.OS // CORE
+              </div>
+              <span class="deck-status">
+                <span class="pulse-dot" style="width:6px;height:6px" aria-hidden="true"></span>
+                LIVE
+              </span>
             </div>
-            <div class="about-grid">
-                <div class="stats-panel">
-                    <div class="stat-item">
-                        <span class="stat-label">Role</span>
-                        <span class="stat-value">Assistant Developer</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Specialization</span>
-                        <span class="stat-value">Product R&amp;D</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Company</span>
-                        <span class="stat-value">OmmNoMi Automation LLP</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-label">Location</span>
-                        <span class="stat-value">Himachal Pradesh, India</span>
-                    </div>
-                </div>
-                <div class="bio-text">
-                    <p>Hardik Sharma is a primary catalyst in the OmmNoMi implementation engine, specializing in the synthesis of complex technical backend logic and high-impact business value. As an Assistant Developer and the lead for Product Research and Development, Hardik ensures that every custom application is far more than just a functional utility; it is a branded, intuitive experience that feels like a natural extension of the client's organization.</p>
-                    <p>He possesses a deep technical mastery of Advanced AppSheet Development, frequently engineering custom Apps Script solutions to extend platform capabilities and integrate seamlessly with the broader Google Workspace ecosystem. Hardik's design philosophy is centered on the intersection of technical robustness and aesthetic clarity, ensuring that Strategic Operational Smoothing is applied to every interface he designs to deliver a 'secret weapon' for our clients.</p>
-                </div>
+
+            <div class="deck-tabs" role="tablist" aria-label="Console view mode">
+              <button type="button" role="tab" class="deck-tab" data-deck-tab="identity" aria-selected="true">01 IDENTITY</button>
+              <button type="button" role="tab" class="deck-tab" data-deck-tab="telemetry" aria-selected="false">02 SYSTEMS</button>
+              <button type="button" role="tab" class="deck-tab" data-deck-tab="terminal" aria-selected="false">03 SHELL</button>
             </div>
-        </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="container reveal" aria-labelledby="skills-heading">
-            <div class="section-header">
-                <h2 id="skills-heading">Skills &amp; Expertise</h2>
-                <p>A full-stack technical toolkit built for modern digital transformation and operational excellence.</p>
+            <!-- Panel 01: Portrait Identity -->
+            <div class="deck-panel active" data-deck-panel="identity" role="tabpanel">
+              <div class="portrait-stage">
+                <img src="./assets/whardiksharma.png" alt="Portrait of Hardik Sharma, Assistant Developer and Product R&D Lead" width="800" height="800" fetchpriority="high">
+                <div class="portrait-scanline" aria-hidden="true"></div>
+                <div class="portrait-sweep" aria-hidden="true"></div>
+                <div class="portrait-hud">
+                  <div>
+                    <div class="portrait-hud-name">Hardik Sharma</div>
+                    <div class="portrait-hud-role">Product R&amp;D · OmmNoMi</div>
+                  </div>
+                  <span class="portrait-hud-tag">ID // HS-02</span>
+                </div>
+              </div>
+              <div class="deck-mini-grid">
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Primary Stack</span>
+                  <span class="mini-stat-value">Frappe v16 · AppSheet</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-label">Methodology</span>
+                  <span class="mini-stat-value">Zero-Entry Ops</span>
+                </div>
+              </div>
             </div>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <img src="./assets/brand-logos/appsheet.png" alt="AppSheet Development Logo">
+
+            <!-- Panel 02: Live System Telemetry -->
+            <div class="deck-panel" data-deck-panel="telemetry" role="tabpanel">
+              <div class="telemetry-list">
+                <button type="button" class="tele-item" data-tele-open="orbit-hrms">
+                  <div class="tele-row">
+                    <div class="tele-left">
+                      <img src="./assets/brand-logos/appsheet.png" alt="AppSheet logo">
+                      <div>
+                        <div class="tele-name">Orbit HRMS</div>
+                        <div class="tele-sub">UAE · Qatar · KSA</div>
+                      </div>
                     </div>
-                    <h3>AppSheet Development</h3>
-                    <p>Advanced no-code/low-code application engineering with custom logic, workflows, and integrations.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <img src="./assets/brand-logos/frappe.svg" alt="Frappe Framework Logo">
+                    <span class="tele-badge">28+ FLOWS</span>
+                  </div>
+                  <div class="tele-track"><div class="tele-fill emerald" style="width:83%"></div></div>
+                </button>
+
+                <button type="button" class="tele-item" data-tele-open="omnitrack">
+                  <div class="tele-row">
+                    <div class="tele-left">
+                      <img src="./assets/brand-logos/frappe.svg" alt="Frappe logo">
+                      <div>
+                        <div class="tele-name">OmniTrack OS</div>
+                        <div class="tele-sub">Split-Shift · Vue 3 PWA</div>
+                      </div>
                     </div>
-                    <h3>Frappe / ERPNext Ecosystem</h3>
-                    <p>Migrating legacy systems to open-source Frappe Cloud framework unifying CRM, HR, invoicing, and support.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <img src="./assets/brand-logos/apps_script.png" alt="Google Apps Script Logo">
+                    <span class="tele-badge">WCAG 2.2</span>
+                  </div>
+                  <div class="tele-track"><div class="tele-fill" style="width:94%"></div></div>
+                </button>
+
+                <button type="button" class="tele-item" data-tele-open="omniquery">
+                  <div class="tele-row">
+                    <div class="tele-left">
+                      <img src="./assets/brand-logos/frappe.svg" alt="Frappe logo">
+                      <div>
+                        <div class="tele-name">OmniQuery WAL</div>
+                        <div class="tele-sub">Offline Dexie · 10 Langs</div>
+                      </div>
                     </div>
-                    <h3>Google Apps Script</h3>
-                    <p>Custom automation scripts that extend Google Workspace capabilities and connect disparate cloud systems.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <img src="./assets/brand-logos/workspace.png" alt="Google Workspace Logo">
+                    <span class="tele-badge">0% LOSS</span>
+                  </div>
+                  <div class="tele-track"><div class="tele-fill emerald" style="width:100%"></div></div>
+                </button>
+
+                <button type="button" class="tele-item" data-tele-open="omnistack">
+                  <div class="tele-row">
+                    <div class="tele-left">
+                      <img src="./assets/brand-logos/frappe.svg" alt="Frappe logo">
+                      <div>
+                        <div class="tele-name">OmniStack Core</div>
+                        <div class="tele-sub">Multi-Tenant Router</div>
+                      </div>
                     </div>
-                    <h3>Google Workspace</h3>
-                    <p>Deep integration expertise across Sheets, Docs, Drive, Forms, Gmail, and the full Workspace ecosystem.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <img src="./assets/brand-logos/appsheet.png" alt="Custom App Creator Logo">
-                    </div>
-                    <h3>Custom App Creator</h3>
-                    <p>Designing tailored, robust business applications that smooth operations and boost productivity.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <img src="./assets/brand-logos/frappe.svg" alt="Website Builder Logo">
-                    </div>
-                    <h3>Website Builder</h3>
-                    <p>Full-stack web application development creating fast, responsive, and aesthetically striking web portals.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-                    </div>
-                    <h3>SEO Boost &amp; Optimization</h3>
-                    <p>Optimizing web architecture, meta hierarchy, and search performance to maximize organic visibility.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                    </div>
-                    <h3>Product Documentation</h3>
-                    <p>Turning complex SOPs into clear, visual Study Guides and release notes that drive user adoption.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
-                    </div>
-                    <h3>Cinematic Video Production</h3>
-                    <p>End-to-end production of tutorial videos — scripting, voiceover, and precision cinematic editing.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
-                    </div>
-                    <h3>Digital Branding &amp; Strategy</h3>
-                    <p>Crafting consistent brand experiences that communicate Operational Excellence across all touchpoints.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg>
-                    </div>
-                    <h3>AI Tools Integration</h3>
-                    <p>Researching and integrating the latest AI tools to keep products at the cutting edge of innovation.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
-                    </div>
-                    <h3>Dashboard Prototyping</h3>
-                    <p>Designing and prototyping advanced dashboards that are powerful, intuitive, and a joy to use.</p>
-                </div>
+                    <span class="tele-badge">&lt;15ms</span>
+                  </div>
+                  <div class="tele-track"><div class="tele-fill violet" style="width:90%"></div></div>
+                </button>
+              </div>
+              <p style="font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);text-align:center;margin-top:0.85rem">Click any system node to inspect its architecture</p>
             </div>
-        </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="container reveal" aria-labelledby="projects-heading">
-            <div class="section-header">
-                <h2 id="projects-heading">Featured Projects</h2>
-                <p>Real-world enterprise solutions built to automate and optimize business operations.</p>
-            </div>
-            <div class="projects-grid">
-                
-                <!-- Project 1: Orbit HRMS -->
-                <article class="project-card" aria-label="Orbit HRMS Case Study">
-                    <div class="project-image-box">
-                        <div class="project-graphic">
-                            <div class="project-graphic-header">
-                                <span style="display:flex; align-items:center; gap:0.5rem;"><img src="./assets/brand-logos/appsheet.png" style="width:20px; height:20px;" alt=""> ORBIT_HRMS</span>
-                                <span style="color:var(--md-sys-color-primary);">v2.0.0</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Platform</span>
-                                <span>Google AppSheet</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Workflows</span>
-                                <span>28+ Deployed</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Client</span>
-                                <span>BLR World &bull; GCC</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Satisfaction</span>
-                                <span>83.3% Rate</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tag">Enterprise System Integration</div>
-                        <h3>Orbit HRMS</h3>
-                        <p>Designed and deployed a comprehensive cross-border Human Resource Management System for BLR World, replacing Zimyo and serving employees across UAE, Qatar, and KSA.</p>
-                        <div class="project-highlights">
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>1-Click Interactive Email Approvals built into Gmail &amp; Google Chat.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>MoveFinance auto-archiver bot filing receipt uploads into Google Drive.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>Shift timezone compensations and strict geolocation check-in locking.</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 2: Yangon Broom -->
-                <article class="project-card" aria-label="Frappe ERP Transition Case Study">
-                    <div class="project-image-box">
-                        <div class="project-graphic">
-                            <div class="project-graphic-header">
-                                <span style="display:flex; align-items:center; gap:0.5rem;"><img src="./assets/brand-logos/frappe.svg" style="width:20px; height:20px;" alt=""> YANGON_BROOM</span>
-                                <span style="color:var(--md-sys-color-primary);">v1.0.0</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Core Tech</span>
-                                <span>Frappe / ERPNext</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Database</span>
-                                <span>Frappe Cloud (SQL)</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Target</span>
-                                <span>100% Booking Automation</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Scope</span>
-                                <span>CRM / HR / Invoicing</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tag">Cloud Infrastructure Transition</div>
-                        <h3>Frappe ERP Transition</h3>
-                        <p>Orchestrated the migration of Yangon Broom's operational codebase from an unstable React/AWS legacy framework to the open-source ERPNext/Frappe Cloud platform.</p>
-                        <div class="project-highlights">
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>Consolidated Wix, custom sheets and legacy React APIs into a single dashboard.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>Burmese &amp; English multi-language (i18n) setup for cleaners and operations.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>Autonomous calendar booking systems with clean REST APIs ready for mobile.</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Project 3: Export compliance -->
-                <article class="project-card" aria-label="CSV Compliance Exporter Case Study">
-                    <div class="project-image-box">
-                        <div class="project-graphic">
-                            <div class="project-graphic-header">
-                                <span style="display:flex; align-items:center; gap:0.5rem;"><img src="./assets/brand-logos/apps_script.png" style="width:20px; height:20px;" alt=""> EXPORT_COMPLIANCE</span>
-                                <span style="color:var(--md-sys-color-primary);">Live</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Action</span>
-                                <span>Export_Documents</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Format</span>
-                                <span>Native CSV</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Target</span>
-                                <span>Visa/Compliance Expiries</span>
-                            </div>
-                            <div class="graphic-stat-row">
-                                <span>Security</span>
-                                <span>Role-Based Filters</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tag">Feature Release &amp; Security</div>
-                        <h3>CSV Exporter Module</h3>
-                        <p>Designed and programmed a native one-click compliance CSV exporter for HR administrators inside Orbit HRMS, facilitating instant reporting of document metadata and expiry alerts.</p>
-                        <div class="project-highlights">
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>Authorized role validation (Admin, Manager, User, Viewer roles).</span>
-                            </div>
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>Direct-to-browser CSV compilation preventing server latency or read delays.</span>
-                            </div>
-                            <div class="highlight-item">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                <span>100% read-only secure pull structure protecting backend master records.</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- GOOGLE MATERIAL DESIGN 3 CONTACT SECTION -->
-        <section id="contact" class="container reveal" aria-labelledby="contact-heading">
-            <div class="contact-box">
-                <h3 id="contact-heading">Get in Touch</h3>
-                <p>Connect with me for system architecture, AppSheet development, or automation collaborations.</p>
-                
-                <div class="m3-social-grid">
-                    <a href="https://www.linkedin.com/in/whardiksharma" target="_blank" rel="noopener noreferrer" class="m3-social-card card-linkedin" aria-label="LinkedIn Profile">
-                        <div class="icon-avatar">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        </div>
-                        <div class="m3-card-text">
-                            <span class="m3-card-title">LinkedIn</span>
-                            <span class="m3-card-sub">Professional Network</span>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/whardiksharma" target="_blank" rel="noopener noreferrer" class="m3-social-card card-github" aria-label="GitHub Profile">
-                        <div class="icon-avatar">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-                        </div>
-                        <div class="m3-card-text">
-                            <span class="m3-card-title">GitHub</span>
-                            <span class="m3-card-sub">Open Source Code</span>
-                        </div>
-                    </a>
-
-                    <a href="https://x.com/whardiksharma" target="_blank" rel="noopener noreferrer" class="m3-social-card card-x" aria-label="X Twitter Profile">
-                        <div class="icon-avatar">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        </div>
-                        <div class="m3-card-text">
-                            <span class="m3-card-title">X / Twitter</span>
-                            <span class="m3-card-sub">Tech Insights</span>
-                        </div>
-                    </a>
-
-                    <a href="mailto:me@whardiksharma.in" class="m3-social-card card-email" aria-label="Send Email">
-                        <div class="icon-avatar">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        </div>
-                        <div class="m3-card-text">
-                            <span class="m3-card-title">Email</span>
-                            <span class="m3-card-sub">me@whardiksharma.in</span>
-                        </div>
-                    </a>
+            <!-- Panel 03: Interactive Mini Shell -->
+            <div class="deck-panel" data-deck-panel="terminal" role="tabpanel">
+              <div class="terminal-shell">
+                <div>
+                  <div id="term-output" class="terminal-output" aria-live="polite">
+                    <div class="term-line"><span class="term-cmd">HARDIK.OS v2050.1</span> — Interactive Portfolio Shell</div>
+                    <div class="term-line"><span class="term-dim">Type</span> <span class="term-highlight">help</span> <span class="term-dim">or tap a quick command below.</span></div>
+                  </div>
+                  <div class="terminal-chips" aria-label="Quick terminal commands">
+                    <button type="button" class="term-chip" data-term-chip="whoami">whoami</button>
+                    <button type="button" class="term-chip" data-term-chip="projects">projects</button>
+                    <button type="button" class="term-chip" data-term-chip="stack">stack</button>
+                    <button type="button" class="term-chip" data-term-chip="contact">contact</button>
+                    <button type="button" class="term-chip" data-term-chip="theme">theme</button>
+                    <button type="button" class="term-chip" data-term-chip="clear">clear</button>
+                  </div>
                 </div>
-
-                <div class="location-chip">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    Himachal Pradesh, India
-                </div>
+                <form id="term-form" class="terminal-input-row" autocomplete="off">
+                  <label for="term-input" class="term-prompt">$</label>
+                  <input id="term-input" class="terminal-input" type="text" placeholder="help, projects, open orbit, theme..." aria-label="Terminal command input">
+                </form>
+              </div>
             </div>
-        </section>
 
-    </main>
+          </div>
+        </div>
+      </div>
 
-    <!-- Footer Landmark -->
-    <footer role="contentinfo">
-        <div class="container footer-wrapper">
-            <a href="#" class="footer-logo" aria-label="Hardik Sharma Homepage Footer">
-                <img src="./assets/horizontal" alt="Hardik Sharma Developer and Product Research Logo">
+      <!-- Kinetic Toolchain Marquee -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-chip"><img src="./assets/brand-logos/frappe.svg" alt="">FRAPPE v16</span>
+          <span class="marquee-chip"><img src="./assets/brand-logos/appsheet.png" alt="">GOOGLE APPSHEET</span>
+          <span class="marquee-chip"><img src="./assets/brand-logos/apps_script.png" alt="">APPS SCRIPT</span>
+          <span class="marquee-chip"><img src="./assets/brand-logos/workspace.png" alt="">GOOGLE WORKSPACE</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>ERPNEXT CLOUD</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>VUE 3 PWA</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>DEXIE.JS WAL</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>REDIS &amp; MARIADB</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>AI WORKFLOWS</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>WCAG 2.2 AA</span>
+          <!-- Seamless Duplicate -->
+          <span class="marquee-chip"><img src="./assets/brand-logos/frappe.svg" alt="">FRAPPE v16</span>
+          <span class="marquee-chip"><img src="./assets/brand-logos/appsheet.png" alt="">GOOGLE APPSHEET</span>
+          <span class="marquee-chip"><img src="./assets/brand-logos/apps_script.png" alt="">APPS SCRIPT</span>
+          <span class="marquee-chip"><img src="./assets/brand-logos/workspace.png" alt="">GOOGLE WORKSPACE</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>ERPNEXT CLOUD</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>VUE 3 PWA</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>DEXIE.JS WAL</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>REDIS &amp; MARIADB</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>AI WORKFLOWS</span>
+          <span class="marquee-chip"><span class="dot-accent"></span>WCAG 2.2 AA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // VERIFIED IMPACT TELEMETRY STRIP -->
+    <section class="metrics-section" aria-label="Verified System Metrics">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-card glass-surface reveal">
+            <div class="metric-code">METRIC // 01</div>
+            <div class="metric-num" data-count-to="28" data-suffix="+">28<span class="unit">+</span></div>
+            <div class="metric-label">Production Workflows</div>
+            <div class="metric-sub">Orbit HRMS · UAE, QA &amp; KSA</div>
+          </div>
+          <div class="metric-card glass-surface reveal">
+            <div class="metric-code">METRIC // 02</div>
+            <div class="metric-num" data-count-to="0" data-suffix="%">0<span class="unit">%</span></div>
+            <div class="metric-label">Offline Data Loss</div>
+            <div class="metric-sub">OmniQuery Dexie WAL Sync</div>
+          </div>
+          <div class="metric-card glass-surface reveal">
+            <div class="metric-code">METRIC // 03</div>
+            <div class="metric-num" data-count-to="15" data-prefix="&lt;" data-suffix="ms">&lt;15<span class="unit">ms</span></div>
+            <div class="metric-label">Ingress Domain Routing</div>
+            <div class="metric-sub">OmniStack Multi-Tenant Core</div>
+          </div>
+          <div class="metric-card glass-surface reveal">
+            <div class="metric-code">METRIC // 04</div>
+            <div class="metric-num" data-count-to="10" data-suffix=" Langs">10<span class="unit"> Langs</span></div>
+            <div class="metric-label">Vernacular Field Reach</div>
+            <div class="metric-sub">Offline Indian i18n Support</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // IDENTITY & MISSION -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">01 // Identity</span>
+            <h2 id="about-heading" class="section-title">Human judgment,<br>automated execution.</h2>
+          </div>
+          <p class="section-desc">Bridging intricate backend engineering with zero-friction interfaces across OmmNoMi's enterprise platforms.</p>
+        </div>
+
+        <div class="identity-bento">
+          <article class="bio-card glass-surface reveal">
+            <div>
+              <p>I serve as a primary engineering catalyst inside the <strong>OmmNoMi</strong> implementation engine — translating complex backend architecture into accessible, high-impact operating systems. As an Assistant Developer and <strong>Product Research &amp; Development Lead</strong>, I ensure every custom application transcends basic utility to become a resilient, intuitive superpower for the teams who run on it daily.</p>
+              <p>My core craft spans <strong>Frappe Framework / ERPNext v16</strong>, <strong>Advanced AppSheet architecture</strong>, <strong>Google Apps Script automation pipelines</strong>, and offline-first <strong>Progressive Web Apps</strong>. Because software succeeds only when embraced by people, I also direct visual SOPs, cinematic walkthroughs, and accessibility audits that drive zero-ambiguity adoption.</p>
+            </div>
+            <blockquote class="philosophy-quote">
+              <p>"True automation engineering does not seek to remove humans from the loop. It elevates them from redundant processors to supreme strategic evaluators."</p>
+              <cite>Engineering Philosophy · Hardik Sharma</cite>
+            </blockquote>
+          </article>
+
+          <aside class="geo-card glass-surface reveal" aria-label="Profile Coordinates and Specifications">
+            <div class="topo-map" aria-hidden="true">
+              <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
+                  <path d="M-10 175 C 60 140, 120 190, 190 135 C 250 90, 310 145, 380 110"/>
+                  <path d="M-10 148 C 70 110, 130 160, 195 108 C 255 62, 315 118, 380 82"/>
+                  <path d="M-10 120 C 75 80, 135 130, 200 82 C 260 38, 318 90, 380 56"/>
+                  <path d="M-10 92 C 78 55, 140 100, 205 56 C 265 18, 320 62, 380 30"/>
+                  <ellipse cx="180" cy="110" rx="115" ry="62" stroke-opacity="0.22" stroke-dasharray="4 5"/>
+                  <ellipse cx="180" cy="110" rx="68" ry="38" stroke-opacity="0.3"/>
+                  <line x1="0" y1="110" x2="360" y2="110" stroke-opacity="0.14"/>
+                  <line x1="180" y1="0" x2="180" y2="220" stroke-opacity="0.14"/>
+                </g>
+              </svg>
+              <div class="topo-pin"></div>
+            </div>
+
+            <div class="spec-rows">
+              <div class="spec-row"><span class="spec-k">Role</span><span class="spec-v">Assistant Developer</span></div>
+              <div class="spec-row"><span class="spec-k">Focus</span><span class="spec-v">Product R&amp;D Lead</span></div>
+              <div class="spec-row"><span class="spec-k">Organization</span><span class="spec-v">OmmNoMi Automation LLP</span></div>
+              <div class="spec-row"><span class="spec-k">Location</span><span class="spec-v">Karsog, HP, India</span></div>
+              <div class="spec-row"><span class="spec-k">Coordinates</span><span class="spec-v" style="font-family:var(--font-mono);font-size:0.78rem">31.38° N · 77.20° E</span></div>
+              <div class="spec-row"><span class="spec-k">Local Clock</span><span class="spec-v" style="font-family:var(--font-mono);font-size:0.78rem" data-live-ist>IST</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="timeline-grid" class="timeline-grid" aria-label="2026 Engineering Evolution Timeline"></div>
+      </div>
+    </section>
+
+    <!-- 03 // FEATURED SYSTEMS -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">02 // Deployed Systems</span>
+            <h2 id="projects-heading" class="section-title">Featured architectures.</h2>
+          </div>
+          <p class="section-desc">Click any blueprint card to inspect its problem statement, data pipeline topology, and shipped highlights.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter projects by technology">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All Systems (6)</button>
+          <button type="button" class="filter-pill" data-filter="frappe" aria-pressed="false">Frappe / ERPNext</button>
+          <button type="button" class="filter-pill" data-filter="appsheet" aria-pressed="false">AppSheet</button>
+          <button type="button" class="filter-pill" data-filter="pwa" aria-pressed="false">Offline PWAs</button>
+          <button type="button" class="filter-pill" data-filter="automation" aria-pressed="false">Automation</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+
+        <div class="artifacts-head reveal">
+          <span>Additional Shipped Tools &amp; Web Flagships</span>
+          <span>2026 Archive</span>
+        </div>
+        <div id="artifacts-grid" class="artifacts-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04 // CAPABILITIES MATRIX -->
+    <section id="skills" class="section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">03 // Capabilities</span>
+            <h2 id="skills-heading" class="section-title">Full-stack operational toolkit.</h2>
+          </div>
+          <p class="section-desc">Twelve core disciplines organized into four cohesive engineering domains — from database schemas to cinematic user adoption.</p>
+        </div>
+
+        <div id="capabilities-grid" class="capabilities-grid"></div>
+      </div>
+    </section>
+
+    <!-- 05 // INTERACTIVE LAB & WORKBENCH -->
+    <section id="lab" class="section" aria-labelledby="lab-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow">04 // Interactive Lab</span>
+            <h2 id="lab-heading" class="section-title">Explore the stack &amp; live tools.</h2>
+          </div>
+          <p class="section-desc">Inspect how each layer of my operational stack connects, or launch the Enterprise Business Card Studio directly.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="arch-panel glass-surface reveal">
+            <div>
+              <span class="domain-code">SYSTEM TOPOLOGY EXPLORER</span>
+              <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-top:0.25rem">How the Ecosystem Connects</h3>
+            </div>
+            <div id="arch-nodes-bar" class="arch-nodes-bar" role="tablist" aria-label="Architecture layers"></div>
+            <div id="arch-detail" class="arch-detail" role="tabpanel" aria-live="polite"></div>
+          </div>
+
+          <div class="studio-panel glass-surface reveal">
+            <div>
+              <span class="domain-code">LIVE UTILITY // WEB APP</span>
+              <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-top:0.25rem">Enterprise Card Studio</h3>
+              <p style="font-size:0.9rem;color:var(--text-muted);margin-top:0.4rem">Design print-ready business cards with a live alignment canvas, dynamic QR generation, and precision Epson L3251 manual duplex registration.</p>
+            </div>
+
+            <div class="biz-card-stage" aria-hidden="true">
+              <div id="biz-card-preview" class="biz-card-preview">
+                <div class="bc-top">
+                  <span class="bc-brand">OmmNoMi</span>
+                  <svg class="bc-qr" viewBox="0 0 24 24" fill="#07152E">
+                    <rect x="2" y="2" width="7" height="7" rx="1"/><rect x="4" y="4" width="3" height="3" fill="#FFF"/>
+                    <rect x="15" y="2" width="7" height="7" rx="1"/><rect x="17" y="4" width="3" height="3" fill="#FFF"/>
+                    <rect x="2" y="15" width="7" height="7" rx="1"/><rect x="4" y="17" width="3" height="3" fill="#FFF"/>
+                    <rect x="11" y="4" width="2" height="2"/><rect x="11" y="9" width="2" height="4"/>
+                    <rect x="15" y="11" width="3" height="2"/><rect x="19" y="14" width="3" height="3"/>
+                    <rect x="12" y="16" width="4" height="2"/><rect x="16" y="19" width="6" height="3"/>
+                  </svg>
+                </div>
+                <div class="bc-bottom">
+                  <div class="bc-name">Hardik Sharma</div>
+                  <div class="bc-role">Product R&amp;D Lead · Systems</div>
+                  <div class="bc-domain">whardiksharma.in · me@whardiksharma.in</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="./card-studio.html" class="btn btn-primary" style="width:100%">
+              Launch Card Studio
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
-            <div class="footer-copy">
-                <p>&copy; OmmNoMi. All rights reserved.</p>
-                <p style="font-size: 0.82rem; margin-top: 0.25rem;">1/1 Vill. Kalouta PO Mahun Teh. Karsog, Distt. Mandi, HP 175010</p>
-            </div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- JavaScript for Mobile Menu & Scroll Reveal -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const toggleBtn = document.querySelector('.mobile-menu-toggle');
-            const nav = document.getElementById('primary-nav');
-            
-            if (toggleBtn && nav) {
-                toggleBtn.addEventListener('click', function() {
-                    const expanded = this.getAttribute('aria-expanded') === 'true';
-                    this.setAttribute('aria-expanded', !expanded);
-                    nav.classList.toggle('active');
-                });
+    <!-- 06 // TRANSMISSION GATEWAY (CONTACT) -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-shell glass-surface reveal">
+          <span class="section-eyebrow" style="justify-content:center">05 // Transmission Gateway</span>
+          <h2 id="contact-heading" class="contact-title">Let's architect something<br><span style="color:var(--text-accent)">ahead of its decade.</span></h2>
+          <p class="contact-sub">Available for Frappe v16 architecture, AppSheet ecosystems, enterprise workflow automation, and product R&amp;D collaborations.</p>
 
-                nav.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', function() {
-                        toggleBtn.setAttribute('aria-expanded', 'false');
-                        nav.classList.remove('active');
-                    });
-                });
-            }
+          <div class="email-launch-bar">
+            <span class="email-display">me@whardiksharma.in</span>
+            <button type="button" class="btn btn-primary" data-copy-email>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Email
+            </button>
+            <a href="mailto:me@whardiksharma.in" class="btn btn-glass">Open Mail</a>
+          </div>
 
-            const reveals = document.querySelectorAll(".reveal");
-            function checkReveal() {
-                const triggerBottom = window.innerHeight * 0.85;
-                reveals.forEach(reveal => {
-                    const revealTop = reveal.getBoundingClientRect().top;
-                    if (revealTop < triggerBottom) {
-                        reveal.classList.add("active");
-                    }
-                });
-            }
-            window.addEventListener("scroll", checkReveal);
-            checkReveal();
-        });
-    </script>
+          <div class="social-grid">
+            <a href="https://www.linkedin.com/in/whardiksharma" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="LinkedIn Profile">
+              <div class="social-avatar" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </div>
+              <div>
+                <div class="social-title">LinkedIn</div>
+                <div class="social-handle">/in/whardiksharma</div>
+              </div>
+            </a>
+
+            <a href="https://github.com/whardiksharma" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="GitHub Profile">
+              <div class="social-avatar" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              </div>
+              <div>
+                <div class="social-title">GitHub</div>
+                <div class="social-handle">@whardiksharma</div>
+              </div>
+            </a>
+
+            <a href="https://x.com/whardiksharma" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="X Twitter Profile">
+              <div class="social-avatar" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </div>
+              <div>
+                <div class="social-title">X / Twitter</div>
+                <div class="social-handle">@whardiksharma</div>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/whardiksharma" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="Instagram Profile">
+              <div class="social-avatar" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+              <div>
+                <div class="social-title">Instagram</div>
+                <div class="social-handle">@whardiksharma</div>
+              </div>
+            </a>
+
+            <a href="https://ommnomi.in/associate/whardiksharma" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="OmmNoMi Associate Profile">
+              <div class="social-avatar" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div>
+                <div class="social-title">OmmNoMi Portal</div>
+                <div class="social-handle">Associate Dossier</div>
+              </div>
+            </a>
+
+            <a href="mailto:hardik@ommnomi.in" class="social-card" aria-label="Send work email">
+              <div class="social-avatar" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+              </div>
+              <div>
+                <div class="social-title">Work Mail</div>
+                <div class="social-handle">hardik@ommnomi.in</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="geo-footer-chip">
+            <span class="pulse-dot" style="width:7px;height:7px" aria-hidden="true"></span>
+            Karsog, Mandi · Himachal Pradesh, India · <span data-live-ist>IST</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 07 // FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#top" class="brand-link" aria-label="Back to top">
+          <svg class="hs-logo-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <path class="hs-h" d="M12 14L24 14L24 52L46 52L46 28L66 8L96 8" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path class="hs-h" d="M18 14L18 100" stroke-width="11" stroke-linecap="square"/>
+            <path class="hs-h" d="M46 52L46 100" stroke-width="11" stroke-linecap="square"/>
+            <path class="hs-trace" d="M46 30L66 10L95 10" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="hs-node" cx="101" cy="10" r="7" stroke-width="4"/>
+            <path class="hs-s" d="M108 32L76 32L66 42L66 56L76 66L96 66L106 76L106 88L96 98L54 98L38 111L24 111" stroke-width="10.5" stroke-linecap="square" stroke-linejoin="miter"/>
+            <circle class="hs-node" cx="18" cy="111" r="7" stroke-width="4"/>
+          </svg>
+          <div class="brand-meta">
+            <span class="brand-name">Hardik Sharma</span>
+            <span class="brand-sub">whardiksharma.in</span>
+          </div>
+        </a>
+
+        <div class="footer-links">
+          <a href="#about">Identity</a>
+          <a href="#projects">Systems</a>
+          <a href="#skills">Capabilities</a>
+          <a href="#lab">Lab</a>
+          <a href="./card-studio.html">Card Studio</a>
+          <a href="https://ommnomi.in" target="_blank" rel="noopener noreferrer">OmmNoMi</a>
+          <a href="#top">Top ↑</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Hardik Sharma &middot; Affiliated with OmmNoMi Automation LLP. All rights reserved.</span>
+        <span>1/1 Vill. Kalouta PO Mahun Teh. Karsog, Distt. Mandi, HP 175010</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Blueprint Dossier Modal -->
+  <div id="dossier-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dossier-title" aria-hidden="true">
+    <div id="dossier-content" class="dossier-dialog"></div>
+  </div>
+
+  <!-- ⌘K Command Palette Modal -->
+  <div id="cmd-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+    <div class="cmd-dialog">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Search systems, actions, links, or type 'theme'..." aria-label="Search commands">
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmd-results" class="cmd-results" role="listbox" aria-label="Available commands"></div>
+      <div class="cmd-footer">
+        <span>↑↓ Navigate · ↵ Execute</span>
+        <span>HARDIK.OS // SPOTLIGHT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="./assets/js/data.js?v=2050.2" defer></script>
+  <script src="./assets/js/app.js?v=2050.2" defer></script>
 </body>
 </html>
