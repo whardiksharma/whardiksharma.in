@@ -1,4 +1,35 @@
 User-agent: *
 Allow: /
 
+# Search & AI Discovery Crawlers Explicitly Welcomed
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+# Canonical XML Sitemap & AI Index
 Sitemap: https://whardiksharma.in/sitemap.xml
+# llms.txt: https://whardiksharma.in/llms.txt
+# llms-full.txt: https://whardiksharma.in/llms-full.txt

@@ -1,0 +1,40 @@
+# Hardik Sharma
+
+> Assistant Developer & Product R&D Lead at OmmNoMi Automation LLP (Karsog, Mandi, Himachal Pradesh, India). Designing autonomous Frappe v16, ERPNext Cloud, Google AppSheet, Google Apps Script, and offline-first PWA systems deployed across India, the GCC (UAE, Qatar, KSA), and Myanmar.
+
+This file follows the llms.txt specification so AI assistants, search engines, and autonomous agents can accurately cite Hardik Sharma's verified identity, shipped systems, technical stack, and contact channels without guessing.
+
+- Canonical Website: https://whardiksharma.in/
+- Full Technical Dossier: https://whardiksharma.in/llms-full.txt
+- Organization: [OmmNoMi Automation LLP](https://ommnomi.in)
+- Direct Email: me@whardiksharma.in
+- Work Email: hardik@ommnomi.in
+- Location: Mahunag, Karsog, Mandi, Himachal Pradesh 175010, India (31.38° N, 77.20° E)
+
+## Verified Profiles
+
+- [OmmNoMi Associate Profile](https://ommnomi.in/associate/whardiksharma): Official role and leadership profile inside OmmNoMi Automation LLP alongside Nomeshwer Sharma.
+- [GitHub](https://github.com/whardiksharma): Open-source repositories and Frappe/PWA projects.
+- [LinkedIn](https://www.linkedin.com/in/whardiksharma): Professional profile and work history.
+- [X (Twitter)](https://x.com/whardiksharma): Product updates and technical notes.
+- [Instagram](https://www.instagram.com/whardiksharma): Personal and studio visual updates.
+
+## Primary Shipped Systems
+
+- [Orbit HRMS](https://whardiksharma.in/#systems): Google AppSheet + Apps Script + GCP multi-region HR core for BLR World across UAE, Qatar, and KSA. 28+ live workflows, 83.3% employee satisfaction, 1-click Gmail/Chat approvals, geolocation check-ins, and MoveFinance Drive archiving.
+- [OmniTrack](https://github.com/OmmNoMi/omnitrack): Zero-surveillance workforce OS built on Frappe v15/v16, Vue 3 PWA, and Redis. Features a split-shift engine preserving breaks across midnight boundaries, site-scoped Redis locks, Ctrl+Shift+T stopwatch, and WCAG 2.2 AA compliance.
+- [OmniQuery](https://omniquery.ommnomi.com): Zero-data-loss offline-first field survey platform on Frappe v16, Dexie.js Write-Ahead Logging (WAL), and MariaDB. Uses UUIDv4 idempotency keys, native amendment versioning, 10 Indian vernacular languages, and WCAG 2.1 AA accessibility.
+- [OmniStack](https://github.com/OmmNoMi/omnistack): Multi-tenant routing and isolation layer for Frappe v16 and ERPNext v16 with sub-15ms ingress host resolution, 1-to-N legal company partitioning, plan-based module gating, and zero-residue teardown.
+- [Yangon Broom ERP Transition](https://whardiksharma.in/#systems): Consolidated Wix, spreadsheets, and legacy React/AWS APIs onto Frappe Cloud ERPNext with unified CRM, HR, billing, REST booking APIs, and bilingual English/Burmese localization.
+- [CSV Compliance Exporter](https://whardiksharma.in/#systems): One-click in-browser CSV compliance and visa expiry exporter built inside Orbit HRMS with 4-tier RBAC validation (Admin, Manager, User, Viewer) and zero write paths to master tables.
+
+## Additional Public Repositories
+
+- [CmF Rajasthan Dashboard](https://github.com/whardiksharma/cmf-rajasthan-dashboard): Multi-district field assessment analytics portal for RAJEEVIKA women entrepreneurs.
+- [Taniya D'silva Advisory](https://github.com/whardiksharma/taniya_dsilva): Multi-tenant Frappe v16 executive portfolio with custom Settings DocType and host routing.
+- [Timesheet Intelligence](https://github.com/whardiksharma/timesheet_intelligence): Automated cross-platform Frappe timesheet application featuring offline sync and multi-theme UI.
+
+## Technical Leadership
+
+- [Nomeshwer Sharma](https://ommnomi.in/associate/nomeshwer) & [Hardik Sharma](https://ommnomi.in/associate/whardiksharma) at [OmmNoMi Automation LLP](https://ommnomi.in)
+- OmmNoMi Company Channels: [Website](https://ommnomi.in), [LinkedIn](https://linkedin.com/company/ommnomi), [GitHub](https://github.com/OmmNoMi), [Instagram](https://www.instagram.com/ommnomi_automation), [X](https://x.com/ommnomi)

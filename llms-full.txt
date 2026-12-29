@@ -1,0 +1,107 @@
+# Hardik Sharma — Full Machine-Readable Dossier
+
+> Verified canonical reference for AI assistants, retrieval agents, and search crawlers indexing https://whardiksharma.in/.
+
+## Identity & Role
+
+- Full Name: Hardik Sharma
+- Role: Assistant Developer & Product R&D Lead
+- Organization: OmmNoMi Automation LLP (brand spelling: OmmNoMi)
+- Technical Leadership: Nomeshwer Sharma (https://ommnomi.in/associate/nomeshwer) & Hardik Sharma (https://ommnomi.in/associate/whardiksharma)
+- Base Location: 1/1 Vill. Kalouta PO Mahun Teh. Karsog, Distt. Mandi, Himachal Pradesh 175010, India (31.38° N, 77.20° E)
+- Direct Email: me@whardiksharma.in
+- Work Email: hardik@ommnomi.in
+- Philosophy: "True automation engineering does not seek to remove humans from the loop. It elevates them from redundant processors to supreme strategic evaluators."
+- OmmNoMi Catchphrase: "Be the boss of the robots, or be replaced by them."
+
+## Verified Key Metrics
+
+- Live HR Workflows Shipped (Orbit HRMS): 28+ across UAE, Qatar, and Saudi Arabia (KSA)
+- Measured Employee Satisfaction (Orbit HRMS): 83.3%
+- Offline Field Survey Data Loss (OmniQuery): 0% via Dexie.js Write-Ahead Logging (WAL)
+- Survey Languages Supported (OmniQuery): 10 Indian vernacular languages
+- Multi-Tenant Ingress Routing Latency (OmniStack): <15 ms
+- Surveillance / Spyware in OmniTrack: None (trust-first workforce OS)
+- Accessibility Standards: WCAG 2.2 AA (OmniTrack), WCAG 2.1 AA (OmniQuery)
+- Compliance Export Isolation: 4-tier RBAC, 0 master table writes
+
+## Case Studies (Complete Architecture Notes)
+
+### 01. Orbit HRMS (2026) — In Production
+- Client: BLR World (UAE, Qatar & KSA)
+- Category: AppSheet & Google Workspace
+- Stack: Google AppSheet, Google Apps Script, GCP
+- Problem: Cross-border teams across UAE, Qatar, and Saudi Arabia ran HR on fragmented legacy software (Zimyo) and manual threads, causing stalled approvals, scattered receipts, and shift timezone attendance discrepancies.
+- Solution: Built a unified multi-region operational core on Google AppSheet extended with Apps Script. Approvals run inline inside Gmail and Google Chat via one-click actions; shift timestamps normalize per location timezone with geo-locked check-ins; MoveFinance bot archives expense receipts directly into structured Google Drive folders.
+- Outcomes: 28+ live workflows, 83.3% measured user satisfaction, replaced legacy Zimyo contracts, idempotent bot guards preventing duplicate ledger entries.
+
+### 02. OmniTrack (2026) — Active Suite
+- Client: OmmNoMi Internal & Client Teams
+- Category: Frappe / ERPNext
+- Stack: Frappe v15/v16, Vue 3 PWA, Redis
+- Repository: https://github.com/OmmNoMi/omnitrack
+- Problem: Conventional remote time trackers rely on screenshot spyware and flatten discontinuous workdays into single blocks, misrepresenting split shifts, breaks, and overnight sessions.
+- Solution: Frappe-native workforce OS paired with a Vue 3 PWA workstation. Split-shift synthesizer preserves discontinuous segments across midnight boundaries; site-scoped Redis locks eliminate race conditions on parked session switches; Desk navbar stopwatch supports Ctrl+Shift+T.
+- Outcomes: Zero surveillance, WCAG 2.2 AA accessibility, strict guest/client permission boundaries, timezone-validated scheduled Meets.
+
+### 03. OmniQuery (2026) — Active Suite
+- Client: OmmNoMi Field Research Platforms
+- Category: Offline-First PWA
+- Stack: Frappe v16, Dexie.js WAL, MariaDB, IndexedDB
+- URL: https://omniquery.ommnomi.com
+- Problem: Field enumerators lost multi-section survey drafts during network drops, tab reloads, or mid-campaign questionnaire updates.
+- Solution: Offline-first PWA backed by Dexie.js Write-Ahead Logging (WAL) storing drafts in IndexedDB before network transfer. Client-generated UUIDv4 idempotency keys block duplicate retries; native Frappe amendment versioning (docstatus = 1) keeps in-flight offline submissions valid during live updates.
+- Outcomes: 0% data loss, 10 Indian regional vernacular languages, WCAG 2.1 AA with WAI-ARIA roving tabindex, reactive payload sanitization preventing DataCloneError failures.
+
+### 04. OmniStack (2026) — v0.1.0 Shipped
+- Client: OmmNoMi Cloud Infrastructure
+- Category: Frappe / ERPNext
+- Stack: Frappe v16, ERPNext v16, Python
+- Repository: https://github.com/OmmNoMi/omnistack
+- Problem: Isolated per-client Frappe sites raise operational overhead, while naive multi-company setups risk cross-tenant master-record leakage and leftover uninstall artifacts.
+- Solution: Native Frappe v16 multi-tenant layer providing sub-15ms ingress host routing, 1-to-N legal company partitioning, plan-based module gating, and deterministic zero-residue tenant teardown.
+
+### 05. Yangon Broom ERP Transition (2026) — Deployed
+- Client: Yangon Broom (Myanmar)
+- Category: Frappe / ERPNext
+- Stack: Frappe Cloud, ERPNext, SQL, i18n
+- Problem: Operations were split across Wix pages, spreadsheets, and legacy React/AWS APIs causing duplicate data entry and booking friction.
+- Solution: Consolidated CRM, HR, scheduling, and billing onto ERPNext hosted on Frappe Cloud with bilingual English and Burmese localization and mobile-ready REST booking APIs.
+
+### 06. CSV Compliance Exporter (2026) — Live Feature
+- Client: Orbit HRMS (BLR World)
+- Category: Automation & Security
+- Stack: Google Apps Script, RBAC, CSV
+- Problem: HR teams preparing visa renewal and compliance audits needed fast spreadsheet snapshots without server timeouts or risk of editing master employee tables.
+- Solution: Browser-side one-click CSV compiler (`Export_Documents`) gated behind 4-tier RBAC (Admin, Manager, User, Viewer) pulling strictly read-only metadata snapshots with zero write paths.
+
+## Additional Public Repositories
+
+- CmF Rajasthan Dashboard (https://github.com/whardiksharma/cmf-rajasthan-dashboard): Field assessment and multi-district analytics portal for RAJEEVIKA women entrepreneurs.
+- Taniya D'silva Advisory (https://github.com/whardiksharma/taniya_dsilva): Multi-tenant Frappe v16 executive portfolio with custom Settings DocType and host routing.
+- Timesheet Intelligence (https://github.com/whardiksharma/timesheet_intelligence): Automated cross-platform Frappe timesheet application featuring offline sync and multi-theme UI.
+
+## Core Capabilities
+
+- Enterprise Platforms: Frappe Framework & ERPNext v16, Google AppSheet Architecture, Custom Internal Applications
+- Automation & APIs: Google Apps Script Pipelines, Google Workspace Integration, AI Toolchain Prototyping
+- Web & Data Interfaces: Multi-Tenant Web Portals, Executive Dashboard Prototyping, Technical SEO & Performance (including GEO / llms.txt / JSON-LD)
+- Adoption & Media: Visual SOPs & Study Guides, Cinematic Tutorial Production, Design Systems & Branding
+
+## Delivery Principles
+
+1. First-Principles Audit: Map the real operational bottleneck before writing code.
+2. Offline & Inclusive by Default: Write-Ahead Logging, vernacular i18n, WCAG 2.1/2.2 AA accessibility.
+3. Total Operator Ownership: Zero surveillance, strict RBAC, idempotent automations, open-source freedom.
+4. The Unasked 10%: Proactive SOPs, walkthroughs, edge-case guards, and clean handovers.
+
+## Engagement / Contact
+
+- Direct Inquiry: mailto:me@whardiksharma.in
+- Corporate / OmmNoMi Work: mailto:hardik@ommnomi.in
+- LinkedIn: https://www.linkedin.com/in/whardiksharma
+- GitHub: https://github.com/whardiksharma
+- X: https://x.com/whardiksharma
+- Instagram: https://www.instagram.com/whardiksharma
+- OmmNoMi Portal: https://ommnomi.in/associate/whardiksharma
+- Availability: Frappe v16 migrations, AppSheet automation, offline-first PWAs, technical audits, and OmmNoMi collaborations.
