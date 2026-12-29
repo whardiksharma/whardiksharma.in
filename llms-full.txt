@@ -9,8 +9,6 @@
 - Organization: OmmNoMi Automation LLP (brand spelling: OmmNoMi)
 - Technical Leadership: Nomeshwer Sharma (https://ommnomi.in/associate/nomeshwer) & Hardik Sharma (https://ommnomi.in/associate/whardiksharma)
 - Base Location: 1/1 Vill. Kalouta PO Mahun Teh. Karsog, Distt. Mandi, Himachal Pradesh 175010, India (31.38° N, 77.20° E)
-- Direct Email: me@whardiksharma.in
-- Work Email: hardik@ommnomi.in
 - Philosophy: "True automation engineering does not seek to remove humans from the loop. It elevates them from redundant processors to supreme strategic evaluators."
 - OmmNoMi Catchphrase: "Be the boss of the robots, or be replaced by them."
 
@@ -95,13 +93,10 @@
 3. Total Operator Ownership: Zero surveillance, strict RBAC, idempotent automations, open-source freedom.
 4. The Unasked 10%: Proactive SOPs, walkthroughs, edge-case guards, and clean handovers.
 
-## Engagement / Contact
+## Connect (Social Channels Only)
 
-- Direct Inquiry: mailto:me@whardiksharma.in
-- Corporate / OmmNoMi Work: mailto:hardik@ommnomi.in
 - LinkedIn: https://www.linkedin.com/in/whardiksharma
 - GitHub: https://github.com/whardiksharma
 - X: https://x.com/whardiksharma
 - Instagram: https://www.instagram.com/whardiksharma
 - OmmNoMi Portal: https://ommnomi.in/associate/whardiksharma
-- Availability: Frappe v16 migrations, AppSheet automation, offline-first PWAs, technical audits, and OmmNoMi collaborations.

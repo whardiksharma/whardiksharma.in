@@ -22,17 +22,6 @@
     tt = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
-  async function copy(text, label) {
-    try { await navigator.clipboard.writeText(text); toast("Copied " + (label || text)); }
-    catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); toast("Copied " + (label || text)); } catch (e) { toast(text); }
-      document.body.removeChild(ta);
-    }
-  }
-
   /* Theme */
   function setTheme(theme) {
     const next = theme === "light" ? "light" : "dark";
@@ -180,7 +169,7 @@
       <div class="dr-sec"><h4>04 // Technical Note</h4><p>${esc(c.techNote)}</p></div>
       <div class="dr-foot">
         ${c.sourceUrl ? `<a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">${esc(c.sourceLabel)} ↗</a>` : `<span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-3)">${esc(c.sourceLabel)}</span>`}
-        <a href="#contact" class="btn btn-glow" id="dr-cta">Discuss a Similar System →</a>
+        <a href="#contact" class="btn btn-glow" id="dr-cta">Connect on Social →</a>
       </div>`;
 
     bg.classList.add("open"); bg.setAttribute("aria-hidden", "false");
@@ -226,21 +215,6 @@
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
-  }
-
-  /* Inquiry Form */
-  function initForm() {
-    const f = document.getElementById("inq-form");
-    if (!f) return;
-    f.addEventListener("submit", e => {
-      e.preventDefault();
-      const name = document.getElementById("inq-name").value.trim();
-      const org = document.getElementById("inq-org").value.trim();
-      const topic = document.getElementById("inq-topic").value;
-      const msg = document.getElementById("inq-msg").value.trim();
-      window.location.href = `mailto:${D.profile.email}?subject=${encodeURIComponent("[" + topic + "] Inquiry from " + name)}&body=${encodeURIComponent(`Hi Hardik,\n\n${msg}\n\n— ${name}${org ? "\n" + org : ""}`)}`;
-      toast("Drafting inquiry email in your mail client...");
-    });
   }
 
   /* Boot */
@@ -289,8 +263,6 @@
 
     document.getElementById("drawer-bg")?.addEventListener("click", e => { if (e.target.id === "drawer-bg") closeDrawer(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
-    document.querySelectorAll("[data-copy-email]").forEach(b => b.addEventListener("click", () => copy(D.profile.email, D.profile.email)));
-    document.querySelectorAll("[data-copy-work]").forEach(b => b.addEventListener("click", () => copy(D.profile.workEmail, D.profile.workEmail)));
 
     // Scroll spy nav (clear highlight when scrolled near top hero)
     const links = document.querySelectorAll(".nav a[href^='#']");
@@ -308,7 +280,6 @@
     bindSystems();
     renderCapabilities();
     initPointerFX();
-    initForm();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
