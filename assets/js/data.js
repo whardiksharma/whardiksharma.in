@@ -247,16 +247,16 @@ window.SITE_DATA = {
 
   additionalWork: [
     {
-      tag: "Analytics Portal",
-      title: "CmF Rajasthan Dashboard",
-      desc: "Field assessment and multi-district analytics portal for RAJEEVIKA women entrepreneurs.",
-      url: "https://github.com/whardiksharma/cmf-rajasthan-dashboard"
+      tag: "Survey Systems",
+      title: "Survey Creation & Analytics",
+      desc: "Multi-district field survey creation, filtering, and analytics portal.",
+      url: "https://github.com/whardiksharma"
     },
     {
-      tag: "Frappe Web",
-      title: "Taniya D'silva Advisory",
-      desc: "Multi-tenant Frappe v16 executive portfolio with custom Settings DocType and host routing.",
-      url: "https://github.com/whardiksharma/taniya_dsilva"
+      tag: "Multi-Tenant Frappe",
+      title: "Multi-Tenant Portfolio Creation",
+      desc: "Portfolio creation in multi-tenant Frappe v16 with custom Settings DocType and host routing.",
+      url: "https://github.com/whardiksharma"
     },
     {
       tag: "Time Tracking",
