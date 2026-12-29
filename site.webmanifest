@@ -1,11 +1,11 @@
 {
-  "name": "Hardik Sharma — Product R&D & Systems Architecture",
-  "short_name": "Hardik.OS",
+  "name": "Hardik Sharma — Systems Architecture & Product R&D",
+  "short_name": "Hardik Sharma",
   "description": "Portfolio of Hardik Sharma, Assistant Developer & Product R&D Lead at OmmNoMi Automation LLP.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#05070B",
-  "theme_color": "#05070B",
+  "background_color": "#F9F8F6",
+  "theme_color": "#F9F8F6",
   "icons": [
     {
       "src": "./assets/favicon.png",
