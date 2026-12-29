@@ -56,7 +56,7 @@
   /* Pure-CSS Live Miniature System Simulations */
   function simHtml(id) {
     switch (id) {
-      case "orbit-hrms":
+      case "global-hrms":
         return `<div class="sim-sim-inner">
           <div class="sim-flow">
             <span class="sim-node">AppSheet</span>
@@ -64,7 +64,7 @@
             <span class="sim-node">Drive</span>
             <span class="sim-packet" aria-hidden="true"></span>
           </div>
-          <div class="sim-tz-row" style="margin-top:16px"><span>UAE +4</span><span>·</span><span>Qatar +3</span><span>·</span><span>KSA +3</span></div>
+          <div class="sim-tz-row" style="margin-top:16px"><span>TZ-A</span><span>·</span><span>TZ-B</span><span>·</span><span>TZ-C</span></div>
         </div>`;
       case "omnitrack":
         return `<div class="sim-gantt">
@@ -82,11 +82,11 @@
           <div class="lane"><span>tenant-b</span><div class="lane-line"><i style="animation-delay:0.5s;background:#38BDF8"></i></div><span>&lt;15ms</span></div>
           <div class="lane"><span>tenant-c</span><div class="lane-line"><i style="animation-delay:1s;background:#34D399"></i></div><span>&lt;15ms</span></div>
         </div>`;
-      case "yangon-broom":
+      case "erp-consolidation":
         return `<div class="sim-merge">
-          <div class="sim-stack"><span class="sim-chip">Wix</span><span class="sim-chip">React / AWS</span><span class="sim-chip">Sheets</span></div>
+          <div class="sim-stack"><span class="sim-chip">Web CMS</span><span class="sim-chip">Legacy API</span><span class="sim-chip">Sheets</span></div>
           <span style="color:var(--amber);font-weight:700">→</span>
-          <div class="sim-core">ERPNext SQL<br><small style="font-weight:500">EN · Burmese</small></div>
+          <div class="sim-core">ERPNext SQL<br><small style="font-weight:500">Multilingual</small></div>
         </div>`;
       default:
         return `<div class="sim-rbac">

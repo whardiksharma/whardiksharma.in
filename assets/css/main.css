@@ -655,7 +655,7 @@ button { background: none; border: none; cursor: pointer; }
 }
 .sim-label { position: absolute; top: 9px; right: 12px; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em; color: var(--ink-3); text-transform: uppercase; }
 
-/* Sim 1: Orbit HRMS Packet Flow */
+/* Sim 1: Multi-Region HRMS Packet Flow */
 .sim-flow { container-type: inline-size; display: flex; align-items: center; justify-content: space-between; position: relative; padding: 0 6px; }
 .sim-flow::before { content: ""; position: absolute; left: 26px; right: 26px; top: 50%; height: 2px; background: var(--line-hi); }
 .sim-packet { position: absolute; top: calc(50% - 4px); left: 20px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: packet-travel 2.8s ease-in-out infinite; }
@@ -678,7 +678,7 @@ button { background: none; border: none; cursor: pointer; }
 .lane-line { flex: 1; height: 6px; border-radius: 99px; background: var(--line); position: relative; overflow: hidden; }
 .lane-line i { position: absolute; inset: 0; width: 38%; border-radius: 99px; background: var(--purple); animation: route-blink 2s ease-in-out infinite; }
 
-/* Sim 5: Yangon Broom 3->1 Merge */
+/* Sim 5: Cloud ERP Consolidation Merge */
 .sim-merge { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 0.6rem; }
 .sim-stack { display: flex; flex-direction: column; gap: 5px; }
 .sim-chip { padding: 4px 8px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); text-align: center; }

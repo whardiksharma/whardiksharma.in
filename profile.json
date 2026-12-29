@@ -13,7 +13,7 @@
     "geo": {
       "@type": "GeoCoordinates",
       "latitude": 31.38,
-      "longitude": 77.20
+      "longitude": 77.2
     }
   },
   "worksFor": {
@@ -64,9 +64,9 @@
   "hasPart": [
     {
       "@type": "SoftwareApplication",
-      "name": "Orbit HRMS",
+      "name": "Multi-Region HRMS Platform",
       "applicationCategory": "BusinessApplication",
-      "description": "Multi-region HR core on Google AppSheet and Apps Script for BLR World across UAE, Qatar, and KSA with 28+ workflows and 83.3% satisfaction."
+      "description": "Cross-border HR operations platform on Google AppSheet and Apps Script with 28+ automated workflows, inline email/chat approvals, timezone normalization, and automated document archiving."
     },
     {
       "@type": "SoftwareApplication",
@@ -91,19 +91,20 @@
     },
     {
       "@type": "SoftwareApplication",
-      "name": "Yangon Broom ERP Transition",
+      "name": "Cloud ERP Consolidation",
       "applicationCategory": "BusinessApplication",
-      "description": "ERPNext Cloud migration unifying CRM, HR, scheduling, and billing with English/Burmese localization and REST booking APIs."
+      "description": "Unified Frappe Cloud ERPNext migration consolidating legacy web portals, spreadsheets, and APIs into CRM, HR, billing, multilingual UI, and REST booking endpoints."
     },
     {
       "@type": "SoftwareApplication",
-      "name": "CSV Compliance Exporter",
+      "name": "RBAC Compliance Export Engine",
       "applicationCategory": "BusinessApplication",
-      "description": "One-click in-browser CSV compliance and visa expiry exporter gated behind 4-tier RBAC with read-only isolation inside Orbit HRMS."
+      "description": "One-click in-browser compliance snapshot exporter gated behind 4-tier RBAC with strictly read-only isolation from master operational tables."
     }
   ],
   "contactChannel": "social_only",
   "llmsIndex": "https://whardiksharma.in/llms.txt",
   "llmsFull": "https://whardiksharma.in/llms-full.txt",
-  "dateModified": "2026-12-29"
+  "dateModified": "2026-12-29",
+  "confidentialityNote": "Client identities and private deployment specifics are generalized to protect client privacy."
 }

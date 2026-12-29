@@ -15,8 +15,8 @@
 
 ## Verified Key Metrics
 
-- Live HR Workflows Shipped (Orbit HRMS): 28+ across UAE, Qatar, and Saudi Arabia (KSA)
-- Measured Employee Satisfaction (Orbit HRMS): 83.3%
+- Live HR Workflows Shipped (Multi-Region HRMS): 28+ across multiple regional timezones
+- Approval Experience: 1-click inline email & chat actions
 - Offline Field Survey Data Loss (OmniQuery): 0% via Dexie.js Write-Ahead Logging (WAL)
 - Survey Languages Supported (OmniQuery): 10 Indian vernacular languages
 - Multi-Tenant Ingress Routing Latency (OmniStack): <15 ms
@@ -26,13 +26,13 @@
 
 ## Case Studies (Complete Architecture Notes)
 
-### 01. Orbit HRMS (2026) — In Production
-- Client: BLR World (UAE, Qatar & KSA)
+### 01. Multi-Region HRMS Platform (2026) — In Production
+- Client: Confidential Enterprise Deployment
 - Category: AppSheet & Google Workspace
 - Stack: Google AppSheet, Google Apps Script, GCP
-- Problem: Cross-border teams across UAE, Qatar, and Saudi Arabia ran HR on fragmented legacy software (Zimyo) and manual threads, causing stalled approvals, scattered receipts, and shift timezone attendance discrepancies.
-- Solution: Built a unified multi-region operational core on Google AppSheet extended with Apps Script. Approvals run inline inside Gmail and Google Chat via one-click actions; shift timestamps normalize per location timezone with geo-locked check-ins; MoveFinance bot archives expense receipts directly into structured Google Drive folders.
-- Outcomes: 28+ live workflows, 83.3% measured user satisfaction, replaced legacy Zimyo contracts, idempotent bot guards preventing duplicate ledger entries.
+- Problem: Distributed teams operating across multiple timezones relied on disconnected legacy HR tools and manual threads, causing stalled approvals, scattered receipts, and timezone attendance mismatches.
+- Solution: Built a unified multi-region operational core on Google AppSheet extended with Apps Script. Approvals run inline inside Gmail and Google Chat via one-click actions; shift timestamps normalize per regional timezone with geo-validated check-ins; an automated filing bot archives expense documents directly into structured Google Drive folders.
+- Outcomes: 28+ automated workflows, streamlined cross-border adoption, idempotent bot guards preventing duplicate ledger entries.
 
 ### 02. OmniTrack (2026) — Active Suite
 - Client: OmmNoMi Internal & Client Teams
@@ -60,19 +60,19 @@
 - Problem: Isolated per-client Frappe sites raise operational overhead, while naive multi-company setups risk cross-tenant master-record leakage and leftover uninstall artifacts.
 - Solution: Native Frappe v16 multi-tenant layer providing sub-15ms ingress host routing, 1-to-N legal company partitioning, plan-based module gating, and deterministic zero-residue tenant teardown.
 
-### 05. Yangon Broom ERP Transition (2026) — Deployed
-- Client: Yangon Broom (Myanmar)
+### 05. Cloud ERP Consolidation (2026) — Deployed
+- Client: Confidential Service Business
 - Category: Frappe / ERPNext
 - Stack: Frappe Cloud, ERPNext, SQL, i18n
-- Problem: Operations were split across Wix pages, spreadsheets, and legacy React/AWS APIs causing duplicate data entry and booking friction.
-- Solution: Consolidated CRM, HR, scheduling, and billing onto ERPNext hosted on Frappe Cloud with bilingual English and Burmese localization and mobile-ready REST booking APIs.
+- Problem: Operations were split across disconnected web portals, spreadsheets, and legacy cloud APIs causing duplicate data entry and scheduling friction.
+- Solution: Consolidated CRM, HR, scheduling, and billing onto ERPNext hosted on Frappe Cloud with multilingual localization and mobile-ready REST booking APIs.
 
-### 06. CSV Compliance Exporter (2026) — Live Feature
-- Client: Orbit HRMS (BLR World)
+### 06. RBAC Compliance Export Engine (2026) — Live Feature
+- Client: Confidential Enterprise HR Module
 - Category: Automation & Security
 - Stack: Google Apps Script, RBAC, CSV
-- Problem: HR teams preparing visa renewal and compliance audits needed fast spreadsheet snapshots without server timeouts or risk of editing master employee tables.
-- Solution: Browser-side one-click CSV compiler (`Export_Documents`) gated behind 4-tier RBAC (Admin, Manager, User, Viewer) pulling strictly read-only metadata snapshots with zero write paths.
+- Problem: Operations teams preparing periodic compliance and renewal audits needed instant spreadsheet snapshots without server timeouts or risk of editing master records.
+- Solution: Browser-side one-click CSV compiler gated behind 4-tier RBAC (Admin, Manager, User, Viewer), pulling strictly read-only metadata snapshots with zero write paths.
 
 ## Additional Public Repositories
 
@@ -101,3 +101,7 @@
 - X: https://x.com/whardiksharma
 - Instagram: https://www.instagram.com/whardiksharma
 - OmmNoMi Portal: https://ommnomi.in/associate/whardiksharma
+
+## Confidentiality Notice
+
+- Client identities and private deployment details are intentionally generalized into architectural case summaries to respect client privacy and NDAs.

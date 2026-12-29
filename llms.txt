@@ -1,6 +1,6 @@
 # Hardik Sharma
 
-> Assistant Developer & Product R&D Lead at OmmNoMi Automation LLP (Karsog, Mandi, Himachal Pradesh, India). Designing autonomous Frappe v16, ERPNext Cloud, Google AppSheet, Google Apps Script, and offline-first PWA systems deployed across India, the GCC (UAE, Qatar, KSA), and Myanmar.
+> Assistant Developer & Product R&D Lead at OmmNoMi Automation LLP (Karsog, Mandi, Himachal Pradesh, India). Designing autonomous Frappe v16, ERPNext Cloud, Google AppSheet, Google Apps Script, and offline-first PWA systems deployed for global distributed teams.
 
 This file follows the llms.txt specification so AI assistants, search engines, and autonomous agents can accurately cite Hardik Sharma's verified identity, shipped systems, technical stack, and contact channels without guessing.
 
@@ -21,12 +21,12 @@ This file follows the llms.txt specification so AI assistants, search engines, a
 
 ## Primary Shipped Systems
 
-- [Orbit HRMS](https://whardiksharma.in/#systems): Google AppSheet + Apps Script + GCP multi-region HR core for BLR World across UAE, Qatar, and KSA. 28+ live workflows, 83.3% employee satisfaction, 1-click Gmail/Chat approvals, geolocation check-ins, and MoveFinance Drive archiving.
+- [Multi-Region HRMS Platform](https://whardiksharma.in/#systems): Confidential enterprise HR platform on Google AppSheet + Apps Script + GCP with 28+ automated workflows, inline email/chat approvals, timezone normalization, geo-validated check-ins, and automated Drive archiving.
 - [OmniTrack](https://github.com/OmmNoMi/omnitrack): Zero-surveillance workforce OS built on Frappe v15/v16, Vue 3 PWA, and Redis. Features a split-shift engine preserving breaks across midnight boundaries, site-scoped Redis locks, Ctrl+Shift+T stopwatch, and WCAG 2.2 AA compliance.
 - [OmniQuery](https://omniquery.ommnomi.com): Zero-data-loss offline-first field survey platform on Frappe v16, Dexie.js Write-Ahead Logging (WAL), and MariaDB. Uses UUIDv4 idempotency keys, native amendment versioning, 10 Indian vernacular languages, and WCAG 2.1 AA accessibility.
 - [OmniStack](https://github.com/OmmNoMi/omnistack): Multi-tenant routing and isolation layer for Frappe v16 and ERPNext v16 with sub-15ms ingress host resolution, 1-to-N legal company partitioning, plan-based module gating, and zero-residue teardown.
-- [Yangon Broom ERP Transition](https://whardiksharma.in/#systems): Consolidated Wix, spreadsheets, and legacy React/AWS APIs onto Frappe Cloud ERPNext with unified CRM, HR, billing, REST booking APIs, and bilingual English/Burmese localization.
-- [CSV Compliance Exporter](https://whardiksharma.in/#systems): One-click in-browser CSV compliance and visa expiry exporter built inside Orbit HRMS with 4-tier RBAC validation (Admin, Manager, User, Viewer) and zero write paths to master tables.
+- [Cloud ERP Consolidation](https://whardiksharma.in/#systems): Confidential service-business migration consolidating legacy web portals, spreadsheets, and APIs onto Frappe Cloud ERPNext with unified CRM, HR, billing, REST booking APIs, and multilingual localization.
+- [RBAC Compliance Export Engine](https://whardiksharma.in/#systems): One-click in-browser compliance snapshot exporter gated behind 4-tier RBAC validation (Admin, Manager, User, Viewer) with strictly read-only master-table isolation.
 
 ## Additional Public Repositories
 

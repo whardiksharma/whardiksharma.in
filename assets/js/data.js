@@ -24,41 +24,41 @@ window.SITE_DATA = {
 
   caseStudies: [
     {
-      id: "orbit-hrms",
+      id: "global-hrms",
       num: "01",
-      title: "Orbit HRMS",
-      headline: "Replacing legacy Zimyo across three Gulf markets with 28+ unified HR workflows.",
+      title: "Multi-Region HRMS Platform",
+      headline: "Consolidating fragmented regional HR operations into 28+ automated workflows.",
       category: "appsheet",
       categoryLabel: "AppSheet & Workspace",
       stack: "Google AppSheet · Apps Script · GCP",
-      outcomeShort: "28+ workflows · 83.3% satisfaction",
+      outcomeShort: "28+ workflows · multi-timezone",
       year: "2026",
-      client: "BLR World · UAE, Qatar & KSA",
+      client: "Enterprise Client (Confidential)",
       status: "In Production",
       role: "Architecture, Workflow Automation & Deployment",
       metrics: [
         { label: "Live Workflows", value: "28+" },
-        { label: "User Satisfaction", value: "83.3%" },
-        { label: "Jurisdictions", value: "UAE, Qatar, KSA" },
+        { label: "Approvals", value: "1-Click Inline" },
+        { label: "Rollout Scope", value: "Multi-Region" },
         { label: "Platform", value: "AppSheet + GCP" }
       ],
-      before: "Cross-border teams across the UAE, Qatar, and Saudi Arabia ran HR operations on fragmented legacy software (Zimyo) and manual threads. Approvals stalled inside crowded inboxes, receipts accumulated in ad-hoc folders, and shift timezone differences introduced recurring attendance discrepancies.",
-      architecture: "Built a single multi-region operational core on Google AppSheet extended with Google Apps Script. Rather than forcing employees into another browser tab, approvals execute directly inside Gmail and Google Chat via one-click interactive actions. Shift timestamps normalize against each location's timezone, paired with geolocation-locked check-ins and an automated MoveFinance receipt archiver filing directly to Google Drive.",
+      before: "Distributed teams operating across multiple timezones relied on disconnected legacy HR software and manual threads. Approvals stalled in crowded inboxes, expense receipts piled up in ad-hoc folders, and timezone drift created recurring attendance mismatches.",
+      architecture: "Engineered a unified multi-region operational core on Google AppSheet extended with Google Apps Script. Approvals execute inline inside Gmail and Google Chat via one-click actions rather than forcing context switches. Shift timestamps normalize automatically per region, paired with geo-validated check-ins and an automated receipt-archiving pipeline straight to Google Drive.",
       diagram: [
         { tier: "01 / Capture", title: "AppSheet Mobile", note: "Geo-locked check-ins" },
-        { tier: "02 / Normalize", title: "TZ Shift Engine", note: "UAE · QA · KSA rules" },
+        { tier: "02 / Normalize", title: "TZ Shift Engine", note: "Multi-region rules" },
         { tier: "03 / Approve", title: "Gmail & Chat Bus", note: "1-click action dispatch" },
-        { tier: "04 / Archive", title: "MoveFinance Bot", note: "Drive + master ledger" }
+        { tier: "04 / Archive", title: "Filing Bot", note: "Drive + master ledger" }
       ],
       highlights: [
         "1-click interactive email and Google Chat approvals eliminating approval back-and-forth.",
-        "MoveFinance bot automatically classifies and archives expense receipts into structured Drive folders.",
+        "Automated bot classifies and archives expense documents into structured Drive folders.",
         "Multi-country shift timezone compensation with strict geolocation check-in validation.",
-        "Replaced legacy Zimyo contracts with an 83.3% measured employee satisfaction score."
+        "Replaced legacy HR subscriptions with high adoption and streamlined daily workflows."
       ],
       techNote: "Built on decoupled relational tables with idempotent bot guards to prevent duplicate ledger inserts during concurrent edits or delayed mobile syncs.",
       sourceUrl: null,
-      sourceLabel: "Private client deployment"
+      sourceLabel: "Private enterprise deployment"
     },
     {
       id: "omnitrack",
@@ -172,65 +172,65 @@ window.SITE_DATA = {
       sourceLabel: "View repository on GitHub"
     },
     {
-      id: "yangon-broom",
+      id: "erp-consolidation",
       num: "05",
-      title: "Yangon Broom ERP Transition",
-      headline: "Consolidating Wix, spreadsheets, and legacy React/AWS into one ERPNext cloud core.",
+      title: "Cloud ERP Consolidation",
+      headline: "Consolidating fragmented web portals, spreadsheets, and legacy APIs into one ERPNext core.",
       category: "frappe",
       categoryLabel: "Frappe / ERPNext",
       stack: "Frappe Cloud · ERPNext · SQL · i18n",
-      outcomeShort: "Unified CRM, HR & billing · EN/MY",
+      outcomeShort: "Unified CRM, HR & billing · i18n",
       year: "2026",
-      client: "Yangon Broom",
+      client: "Service Business (Confidential)",
       status: "Deployed",
       role: "Migration Architecture & Localization",
       metrics: [
         { label: "Booking Goal", value: "100% Automated" },
-        { label: "Languages", value: "English & Burmese" },
+        { label: "Localization", value: "Multilingual i18n" },
         { label: "Database", value: "Frappe Cloud SQL" },
         { label: "Unified Scope", value: "CRM · HR · Billing" }
       ],
-      before: "Operations ran across brittle disconnected tools—Wix web pages, manual spreadsheets, and unstable legacy React/AWS APIs—creating booking friction, duplicate entry, and limited visibility for managers.",
-      architecture: "Migrated operational data and workflows onto open-source ERPNext hosted on Frappe Cloud, unifying CRM, HR, scheduling, and invoicing behind clean REST APIs ready for future mobile apps and bilingual Burmese/English field teams.",
+      before: "Day-to-day operations were split across brittle disconnected web pages, manual spreadsheets, and unstable legacy cloud APIs—creating booking friction, duplicate data entry, and limited operational visibility.",
+      architecture: "Migrated operational data and workflows onto open-source ERPNext hosted on Frappe Cloud, unifying CRM, HR, scheduling, and invoicing behind clean REST APIs built for mobile apps and multilingual field teams.",
       diagram: [
-        { tier: "01 / Legacy", title: "Wix + React + Sheets", note: "Fragmented AWS APIs" },
+        { tier: "01 / Legacy", title: "Web + Legacy APIs", note: "Fragmented sheets" },
         { tier: "02 / Consolidate", title: "ERPNext Core", note: "CRM · HR · Invoicing" },
-        { tier: "03 / Localize", title: "EN / Burmese i18n", note: "Ops & staff clarity" },
+        { tier: "03 / Localize", title: "Multilingual i18n", note: "Ops & staff clarity" },
         { tier: "04 / Expose", title: "REST Booking API", note: "Mobile-ready surface" }
       ],
       highlights: [
-        "Consolidated Wix, custom spreadsheets, and legacy React APIs into one dashboard.",
-        "Bilingual Burmese and English (i18n) configuration for cleaning crews and coordinators.",
+        "Consolidated legacy web portals, spreadsheets, and custom APIs into one unified dashboard.",
+        "Multilingual (i18n) interface configured for distributed field teams and coordinators.",
         "Automated calendar booking pipeline exposing clean REST endpoints for mobile apps."
       ],
       techNote: "Eliminated fragmented hosting overhead by standardizing on Frappe Cloud managed SQL infrastructure.",
       sourceUrl: null,
-      sourceLabel: "Client cloud migration"
+      sourceLabel: "Private cloud migration"
     },
     {
-      id: "csv-exporter",
+      id: "rbac-exporter",
       num: "06",
-      title: "CSV Compliance Exporter",
-      headline: "One-click RBAC document and visa expiry reporting built directly inside Orbit HRMS.",
+      title: "RBAC Compliance Export Engine",
+      headline: "One-click RBAC compliance and renewal reporting built with read-only master isolation.",
       category: "automation",
       categoryLabel: "Automation & Security",
       stack: "Google Apps Script · RBAC · CSV",
       outcomeShort: "4-tier RBAC · Read-only isolation",
       year: "2026",
-      client: "Orbit HRMS · BLR World",
+      client: "Enterprise HR Module (Confidential)",
       status: "Live Feature",
       role: "Feature Engineering & Security Controls",
       metrics: [
-        { label: "Action", value: "Export_Documents" },
+        { label: "Execution", value: "In-Browser CSV" },
         { label: "Access Control", value: "4-Tier RBAC" },
         { label: "Master Writes", value: "0 (Read-Only)" },
         { label: "Format", value: "Native CSV" }
       ],
-      before: "HR administrators preparing visa renewal and compliance audits needed fast spreadsheet snapshots without suffering server delays or exposing master employee tables to accidental edits.",
-      architecture: "Engineered a native one-click browser-side CSV compiler inside Orbit HRMS gated behind strict four-tier role validation (Admin, Manager, User, Viewer) pulling strictly read-only snapshots of metadata and expiry alerts.",
+      before: "Operations teams preparing periodic compliance and document-renewal audits needed instant spreadsheet snapshots without server timeouts or exposing master records to accidental edits.",
+      architecture: "Engineered a native one-click browser-side CSV compiler gated behind strict four-tier role validation (Admin, Manager, User, Viewer), pulling strictly read-only snapshots of document metadata and renewal alerts.",
       diagram: [
         { tier: "01 / Verify", title: "4-Tier RBAC Gate", note: "Admin · Mgr · User · Viewer" },
-        { tier: "02 / Read", title: "Read-Only Query", note: "Visa & expiry metadata" },
+        { tier: "02 / Read", title: "Read-Only Query", note: "Renewal metadata" },
         { tier: "03 / Compile", title: "Browser CSV Build", note: "No server timeout lag" },
         { tier: "04 / Deliver", title: "Audit-Ready File", note: "Instant download" }
       ],
@@ -241,7 +241,7 @@ window.SITE_DATA = {
       ],
       techNote: "Scoped strictly to authorized metadata fields with zero write paths exposed to export actions.",
       sourceUrl: null,
-      sourceLabel: "Deployed inside Orbit HRMS"
+      sourceLabel: "Private enterprise module"
     }
   ],
 
