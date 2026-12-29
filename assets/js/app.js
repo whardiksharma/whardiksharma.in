@@ -22,13 +22,15 @@
     tt = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
-  /* Theme */
-  function setTheme(theme) {
-    const next = theme === "light" ? "light" : "dark";
+  /* Theme: manual toggle -> OS preference -> Light fallback */
+  function applyTheme(theme, persist) {
+    const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", next === "light" ? "#F4F7FC" : "#0B0F1A");
-    try { localStorage.setItem(THEME_KEY, next); } catch (_) { /* ignore */ }
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) { /* ignore */ }
+    }
     document.querySelectorAll("[data-theme-set]").forEach(b => {
       b.setAttribute("aria-pressed", b.dataset.themeSet === next ? "true" : "false");
     });
@@ -227,10 +229,19 @@
 
   /* Boot */
   function boot() {
-    let saved = "dark";
-    try { saved = localStorage.getItem(THEME_KEY) || "dark"; } catch (_) {}
-    setTheme(saved);
-    document.querySelectorAll("[data-theme-set]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
+    const mqDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
+    const initialTheme = (saved === "light" || saved === "dark") ? saved : (mqDark && mqDark.matches ? "dark" : "light");
+    applyTheme(initialTheme, false);
+    document.querySelectorAll("[data-theme-set]").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.themeSet, true)));
+    if (mqDark && mqDark.addEventListener) {
+      mqDark.addEventListener("change", e => {
+        let manual = null;
+        try { manual = localStorage.getItem(THEME_KEY); } catch (_) {}
+        if (manual !== "light" && manual !== "dark") applyTheme(e.matches ? "dark" : "light", false);
+      });
+    }
 
     // Hero Constellation Node Clicks -> Architecture Blueprint Drawer
     document.querySelectorAll("[data-open-case]").forEach(btn => btn.addEventListener("click", () => {
