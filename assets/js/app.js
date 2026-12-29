@@ -318,10 +318,34 @@
         if (en.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
       }), { rootMargin: "-30% 0px -58% 0px" });
       links.forEach(a => { const s = document.getElementById(a.getAttribute("href").slice(1)); if (s) obs.observe(s); });
-      window.addEventListener("scroll", () => {
-        if (window.scrollY < 200) links.forEach(a => a.classList.remove("active"));
-      }, { passive: true });
     }
+
+    // Smart auto-hide header: hide on scroll down, reveal on scroll up (+ focusin safety for WCAG 2.2)
+    const header = document.querySelector(".site-header");
+    if (header) header.addEventListener("focusin", () => header.classList.remove("nav-hidden"));
+    let lastScrollY = window.scrollY || 0;
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.max(0, window.scrollY || 0);
+        if (y < 200) links.forEach(a => a.classList.remove("active"));
+        if (header) {
+          const menuOpen = mNav && mNav.classList.contains("open");
+          const drawerOpen = document.body.classList.contains("drawer-open");
+          if (y < 80 || menuOpen || drawerOpen) {
+            header.classList.remove("nav-hidden");
+          } else if (y > lastScrollY + 6) {
+            header.classList.add("nav-hidden");
+          } else if (y < lastScrollY - 6) {
+            header.classList.remove("nav-hidden");
+          }
+        }
+        lastScrollY = y;
+        ticking = false;
+      });
+    }, { passive: true });
 
     initClock();
     bindSystems();

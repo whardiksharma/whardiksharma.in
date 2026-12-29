@@ -310,11 +310,18 @@ button { background: none; border: none; cursor: pointer; }
   }
 }
 
-/* 6. Floating Liquid Glass Header Dock */
+/* 6. Floating Liquid Glass Header Dock (Smart auto-hide on scroll down) */
 .site-header {
   position: fixed; top: 14px; left: 0; right: 0; z-index: 900;
   display: flex; justify-content: center; padding: 0 1rem; pointer-events: none;
+  transition: transform 0.34s var(--ease), opacity 0.26s ease;
+  will-change: transform, opacity;
 }
+.site-header.nav-hidden {
+  transform: translate3d(0, calc(-100% - 28px), 0);
+  opacity: 0;
+}
+.site-header.nav-hidden .dock { pointer-events: none; }
 .dock {
   pointer-events: auto;
   width: 100%; max-width: 1200px; min-height: 60px;
