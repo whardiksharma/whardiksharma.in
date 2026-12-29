@@ -312,8 +312,8 @@ button { background: none; border: none; cursor: pointer; }
 
 /* 6. Floating Liquid Glass Header Dock (Smart auto-hide on scroll down) */
 .site-header {
-  position: fixed; top: 14px; left: 0; right: 0; z-index: 900;
-  display: flex; justify-content: center; padding: 0 1rem; pointer-events: none;
+  position: fixed; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 900;
+  display: flex; justify-content: center; padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)); pointer-events: none;
   transition: transform 0.34s var(--ease), opacity 0.26s ease;
   will-change: transform, opacity;
 }

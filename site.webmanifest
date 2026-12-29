@@ -3,7 +3,8 @@
   "short_name": "Hardik Sharma",
   "description": "Portfolio of Hardik Sharma, Assistant Developer & Product R&D Lead at OmmNoMi Automation LLP.",
   "start_url": "/",
-  "display": "standalone",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "background_color": "#F4F7FC",
   "theme_color": "#F4F7FC",
   "icons": [
