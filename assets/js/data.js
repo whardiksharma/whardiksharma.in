@@ -1,7 +1,6 @@
 /* ==========================================================================
-   HARDIK SHARMA // WHARDIKSHARMA.IN — VERIFIED 2026 PORTFOLIO DATASET
-   Every metric, project, and link is sourced directly from public records
-   and active repositories.
+   WHARDIKSHARMA.IN x OMMNOMI AUTOMATION LLP // V2 2050 DATASET
+   Verified public records & active repositories only.
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
@@ -23,8 +22,160 @@ window.PORTFOLIO_DATA = {
       x: "https://x.com/whardiksharma",
       instagram: "https://www.instagram.com/whardiksharma",
       ommnomi: "https://ommnomi.in/associate/whardiksharma",
+      nomeshwer: "https://ommnomi.in/associate/nomeshwer",
       portal: "https://ommnomi.in",
       cardStudio: "./card-studio.html"
+    }
+  },
+
+  ommPillars: [
+    {
+      code: "PILLAR 01",
+      color: "#4285F4",
+      cssTone: "blue",
+      trait: "Ethical & Excellence",
+      title: "Subset Architecture",
+      symbol: "⊂",
+      desc: "Inspired by the mathematical subset symbol in our mark: every solution we ship fits cleanly inside your existing business ecosystem, built on first principles, data privacy, and strict role-based security."
+    },
+    {
+      code: "PILLAR 02",
+      color: "#34A853",
+      cssTone: "green",
+      trait: "Ecological & Equity",
+      title: "Inclusive Edge Systems",
+      symbol: "Ω",
+      desc: "Offline-first resilience for rural bandwidth, 10 Indian vernacular languages, and WCAG 2.2 AA accessibility so teams from metropolitan HQs to remote fields operate as equals."
+    },
+    {
+      code: "PILLAR 03",
+      color: "#EA4335",
+      cssTone: "red",
+      trait: "Entrepreneurial",
+      title: "Total Operator Ownership",
+      symbol: "Δ",
+      desc: "We don't drop brittle code and vanish. Our high-velocity engineering model builds zero-surveillance, trust-first operating systems that teams actually love running."
+    },
+    {
+      code: "PILLAR 04",
+      color: "#673AB7",
+      cssTone: "purple",
+      trait: "Empowerment & Enthusiasm",
+      title: "The Purple Dash Standard",
+      symbol: "—",
+      desc: "Bridging the unasked gap between 'good enough' and operational perfection. Pairing bold golden enthusiasm with proactive systems thinking before bottlenecks even appear."
+    }
+  ],
+
+  ommSuite: [
+    { name: "Orbit HRMS", tag: "GCC · AppSheet", color: "#4285F4", projectId: "orbit-hrms", desc: "28+ live cross-border HR workflows." },
+    { name: "OmniTrack", tag: "Workforce OS", color: "#34A853", projectId: "omnitrack", desc: "Split-shift trust-first Vue 3 PWA." },
+    { name: "OmniQuery", tag: "Offline WAL", color: "#FBBC05", projectId: "omniquery", desc: "Zero-loss 10-language field surveys." },
+    { name: "OmniStack", tag: "Multi-Tenant", color: "#673AB7", projectId: "omnistack", desc: "Sub-15ms Frappe v16 ingress router." },
+    { name: "Card Studio", tag: "Print Engine", color: "#EA4335", url: "./card-studio.html", desc: "Epson L3251 duplex card designer." },
+    { name: "ERP Migrations", tag: "Frappe Cloud", color: "#4285F4", projectId: "yangon-broom", desc: "Legacy stacks unified into ERPNext." }
+  ],
+
+  workflowComparison: {
+    hr: {
+      label: "HR & Approvals",
+      manual: {
+        title: "Legacy Manual Operations",
+        steps: [
+          "Employee emails manager or chases approvals on WhatsApp",
+          "Receipts lost across folders, chats, and local downloads",
+          "Timezone mismatches corrupt cross-border shift logs",
+          "Admin compiles visa expiry spreadsheets by hand"
+        ],
+        stats: { latency: "48h+", touches: "7 apps", risk: "High Drift" }
+      },
+      auto: {
+        title: "OmmNoMi Autonomous Flow",
+        steps: [
+          "Geo-locked AppSheet check-in captures accurate shift TZ",
+          "1-Click interactive approval straight inside Gmail & Chat",
+          "MoveFinance bot auto-files receipts into structured Drive",
+          "Read-only RBAC CSV exporter compiles audits instantly"
+        ],
+        stats: { latency: "<2 min", touches: "1 click", risk: "Zero Drift" }
+      },
+      recProject: "orbit-hrms",
+      defaultPct: 65
+    },
+    survey: {
+      label: "Field Surveys",
+      manual: {
+        title: "Legacy Manual Operations",
+        steps: [
+          "Paper forms or fragile web links crash on rural 2G drops",
+          "Mid-campaign question edits break active surveyor forms",
+          "Manual Excel transcription introduces duplicate rows",
+          "English-only forms slow down vernacular enumerators"
+        ],
+        stats: { latency: "Weeks", touches: "5 handoffs", risk: "Data Loss" }
+      },
+      auto: {
+        title: "OmmNoMi Autonomous Flow",
+        steps: [
+          "Dexie.js IndexedDB Write-Ahead Logging saves locally first",
+          "Frappe submittable version amendments prevent rejections",
+          "UUIDv4 idempotency keys block duplicate MariaDB inserts",
+          "10 Indian vernacular languages + WCAG 2.1 AA navigation"
+        ],
+        stats: { latency: "Instant", touches: "Offline PWA", risk: "0% Loss" }
+      },
+      recProject: "omniquery",
+      defaultPct: 72
+    },
+    erp: {
+      label: "ERP & Multi-Tenant",
+      manual: {
+        title: "Legacy Manual Operations",
+        steps: [
+          "Wix pages, React APIs, and loose sheets fail to sync",
+          "Duplicate data entry across CRM, HR, and invoicing",
+          "Separate servers per client multiply cloud costs",
+          "Manual booking confirmations delay customer turnaround"
+        ],
+        stats: { latency: "Days", touches: "4 silos", risk: "Out of Sync" }
+      },
+      auto: {
+        title: "OmmNoMi Autonomous Flow",
+        steps: [
+          "Unified Frappe Cloud SQL core for CRM, HR & billing",
+          "OmniStack routes domains in <15ms with 1-to-N isolation",
+          "Multi-language EN / local i18n for operations staff",
+          "Autonomous calendar booking with mobile-ready REST APIs"
+        ],
+        stats: { latency: "<15 ms", touches: "1 core", risk: "Isolated" }
+      },
+      recProject: "omnistack",
+      defaultPct: 60
+    },
+    time: {
+      label: "Workforce Time",
+      manual: {
+        title: "Legacy Manual Operations",
+        steps: [
+          "Invasive spyware trackers erode team autonomy & morale",
+          "Split shifts with real breaks get flattened inaccurately",
+          "Race conditions overwrite parallel project session logs",
+          "Client meeting links scattered outside task context"
+        ],
+        stats: { latency: "End-of-day", touches: "Manual logs", risk: "Low Trust" }
+      },
+      auto: {
+        title: "OmmNoMi Autonomous Flow",
+        steps: [
+          "Zero-surveillance Vue 3 focus workstation with stopwatch",
+          "Midnight-cutoff split-shift synthesizer preserves breaks",
+          "Site-scoped Redis locks guard parked session switches",
+          "Integrated Meet scheduling linked to projects & tasks"
+        ],
+        stats: { latency: "Real-time", touches: "Ctrl+Shift+T", risk: "100% Trust" }
+      },
+      recProject: "omnitrack",
+      defaultPct: 55
     }
   },
 
@@ -36,7 +187,7 @@ window.PORTFOLIO_DATA = {
       code: "ORBIT_HRMS",
       version: "v2.0.0",
       status: "DEPLOYED",
-      statusTone: "emerald",
+      statusColor: "#34A853",
       categories: ["appsheet", "automation"],
       eyebrow: "Enterprise System Integration · GCC",
       title: "Orbit HRMS",
@@ -45,7 +196,6 @@ window.PORTFOLIO_DATA = {
       client: "BLR World · UAE / Qatar / KSA",
       logo: "./assets/brand-logos/appsheet.png",
       logoAlt: "Google AppSheet",
-      accent: "#38BDF8",
       metrics: [
         { label: "Workflows", value: "28+ Deployed" },
         { label: "Satisfaction", value: "83.3% Rate" },
@@ -77,7 +227,7 @@ window.PORTFOLIO_DATA = {
       code: "OMNITRACK_OS",
       version: "v16",
       status: "ACTIVE",
-      statusTone: "cyan",
+      statusColor: "#4285F4",
       categories: ["frappe", "pwa"],
       eyebrow: "OmmNoMi Suite · Workforce OS",
       title: "OmniTrack",
@@ -86,7 +236,6 @@ window.PORTFOLIO_DATA = {
       client: "OmmNoMi Internal & Client Teams",
       logo: "./assets/brand-logos/frappe.svg",
       logoAlt: "Frappe Framework",
-      accent: "#60A5FA",
       metrics: [
         { label: "Surveillance", value: "0% Spyware" },
         { label: "Access", value: "WCAG 2.2 AA" },
@@ -118,7 +267,7 @@ window.PORTFOLIO_DATA = {
       code: "OMNIQUERY_WAL",
       version: "v16",
       status: "ACTIVE",
-      statusTone: "emerald",
+      statusColor: "#34A853",
       categories: ["frappe", "pwa"],
       eyebrow: "OmmNoMi Suite · Offline Survey Engine",
       title: "OmniQuery",
@@ -127,7 +276,6 @@ window.PORTFOLIO_DATA = {
       client: "OmmNoMi Field Research Platforms",
       logo: "./assets/brand-logos/frappe.svg",
       logoAlt: "Frappe Framework",
-      accent: "#34D399",
       metrics: [
         { label: "Data Loss", value: "0% (WAL)" },
         { label: "Languages", value: "10 Vernacular" },
@@ -159,7 +307,7 @@ window.PORTFOLIO_DATA = {
       code: "OMNISTACK_CORE",
       version: "v0.1.0",
       status: "SHIPPED",
-      statusTone: "violet",
+      statusColor: "#673AB7",
       categories: ["frappe"],
       eyebrow: "OmmNoMi Suite · Multi-Tenant Engine",
       title: "OmniStack",
@@ -168,7 +316,6 @@ window.PORTFOLIO_DATA = {
       client: "OmmNoMi Cloud Infrastructure",
       logo: "./assets/brand-logos/frappe.svg",
       logoAlt: "Frappe Framework",
-      accent: "#A78BFA",
       metrics: [
         { label: "Routing", value: "<15ms Ingress" },
         { label: "Isolation", value: "1-to-N Partition" },
@@ -200,7 +347,7 @@ window.PORTFOLIO_DATA = {
       code: "YANGON_BROOM",
       version: "v1.0.0",
       status: "DEPLOYED",
-      statusTone: "amber",
+      statusColor: "#FBBC05",
       categories: ["frappe", "automation"],
       eyebrow: "Cloud Infrastructure Transition",
       title: "Frappe ERP Transition",
@@ -209,7 +356,6 @@ window.PORTFOLIO_DATA = {
       client: "Yangon Broom",
       logo: "./assets/brand-logos/frappe.svg",
       logoAlt: "Frappe Framework",
-      accent: "#FBBF24",
       metrics: [
         { label: "Booking", value: "100% Automated" },
         { label: "Languages", value: "EN + Burmese" },
@@ -240,7 +386,7 @@ window.PORTFOLIO_DATA = {
       code: "EXPORT_RBAC",
       version: "LIVE",
       status: "DEPLOYED",
-      statusTone: "cyan",
+      statusColor: "#EA4335",
       categories: ["automation", "appsheet"],
       eyebrow: "Feature Release & Security",
       title: "CSV Compliance Exporter",
@@ -249,7 +395,6 @@ window.PORTFOLIO_DATA = {
       client: "Orbit HRMS · BLR World",
       logo: "./assets/brand-logos/apps_script.png",
       logoAlt: "Google Apps Script",
-      accent: "#38BDF8",
       metrics: [
         { label: "Action", value: "Export_Documents" },
         { label: "Compilation", value: "In-Browser CSV" },
@@ -278,34 +423,38 @@ window.PORTFOLIO_DATA = {
   artifacts: [
     {
       badge: "LIVE TOOL",
-      title: "Enterprise Card Studio",
-      subtitle: "Interactive print & QR studio featuring live alignment canvas and dedicated Epson L3251 manual duplex registration.",
-      tags: ["Live App", "QR Engine", "Duplex Print"],
+      color: "#EA4335",
+      title: "Card Studio Pro v2",
+      subtitle: "12 templates, official OmmNoMi logo, vCard QR, 300 DPI PNG export & Epson L3251 manual duplex engine.",
+      tags: ["Live App", "Duplex Print", "vCard QR"],
       url: "./card-studio.html",
       internal: true
     },
     {
       badge: "ANALYTICS",
+      color: "#4285F4",
       title: "CmF Rajasthan Portal",
-      subtitle: "RAJEEVIKA women entrepreneurs field assessment & interactive multi-district analytics portal.",
-      tags: ["Dashboard", "Field Data", "GitHub"],
+      subtitle: "RAJEEVIKA women entrepreneurs field assessment & multi-district analytics portal.",
+      tags: ["Dashboard", "Field Data"],
       url: "https://github.com/whardiksharma/cmf-rajasthan-dashboard",
       internal: false
     },
     {
       badge: "FRAPPE WEB",
+      color: "#673AB7",
       title: "Taniya D'silva Advisory",
-      subtitle: "Multi-tenant Frappe v16 portfolio with host routing, Settings DocType, and four bespoke editorial design systems.",
-      tags: ["Frappe v16", "Multi-Tenant", "Design"],
+      subtitle: "Multi-tenant Frappe v16 portfolio with host routing, Settings DocType, and four editorial systems.",
+      tags: ["Frappe v16", "Multi-Tenant"],
       url: "https://github.com/whardiksharma/taniya_dsilva",
       internal: false
     },
     {
-      badge: "COMMERCE UI",
-      title: "SHALIKUL Showcase",
-      subtitle: "Automotive lubrication web showcase upgraded to WCAG 2.1 AA with fluid clamp typography and mobile spec cards.",
-      tags: ["WCAG 2.1 AA", "Responsive", "Brand UI"],
-      url: null,
+      badge: "TIMESHEET APP",
+      color: "#34A853",
+      title: "Timesheet Intelligence",
+      subtitle: "Automated cross-platform Frappe timesheet tracker with offline sync and multi-theme UI.",
+      tags: ["Frappe", "Offline Sync"],
+      url: "https://github.com/whardiksharma/timesheet_intelligence",
       internal: false
     }
   ],
@@ -314,169 +463,53 @@ window.PORTFOLIO_DATA = {
     {
       code: "DOMAIN 01",
       title: "Enterprise Platforms",
-      accent: "cyan",
-      summary: "End-to-end architecture for mission-critical operational systems built on open-source and Google stacks.",
+      color: "#4285F4",
+      summary: "Mission-critical operational systems built on open-source Frappe and Google AppSheet stacks.",
       skills: [
-        {
-          name: "AppSheet Development",
-          desc: "Advanced relational schemas, action loops, slices, security filters, and webhook integrations.",
-          logo: "./assets/brand-logos/appsheet.png"
-        },
-        {
-          name: "Frappe / ERPNext Ecosystem",
-          desc: "Legacy-to-cloud migrations unifying CRM, HR, invoicing, submittable lifecycles, and multi-tenant routing.",
-          logo: "./assets/brand-logos/frappe.svg"
-        },
-        {
-          name: "Custom App Creator",
-          desc: "Tailored business applications engineered to eliminate operational firefighting and boost adoption.",
-          icon: "layers"
-        }
+        { name: "AppSheet Development", desc: "Relational schemas, action loops, slices, security filters, and webhook integrations.", logo: "./assets/brand-logos/appsheet.png" },
+        { name: "Frappe / ERPNext Ecosystem", desc: "Cloud migrations unifying CRM, HR, invoicing, submittable lifecycles, and tenant routing.", logo: "./assets/brand-logos/frappe.svg" },
+        { name: "Custom App Creator", desc: "Tailored business apps built to eliminate operational firefighting and lift team adoption.", icon: "layers" }
       ]
     },
     {
       code: "DOMAIN 02",
       title: "Automation & AI Toolchains",
-      accent: "emerald",
-      summary: "Silent 24/7 orchestration connecting disparate cloud platforms, APIs, and emerging AI workflows.",
+      color: "#34A853",
+      summary: "Silent 24/7 orchestration linking cloud platforms, APIs, and next-gen AI workflows.",
       skills: [
-        {
-          name: "Google Apps Script",
-          desc: "Custom backend pipelines extending Workspace capabilities, automated bots, and secure REST bridges.",
-          logo: "./assets/brand-logos/apps_script.png"
-        },
-        {
-          name: "Google Workspace",
-          desc: "Deep integration across Sheets, Docs, Drive, Forms, Gmail Interactive, and Google Chat ecosystems.",
-          logo: "./assets/brand-logos/workspace.png"
-        },
-        {
-          name: "AI Tools Integration",
-          desc: "Evaluating and integrating next-gen AI toolchains to keep every product ahead of the curve.",
-          icon: "cpu"
-        }
+        { name: "Google Apps Script", desc: "Custom backend pipelines extending Workspace, automated bots, and REST bridges.", logo: "./assets/brand-logos/apps_script.png" },
+        { name: "Google Workspace", desc: "Deep integrations across Sheets, Docs, Drive, Forms, Gmail Interactive & Google Chat.", logo: "./assets/brand-logos/workspace.png" },
+        { name: "AI Tools Integration", desc: "Researching and deploying modern AI toolchains to keep every system future-ready.", icon: "cpu" }
       ]
     },
     {
       code: "DOMAIN 03",
       title: "Web & Interface Systems",
-      accent: "violet",
-      summary: "High-speed, accessible digital portals and executive dashboards crafted with spatial clarity.",
+      color: "#673AB7",
+      summary: "High-speed, accessible web portals and executive dashboards engineered for clarity.",
       skills: [
-        {
-          name: "Website Builder",
-          desc: "Responsive, WCAG-compliant web applications and custom multi-tenant portals engineered for speed.",
-          icon: "globe"
-        },
-        {
-          name: "Dashboard Prototyping",
-          desc: "Interactive executive dashboards translating dense operational telemetry into clear decisions.",
-          icon: "grid"
-        },
-        {
-          name: "SEO Boost & Optimization",
-          desc: "Semantic architecture, structured JSON-LD data, meta hierarchies, and Core Web Vitals tuning.",
-          icon: "trending"
-        }
+        { name: "Website Builder", desc: "Responsive, WCAG-compliant portals and custom multi-tenant sites built for speed.", icon: "globe" },
+        { name: "Dashboard Prototyping", desc: "Interactive executive dashboards turning operational telemetry into sharp decisions.", icon: "grid" },
+        { name: "SEO Boost & Optimization", desc: "Semantic markup, JSON-LD knowledge graphs, and Core Web Vitals optimization.", icon: "trending" }
       ]
     },
     {
       code: "DOMAIN 04",
       title: "Adoption & Technical Media",
-      accent: "amber",
-      summary: "Software succeeds only when adopted. Turning intricate SOPs into cinematic, zero-friction blueprints.",
+      color: "#EA4335",
+      summary: "Software wins only when teams adopt it — turning SOPs into clear, cinematic blueprints.",
       skills: [
-        {
-          name: "Product Documentation",
-          desc: "Distilling complex workflows into visual Study Guides, release notes, and zero-ambiguity SOPs.",
-          icon: "file"
-        },
-        {
-          name: "Cinematic Video Production",
-          desc: "End-to-end technical tutorial direction — scripting, voiceover, and precision cinematic editing.",
-          icon: "film"
-        },
-        {
-          name: "Digital Branding & Strategy",
-          desc: "Consistent design systems expressing Operational Excellence across every client touchpoint.",
-          icon: "sparkles"
-        }
+        { name: "Product Documentation", desc: "Visual Study Guides, release notes, and zero-ambiguity Standard Operating Procedures.", icon: "file" },
+        { name: "Cinematic Video Production", desc: "End-to-end tutorial direction — scripting, voiceover, and precision editing.", icon: "film" },
+        { name: "Digital Branding & Strategy", desc: "Cohesive visual systems carrying Operational Excellence across every touchpoint.", icon: "sparkles" }
       ]
     }
   ],
 
   timeline: [
-    {
-      phase: "PHASE 01",
-      period: "Early 2026",
-      title: "Orbit HRMS & Cross-Border Automation",
-      detail: "Replaced Zimyo for BLR World across UAE, Qatar & KSA with 28+ AppSheet workflows, Gmail/Chat 1-click approvals, and the native RBAC CSV Compliance Exporter."
-    },
-    {
-      phase: "PHASE 02",
-      period: "Mid 2026",
-      title: "Frappe Cloud & ERPNext Migrations",
-      detail: "Migrated Yangon Broom from legacy React/AWS/Wix to unified Frappe Cloud SQL with EN/Burmese i18n, and built Timesheet Intelligence."
-    },
-    {
-      phase: "PHASE 03",
-      period: "Late 2026",
-      title: "The OmmNoMi v16 Operating Suite",
-      detail: "Shipped OmniTrack (split-shift Vue 3 PWA), OmniQuery (offline WAL 10-language survey engine), OmniStack (multi-tenant router), plus CmF, Taniya D'silva, and SHALIKUL web systems."
-    },
-    {
-      phase: "PHASE 04",
-      period: "2027 → 2050",
-      title: "Autonomous Operational Ecosystems",
-      detail: "Advancing AI-assisted workflow synthesis, resilient offline-first edge software, and human-centric interfaces where teams focus purely on judgment."
-    }
-  ],
-
-  architectureNodes: [
-    {
-      id: "workspace",
-      label: "Google Workspace",
-      tag: "INPUT & COMMS",
-      color: "#38BDF8",
-      role: "Captures real-world inputs, approvals, documents, and team communication without introducing new browser tabs.",
-      metrics: ["Gmail 1-Click Actions", "Drive Auto-Filing", "Sheets & Forms Bus"],
-      usedIn: ["Orbit HRMS", "CSV Exporter"]
-    },
-    {
-      id: "appsheet",
-      label: "AppSheet Engine",
-      tag: "RAPID APPS",
-      color: "#34D399",
-      role: "Delivers mobile-first operational interfaces with relational schemas, security filters, geo-locking, and offline capture.",
-      metrics: ["28+ Live Workflows", "Multi-Region TZ Logic", "Idempotent Action Loops"],
-      usedIn: ["Orbit HRMS", "Field Audits"]
-    },
-    {
-      id: "appscript",
-      label: "Apps Script API",
-      tag: "AUTOMATION BUS",
-      color: "#FBBF24",
-      role: "Runs custom server-side automation, webhooks, compliance exports, and silent 24/7 synchronization between Google and Frappe.",
-      metrics: ["RBAC CSV Compiler", "Receipt Archiver Bots", "Webhook Orchestration"],
-      usedIn: ["Orbit HRMS", "CSV Exporter", "Timesheets"]
-    },
-    {
-      id: "frappe",
-      label: "Frappe / ERPNext v16",
-      tag: "SYSTEM OF RECORD",
-      color: "#A78BFA",
-      role: "Unifies CRM, HR, accounting, submittable versions, and multi-tenant ingress routing on an open-source SQL foundation.",
-      metrics: ["<15ms Tenant Router", "Redis Atomic Locks", "docstatus = 1 Safety"],
-      usedIn: ["OmniTrack", "OmniQuery", "OmniStack", "Yangon Broom"]
-    },
-    {
-      id: "pwa",
-      label: "Offline-First PWAs",
-      tag: "EDGE RUNTIME",
-      color: "#60A5FA",
-      role: "Brings zero-data-loss Vue 3 & Dexie.js IndexedDB Write-Ahead Logging experiences straight to low-bandwidth field devices.",
-      metrics: ["UUIDv4 Idempotency", "10 Vernacular Langs", "WCAG 2.2 AA Ready"],
-      usedIn: ["OmniTrack", "OmniQuery"]
-    }
+    { phase: "01", color: "#4285F4", period: "Early 2026", title: "Orbit HRMS & GCC Rollout", detail: "Replaced Zimyo for BLR World across UAE, Qatar & KSA with 28+ workflows and RBAC CSV export." },
+    { phase: "02", color: "#FBBC05", period: "Mid 2026", title: "Frappe Cloud Migrations", detail: "Moved Yangon Broom from React/AWS/Wix to unified ERPNext SQL with EN/Burmese i18n." },
+    { phase: "03", color: "#34A853", period: "Late 2026", title: "OmmNoMi v16 Operating Suite", detail: "Shipped OmniTrack, OmniQuery WAL, OmniStack, CmF, Taniya D'silva & SHALIKUL builds." },
+    { phase: "04", color: "#673AB7", period: "2027 → 2050", title: "Autonomous Ecosystems", detail: "Advancing AI-driven workflow synthesis, resilient edge PWAs & human-centered operations." }
   ]
 };

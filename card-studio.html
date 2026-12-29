@@ -1,3032 +1,406 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OmmNoMi — Enterprise Business Card Studio & Print Engine</title>
+  <title>Card Studio Pro — OmmNoMi Automation LLP</title>
+  <meta name="description" content="Design enterprise business cards with the official OmmNoMi Automation LLP logo, 12 Dark/Light templates, offline vCard QR, 300 DPI PNG export, and Epson L3251 manual duplex A4 printing.">
+  <link rel="icon" type="image/svg+xml" href="./assets/hs-mark.svg?v=2050.3">
+  <link rel="icon" type="image/png" href="./assets/favicon.png?v=2050.3">
+
+  <script>
+    try {
+      var t = localStorage.getItem('hs_theme_2050');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --bg-dark: #080C14;
-      --bg-panel: #0E1626;
-      --bg-card: #152033;
-      --border-subtle: #202F48;
-      --border-accent: #2563EB;
-      --text-light: #F8FAFC;
-      --text-dim: #94A3B8;
-      --omm-blue: #0052FF;
-      --omm-green: #2E7D32;
-      --omm-red: #E53935;
-      --omm-orange: #FB8C00;
-      --font-sans: 'Plus Jakarta Sans', sans-serif;
-      --font-heading: 'Space Grotesk', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      font-family: var(--font-sans);
-      height: 100vh;
-      max-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-      overflow: hidden;
-    }
-
-    /* Header - Compact & Sleek */
-    .top-header {
-      background: rgba(14, 22, 38, 0.95);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 4px 18px;
-      height: 42px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-    }
-
-    .app-title-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .app-title-box h1 {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.01em;
-    }
-
-    .app-title-box p {
-      font-size: 0.64rem;
-      color: #38BDF8;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-left: 1px solid rgba(148, 163, 184, 0.3);
-      padding-left: 8px;
-    }
-
-    .header-btns {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-      text-decoration: none;
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-light);
-      border-color: var(--border-subtle);
-    }
-
-    .btn-secondary:hover {
-      background: #24344E;
-      border-color: #38BDF8;
-    }
-
-    .btn-print {
-      background: linear-gradient(135deg, #0052FF, #2563EB);
-      color: #FFF;
-      font-weight: 700;
-      box-shadow: 0 2px 10px rgba(0, 82, 255, 0.35);
-    }
-
-    .btn-print:hover {
-      background: linear-gradient(135deg, #2563EB, #3B82F6);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(0, 82, 255, 0.45);
-    }
-
-    /* Workspace */
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 460px 1fr;
-      flex: 1;
-      height: calc(100vh - 42px);
-      max-height: calc(100vh - 42px);
-      overflow: hidden;
-    }
-
-    /* Left Sidebar: The ONLY Scrollable Area */
-    .sidebar-pane {
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border-subtle);
-      height: 100%;
-      max-height: 100%;
-      overflow-y: auto;
-      overflow-x: hidden;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      scroll-behavior: smooth;
-    }
-
-    .sidebar-pane::-webkit-scrollbar {
-      width: 6px;
-    }
-    .sidebar-pane::-webkit-scrollbar-track {
-      background: #080C14;
-    }
-    .sidebar-pane::-webkit-scrollbar-thumb {
-      background: #1E293B;
-      border-radius: 3px;
-    }
-    .sidebar-pane::-webkit-scrollbar-thumb:hover {
-      background: #38BDF8;
-    }
-
-    .panel-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .box-header {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .box-header svg {
-      color: #38BDF8;
-    }
-
-    /* 10 TEMPLATES SELECTOR (9 Light + 1 Dark) */
-    .template-selector-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      max-height: 230px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .template-card-btn {
-      background: #0B1019;
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 8px 10px;
-      cursor: pointer;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .template-card-btn:hover {
-      border-color: #64748B;
-    }
-
-    .template-card-btn.active {
-      border-color: #38BDF8;
-      background: rgba(56, 189, 248, 0.1);
-    }
-
-    .tpl-swatch {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    .tpl-info h4 {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .tpl-info p {
-      font-size: 0.62rem;
-      color: var(--text-dim);
-    }
-
-    /* Inputs */
-    .fields-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .col-full {
-      grid-column: span 2;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .form-group label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .text-input {
-      background: #0B1019;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-light);
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-size: 0.82rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .text-input:focus {
-      border-color: var(--border-accent);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
-    }
-
-    /* Upload Controls */
-    /* Upload Controls (3 Columns: Photo, Front Logo, Back Logo) */
-    .upload-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .drop-card {
-      background: #0B1019;
-      border: 1.5px dashed var(--border-subtle);
-      border-radius: 8px;
-      padding: 8px 4px;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      min-height: 80px;
-    }
-
-    .drop-card input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-    }
-
-    .drop-card img {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      object-fit: cover;
-    }
-
-    .drop-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-dim);
-      line-height: 1.1;
-    }
-
-    /* Fine-Tuning Slider Controls */
-    .tune-slider-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .tune-slider-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-light);
-    }
-
-    .tune-slider-val {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: #38BDF8;
-      background: rgba(56, 189, 248, 0.12);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .range-input {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      background: #1E293B;
-      border-radius: 3px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .range-input::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #0052FF;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 0 6px rgba(0, 82, 255, 0.5);
-      cursor: pointer;
-      transition: transform 0.1s;
-    }
-
-    .range-input::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-    }
-
-    /* Stage: 100% Stable, Centered, Fixed (No Scrolling) */
-    .stage-pane {
-      background: radial-gradient(circle at 50% 35%, #131E30 0%, #060910 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 20px;
-      height: 100%;
-      max-height: 100%;
-      overflow: hidden !important;
-      position: relative;
-    }
-
-    .stage-switch {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(14, 22, 38, 0.9);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 12px;
-      border-radius: 30px;
-      margin-bottom: 20px;
-    }
-
-    .switch-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .switch-btn.active {
-      background: #2563EB;
-      color: #fff;
-    }
-
-    /* Card Geometry (Standard 3.5" x 2.0" Aspect Ratio = 540px x 308px) */
-    .card-3d-wrapper {
-      perspective: 1200px;
-    }
-
-    .card-flipper {
-      width: 540px;
-      height: 308px;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-    }
-
-    .card-flipper.is-flipped {
-      transform: rotateY(180deg);
-    }
-
-    @media (max-width: 600px) {
-      .card-flipper {
-        width: 350px;
-        height: 200px;
-      }
-    }
-
-    .card-side {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      border-radius: 12px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-      display: flex;
-    }
-
-    .card-side.side-back {
-      transform: rotateY(180deg);
-    }
-
-    /* Background graphics overlay */
-    .card-bg-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .card-accent-stripe {
-      display: none; /* Removed from light styles */
-      width: 10px;
-      height: 100%;
-      flex-shrink: 0;
-      z-index: 2;
-    }
-
-    /* FULL CARD INTERIOR WITH BALANCED GRID */
-    .card-content-area {
-      position: relative;
-      flex: 1;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      z-index: 2;
-    }
-
-    /* ================= 10 THEME STYLES (9 LIGHT + 1 DARK) ================= */
-
-    /* 1. SIGNATURE WARM IVORY (Warm Linen & Amber Accent) */
-    .style-tpl-1 {
-      background: linear-gradient(135deg, #FFFDF9 0%, #FAF5EB 100%);
-      color: #0F172A;
-      border: 1.5px dashed #D6D3D1;
-    }
-    .style-tpl-1 .photo-box-border { border: 2px solid #D97706; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.18); }
-    .style-tpl-1 .badge-star-pill { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
-    .style-tpl-1 .founder-badge-pill { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
-    .style-tpl-1 .tech-tag-pill { background: #FFFFFF; border: 1px solid #E2E8F0; color: #334155; }
-    .style-tpl-1 .back-sol-pill { background: #FFFFFF; border: 1px solid #E2E8F0; color: #1E293B; box-shadow: 0 2px 4px rgba(0,0,0,0.03); }
-    .style-tpl-1 .site-pill { color: #0052FF; }
-    .style-tpl-1 .subskills-text { color: #475569; }
-
-    /* 2. PLATINUM & COBALT BLUE (Clean Edge-to-Edge) */
-    .style-tpl-2 {
-      background: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%);
-      color: #0F172A;
-      border: 1.5px dashed #94A3B8;
-    }
-    .style-tpl-2 .photo-box-border { border: 2px solid #0052FF; box-shadow: 0 4px 12px rgba(0, 82, 255, 0.16); }
-    .style-tpl-2 .badge-star-pill { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
-    .style-tpl-2 .founder-badge-pill { background: #0052FF; color: #FFF; }
-    .style-tpl-2 .tech-tag-pill { background: #EFF6FF; border: 1px solid #DBEAFE; color: #1E40AF; }
-    .style-tpl-2 .back-sol-pill { background: #FFFFFF; border: 1px solid #CBD5E1; color: #0F172A; }
-    .style-tpl-2 .site-pill { color: #0052FF; }
-    .style-tpl-2 .subskills-text { color: #475569; }
-
-    /* 3. MODERN MINIMALIST LUXE WHITE */
-    .style-tpl-3 {
-      background: #FFFFFF;
-      color: #111827;
-      border: 1.5px dashed #CBD5E1;
-    }
-    .style-tpl-3 .photo-box-border { border: 2px solid #111827; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); }
-    .style-tpl-3 .badge-star-pill { background: #F3F4F6; color: #111827; border: 1px solid #E5E7EB; }
-    .style-tpl-3 .founder-badge-pill { background: #111827; color: #FFF; }
-    .style-tpl-3 .tech-tag-pill { background: #F9FAFB; border: 1px solid #E5E7EB; color: #374151; }
-    .style-tpl-3 .back-sol-pill { background: #F9FAFB; border: 1px solid #E5E7EB; color: #111827; }
-    .style-tpl-3 .site-pill { color: #111827; }
-    .style-tpl-3 .subskills-text { color: #4B5563; }
-
-    /* 4. MINT ENTERPRISE & EMERALD TECH */
-    .style-tpl-4 {
-      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
-      color: #064E3B;
-      border: 1.5px dashed #86EFAC;
-    }
-    .style-tpl-4 .photo-box-border { border: 2px solid #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2); }
-    .style-tpl-4 .badge-star-pill { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
-    .style-tpl-4 .founder-badge-pill { background: #059669; color: #FFF; }
-    .style-tpl-4 .tech-tag-pill { background: #FFFFFF; border: 1px solid #A7F3D0; color: #047857; }
-    .style-tpl-4 .back-sol-pill { background: #FFFFFF; border: 1px solid #A7F3D0; color: #064E3B; }
-    .style-tpl-4 .site-pill { color: #059669; }
-    .style-tpl-4 .subskills-text { color: #047857; }
-
-    /* 5. NORDIC FROST & CYAN BLUEPRINT */
-    .style-tpl-5 {
-      background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
-      color: #0C4A6E;
-      border: 1.5px dashed #7DD3FC;
-    }
-    .style-tpl-5 .photo-box-border { border: 2px solid #0284C7; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2); }
-    .style-tpl-5 .badge-star-pill { background: #BAE6FD; color: #0369A1; border: 1px solid #7DD3FC; }
-    .style-tpl-5 .founder-badge-pill { background: #0284C7; color: #FFF; }
-    .style-tpl-5 .tech-tag-pill { background: #FFFFFF; border: 1px solid #BAE6FD; color: #0369A1; }
-    .style-tpl-5 .back-sol-pill { background: #FFFFFF; border: 1px solid #BAE6FD; color: #0C4A6E; }
-    .style-tpl-5 .site-pill { color: #0284C7; }
-    .style-tpl-5 .subskills-text { color: #0369A1; }
-
-    /* 6. CHAMPAGNE GOLD EXECUTIVE */
-    .style-tpl-6 {
-      background: linear-gradient(135deg, #FFFDF5 0%, #FEF9C3 100%);
-      color: #713F12;
-      border: 1.5px dashed #FDE047;
-    }
-    .style-tpl-6 .photo-box-border { border: 2px solid #CA8A04; box-shadow: 0 4px 12px rgba(202, 138, 4, 0.2); }
-    .style-tpl-6 .badge-star-pill { background: #FEF08A; color: #854D0E; border: 1px solid #FACC15; }
-    .style-tpl-6 .founder-badge-pill { background: #CA8A04; color: #FFF; }
-    .style-tpl-6 .tech-tag-pill { background: #FFFFFF; border: 1px solid #FEF08A; color: #854D0E; }
-    .style-tpl-6 .back-sol-pill { background: #FFFFFF; border: 1px solid #FEF08A; color: #713F12; }
-    .style-tpl-6 .site-pill { color: #854D0E; }
-    .style-tpl-6 .subskills-text { color: #854D0E; }
-
-    /* 7. SWISS BAUHAUS GRID */
-    .style-tpl-7 {
-      background: #FFFFFF;
-      color: #000000;
-      border: 1.5px dashed #000000;
-    }
-    .style-tpl-7 .photo-box-border { border: 2px solid #000000; box-shadow: 3px 3px 0 #000000; }
-    .style-tpl-7 .badge-star-pill { background: #000000; color: #FFFFFF; border: 1px solid #000000; }
-    .style-tpl-7 .founder-badge-pill { background: #000000; color: #FFFFFF; }
-    .style-tpl-7 .tech-tag-pill { background: #FFFFFF; border: 1.5px solid #000000; color: #000000; font-weight: 700; }
-    .style-tpl-7 .back-sol-pill { background: #FFFFFF; border: 1.5px solid #000000; color: #000000; font-weight: 800; }
-    .style-tpl-7 .site-pill { color: #000000; }
-    .style-tpl-7 .subskills-text { color: #374151; font-weight: 700; }
-
-    /* 8. FINTECH DIAGONAL SPLIT (Light Tone) */
-    .style-tpl-8 {
-      background: linear-gradient(130deg, #F8FAFC 0%, #F8FAFC 52%, #FFFFFF 52%, #EFF6FF 100%);
-      color: #0F172A;
-      border: 1.5px dashed #3B82F6;
-    }
-    .style-tpl-8 .photo-box-border { border: 2px solid #2563EB; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18); }
-    .style-tpl-8 .badge-star-pill { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
-    .style-tpl-8 .founder-badge-pill { background: #2563EB; color: #FFF; }
-    .style-tpl-8 .tech-tag-pill { background: #FFFFFF; border: 1px solid #BFDBFE; color: #1D4ED8; }
-    .style-tpl-8 .back-sol-pill { background: #FFFFFF; border: 1px solid #CBD5E1; color: #0F172A; }
-    .style-tpl-8 .site-pill { color: #2563EB; }
-    .style-tpl-8 .subskills-text { color: #475569; }
-
-    /* 9. SOFT LAVENDER MIST */
-    .style-tpl-9 {
-      background: linear-gradient(135deg, #FAF5FF 0%, #F3E8FF 100%);
-      color: #581C87;
-      border: 1.5px dashed #D8B4FE;
-    }
-    .style-tpl-9 .photo-box-border { border: 2px solid #9333EA; box-shadow: 0 4px 12px rgba(147, 51, 234, 0.2); }
-    .style-tpl-9 .badge-star-pill { background: #E9D5FF; color: #6B21A8; border: 1px solid #C084FC; }
-    .style-tpl-9 .founder-badge-pill { background: #9333EA; color: #FFF; }
-    .style-tpl-9 .tech-tag-pill { background: #FFFFFF; border: 1px solid #E9D5FF; color: #7E22CE; }
-    .style-tpl-9 .back-sol-pill { background: #FFFFFF; border: 1px solid #E9D5FF; color: #581C87; }
-    .style-tpl-9 .site-pill { color: #9333EA; }
-    .style-tpl-9 .subskills-text { color: #6B21A8; }
-
-    /* 10. THE ONLY DARK THEME: OBSIDIAN CYBER GOLD */
-    .style-tpl-10 {
-      background: radial-gradient(circle at 15% 20%, #1A1A1E 0%, #08080A 100%);
-      color: #FFFFFF;
-      border: 1.5px dashed #52525B;
-    }
-    .style-tpl-10 .card-accent-stripe { display: block; background: linear-gradient(180deg, #D4AF37 0%, #996515 100%); }
-    .style-tpl-10 .photo-box-border { border: 2px solid #D4AF37; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3); }
-    .style-tpl-10 .badge-star-pill { background: rgba(212, 175, 55, 0.15); color: #FCD34D; border: 1px solid rgba(212, 175, 55, 0.4); }
-    .style-tpl-10 .founder-badge-pill { background: #D4AF37; color: #000; font-weight: 900; }
-    .style-tpl-10 .tech-tag-pill { background: #18181B; border: 1px solid #3F3F46; color: #FCD34D; }
-    .style-tpl-10 .back-sol-pill { background: #141418; border: 1px solid #3F3F46; color: #F4F4F5; }
-    .style-tpl-10 .subskills-text { color: #CBD5E1; }
-    .style-tpl-10 .address-col, .style-tpl-10 .global-presence-text { color: #CBD5E1 !important; }
-    .style-tpl-10 .site-pill { color: #FCD34D; }
-
-    /* ================= DENSE, RICH FRONT CARD ARCHITECTURE ================= */
-    .front-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(148, 163, 184, var(--front-top-line-opacity, 0.25));
-      padding-bottom: 8px;
-      transform: translateY(var(--front-top-line-y, 0px));
-      transition: transform 0.05s, border-color 0.05s;
-    }
-
-    .card-brand-logo {
-      height: auto;
-      max-height: var(--front-logo-h, 24px);
-      width: auto;
-      max-width: var(--front-logo-w, 220px);
-      object-fit: contain;
-      transform: translateY(var(--front-logo-y, 0px));
-      transition: transform 0.05s, max-height 0.05s, max-width 0.05s;
-      display: block;
-    }
-
-    .top-meta-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 700;
-      opacity: 0.85;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .front-center-grid {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 14px;
-      align-items: center;
-      margin: 10px 0;
-    }
-
-    .photo-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transform: translate(var(--front-photo-x, 0px), var(--front-photo-y, 0px)) scale(var(--front-photo-scale, 1));
-      transition: transform 0.05s;
-    }
-
-    .photo-box-border {
-      width: 88px;
-      height: 98px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #E2E8F0;
-    }
-
-    .photo-box-border img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .founder-badge-pill {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 2px 8px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .identity-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transform: translateY(var(--front-text-y, 0px));
-      transition: transform 0.05s;
-    }
-
-    .person-name {
-      font-family: var(--font-heading);
-      font-size: 1.28rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .badge-star-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
-      width: fit-content;
-      line-height: 1.2;
-    }
-
-    .badge-star-pill svg {
-      width: 11px;
-      height: 11px;
-      fill: currentColor;
-    }
-
-    .subskills-text {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 600;
-      line-height: 1.35;
-      margin-top: 1px;
-    }
-
-    /* Core Tech Feature Tags Row (Fills Middle Empty Space!) */
-    .tech-tags-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 4px;
-      transform: translateY(var(--front-tags-y, 0px));
-      transition: transform 0.05s;
-    }
-
-    .tech-tag-pill {
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    /* Front Bottom Grid */
-    .front-bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-      align-items: center;
-      border-top: 1px solid rgba(148, 163, 184, var(--front-bottom-line-opacity, 0.2));
-      padding-top: 6px;
-      transform: translateY(var(--front-bottom-line-y, 0px));
-      transition: transform 0.05s, border-color 0.05s;
-    }
-
-    .contact-lines-box {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      transform: translateY(var(--front-contact-y, 0px));
-      transition: transform 0.05s;
-    }
-
-    .contact-row-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .contact-row-item svg {
-      width: 12px;
-      height: 12px;
-      color: #0284C7;
-      flex-shrink: 0;
-    }
-
-    .qr-badge-column {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .qr-white-card {
-      background: #FFFFFF;
-      padding: 4px;
-      border-radius: 7px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: var(--front-qr-size, 66px);
-      height: var(--front-qr-size, 66px);
-      transform: translate(var(--front-qr-x, 0px), var(--front-qr-y, 0px));
-      transition: transform 0.05s, width 0.05s, height 0.05s;
-      box-sizing: border-box;
-    }
-
-    #qrcode-target {
-      width: calc(var(--front-qr-size, 66px) - 8px);
-      height: calc(var(--front-qr-size, 66px) - 8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .qr-code-img, #qrcode-target img {
-      width: calc(var(--front-qr-size, 66px) - 8px) !important;
-      height: calc(var(--front-qr-size, 66px) - 8px) !important;
-      object-fit: contain;
-      image-rendering: -webkit-optimize-contrast;
-      image-rendering: crisp-edges;
-      image-rendering: pixelated;
-      display: block !important;
-    }
-
-    #qrcode-target canvas {
-      display: none !important;
-    }
-
-    /* ================= BACK CARD ARCHITECTURE (100% CENTERED MINIMALIST) ================= */
-    .back-content-area {
-      position: relative;
-      flex: 1;
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      z-index: 2;
-    }
-
-    .back-hero-brand-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--back-gap, 8px);
-      margin: auto 0;
-      width: 100%;
-    }
-
-    .back-logo-hero {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .card-brand-logo-back {
-      height: auto;
-      max-height: var(--back-logo-h, 46px);
-      width: auto;
-      max-width: var(--back-logo-w, 340px);
-      object-fit: contain;
-      transform: translate(var(--back-logo-x, 0px), var(--back-logo-y, 0px));
-      transition: transform 0.05s, max-height 0.05s, max-width 0.05s;
-      display: block;
-    }
-
-    .back-center-text-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      margin: 0;
-      max-width: 440px;
-      transform: translateY(var(--back-text-y, 0px));
-      transition: transform 0.05s;
-    }
-
-    .back-headline-text {
-      font-family: var(--font-heading);
-      font-size: var(--back-font-size, 1.05rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: inherit;
-      line-height: 1.3;
-      transition: font-size 0.05s;
-    }
-
-    .back-mission-text {
-      font-size: 0.74rem;
-      font-weight: 500;
-      line-height: 1.4;
-      opacity: 0.85;
-    }
-
-    .back-footer-centered {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      border-top: 1px solid rgba(148, 163, 184, var(--back-line-opacity, 0.2));
-      padding-top: 8px;
-      transform: translateY(var(--back-line-y, 0px));
-      transition: transform 0.05s, border-color 0.05s;
-    }
-
-    .address-col-centered {
-      font-family: var(--font-mono);
-      font-size: var(--back-address-size, 0.58rem);
-      line-height: 1.35;
-      color: #64748B;
-      text-align: center;
-      max-width: 420px;
-      transform: translate(var(--back-address-x, 0px), var(--back-address-y, 0px));
-      transition: transform 0.05s, font-size 0.05s;
-    }
-
-    .back-site-badge-group {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      transform: translateY(var(--back-footer-y, 0px));
-      transition: transform 0.05s;
-    }
-
-    .site-pill {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-decoration: none;
-      padding: 0;
-      background: transparent;
-      border-radius: 0;
-      display: inline-block;
-    }
-
-    .global-presence-text {
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      color: #64748B;
-      font-weight: 600;
-    }
-
-    .flip-instruction {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      margin-top: 16px;
-    }
-
-    /* ================= A4 PRINT ENGINE (PRECISION DUPLEX & EPSON L3251 CALIBRATION) ================= */
-    .print-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 12, 20, 0.98);
-      backdrop-filter: blur(16px);
-      z-index: 1000;
-      display: none;
-      flex-direction: column;
-      overflow-y: auto;
-      padding: 16px 20px;
-    }
-
-    .print-overlay.is-visible {
-      display: flex;
-    }
-
-    .print-control-panel {
-      max-width: 1160px;
-      margin: 0 auto 16px auto;
-      width: 100%;
-      background: var(--bg-panel);
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .print-bar-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-      padding-bottom: 10px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .print-tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-      background: #0B1019;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .print-tool-card {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .print-tool-title {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #38BDF8;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .print-segmented-btn {
-      display: flex;
-      background: #152033;
-      border-radius: 7px;
-      padding: 2px;
-      border: 1px solid var(--border-subtle);
-      gap: 2px;
-    }
-
-    .print-seg-opt {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-dim);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 6px 8px;
-      border-radius: 5px;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-
-    .print-seg-opt:hover {
-      color: #FFF;
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .version-select-btn {
-      background: #0B1019;
-      border: 1.5px solid #1E293B;
-      border-radius: 8px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s ease;
-    }
-    .version-select-btn:hover {
-      border-color: #38BDF8;
-      background: rgba(56, 189, 248, 0.06);
-    }
-    .version-select-btn.active {
-      border-color: #38BDF8;
-      background: rgba(56, 189, 248, 0.14);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
-    }
-    .version-btn-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #38BDF8;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .version-select-btn.active .version-btn-badge {
-      color: #FFFFFF;
-    }
-    .version-btn-desc {
-      font-size: 0.63rem;
-      color: #94A3B8;
-      line-height: 1.3;
-    }
-
-    .epson-guide-banner {
-      background: linear-gradient(135deg, rgba(0, 82, 255, 0.14) 0%, rgba(56, 189, 248, 0.08) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 0.74rem;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .epson-steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
-      width: 100%;
-    }
-
-    .epson-step-card {
-      background: #0B1019;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .epson-step-num {
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #38BDF8;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .epson-step-desc {
-      font-size: 0.71rem;
-      color: #E2E8F0;
-      line-height: 1.4;
-    }
-
-    .epson-step-diagram {
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 6px;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-      border: 1px dashed rgba(148, 163, 184, 0.25);
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: #94A3B8;
-    }
-
-    .epson-badge {
-      background: #0052FF;
-      color: #FFF;
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
-      text-transform: uppercase;
-      white-space: nowrap;
-      letter-spacing: 0.05em;
-      box-shadow: 0 2px 8px rgba(0, 82, 255, 0.4);
-    }
-
-    .a4-sheets-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-      align-items: center;
-      margin-bottom: 50px;
-    }
-
-    /* EXACT A4 PAPER DIMENSIONS: 210mm x 297mm */
-    .a4-paper-sheet {
-      background: #FFFFFF;
-      color: #000;
-      width: 210mm;
-      height: 297mm;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-      box-sizing: border-box;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .a4-paper-sheet.hide-in-preview {
-      display: none !important;
-    }
-
-    /* Interactive Duplex X-Ray Hold-to-Light Superimpose Mode */
-    .xray-mode .a4-sheets-wrapper {
-      position: relative;
-      min-height: 310mm;
-    }
-    .xray-mode #print-sheet-page-1 {
-      position: relative;
-      opacity: 0.85;
-      outline: 3px solid #0284C7 !important;
-      z-index: 10;
-    }
-    .xray-mode #print-sheet-page-2 {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      opacity: 0.65;
-      background: transparent !important;
-      outline: 3px dashed #F59E0B !important;
-      z-index: 15;
-      pointer-events: none;
-    }
-    .xray-mode #print-sheet-page-2 .a4-cards-grid {
-      background: rgba(245, 158, 11, 0.08);
-    }
-
-    /* Physical Feed Direction Watermark on A4 Paper */
-    .a4-feed-arrow-banner {
-      position: absolute;
-      top: 8mm;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 800;
-      color: #64748B;
-      letter-spacing: 0.05em;
-      pointer-events: none;
-      z-index: 12;
-      text-transform: uppercase;
-    }
-
-    .a4-feed-footer-banner {
-      position: absolute;
-      bottom: 8mm;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      font-weight: 700;
-      color: #94A3B8;
-      letter-spacing: 0.06em;
-      pointer-events: none;
-      z-index: 12;
-    }
-
-    /* Page Label Watermark (visible on screen only, hidden in print) */
-    .a4-page-badge {
-      position: absolute;
-      top: 6mm;
-      left: 10mm;
-      background: #0F172A;
-      color: #38BDF8;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
-      z-index: 20;
-      pointer-events: none;
-      letter-spacing: 0.04em;
-    }
-
-    /* Precision Alignment Registration Crosshairs (⊕) - Placed safely in outer margins (Never touches cards) */
-    .reg-mark {
-      position: absolute;
-      width: 6mm;
-      height: 6mm;
-      pointer-events: none;
-      z-index: 15;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .reg-mark-top { top: 4mm; left: 50%; transform: translateX(-50%); }
-    .reg-mark-bottom { bottom: 4mm; left: 50%; transform: translateX(-50%); }
-    .reg-mark-left { left: 4mm; top: 50%; transform: translateY(-50%); }
-    .reg-mark-right { right: 4mm; top: 50%; transform: translateY(-50%); }
-
-    .reg-mark svg {
-      width: 100%;
-      height: 100%;
-      stroke: #94A3B8;
-      stroke-width: 0.5pt;
-    }
-
-    .hide-reg-marks .reg-mark {
-      display: none !important;
-    }
-
-    /* Background Graph Overlay Control */
-    .hide-bg-graph .card-bg-overlay {
-      display: none !important;
-    }
-
-    /* Page Content Grid Container */
-    .a4-grid-container {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-origin: center center;
-    }
-
-    /* Zero-Gap Continuous Cut Grid (Default 8 Cards: 2 cols x 4 rows) */
-    .a4-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, var(--card-print-w, 88.9mm));
-      grid-auto-rows: var(--card-print-h, 50.8mm);
-      gap: 0mm 0mm; /* Zero gap for seamless single-cut */
-      justify-content: center;
-      position: relative;
-    }
-
-    /* Spaced Grid Mode (4mm gap) */
-    .a4-cards-grid.mode-spaced {
-      gap: 4mm 6mm;
-    }
-
-    /* 10 Cards Grid Mode (2 cols x 5 rows) */
-    .a4-cards-grid.mode-10cards {
-      grid-template-columns: repeat(2, var(--card-print-w, 88.9mm));
-      grid-auto-rows: var(--card-print-h, 50.8mm);
-      gap: 0mm 0mm;
-    }
-
-    .print-card-box {
-      width: var(--card-print-w, 88.9mm);
-      height: var(--card-print-h, 50.8mm);
-      position: relative;
-      overflow: hidden;
-      box-sizing: border-box;
-      border: 0.25pt solid #CBD5E1; /* Clean hairline cutting guide */
-      page-break-inside: avoid;
-    }
-
-    .print-card-box.dashed-cut {
-      border: 0.5pt dashed #94A3B8;
-    }
-
-    .print-card-box.no-cut-lines {
-      border: none;
-    }
-
-    .print-card-scaler {
-      width: 540px;
-      height: 308px;
-      transform: scale(var(--card-scale-x, 0.622222), var(--card-scale-y, 0.623377)); /* Exact 88.9mm x 50.8mm / 3.5in x 2.0in */
-      transform-origin: top left;
-      position: absolute;
-      top: 0;
-      left: 0;
-      display: flex;
-    }
-
-    /* Short-Edge / 180° Inverted Rotation Mode for Back Page */
-    .page-inverted-180 {
-      transform: rotate(180deg) !important;
-    }
-
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      .print-overlay, .print-overlay * {
-        visibility: visible;
-      }
-      .print-overlay {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 210mm !important;
-        background: transparent !important;
-        padding: 0 !important;
-        display: block !important;
-        overflow: visible !important;
-      }
-      .print-control-panel, .a4-page-badge {
-        display: none !important;
-      }
-      .a4-sheets-wrapper {
-        gap: 0 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .a4-paper-sheet {
-        box-shadow: none !important;
-        margin: 0 !important;
-        width: 210mm !important;
-        height: 297mm !important;
-        max-width: 210mm !important;
-        max-height: 297mm !important;
-        page-break-after: always;
-        break-after: page;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .a4-paper-sheet.hide-in-print {
-        display: none !important;
-      }
-      @page {
-        size: A4 portrait;
-        margin: 0mm;
-      }
-    }
-  
-    /* WCAG 2.1 AA Keyboard Focus & Mobile Responsiveness Overhaul */
-    :focus-visible {
-      outline: 2px solid #38BDF8 !important;
-      outline-offset: 2px !important;
-    }
-
-    /* Touch Targets (Min 44px) */
-    .btn, .switch-btn, .text-input, .template-card-btn, .print-seg-opt {
-      min-height: 44px;
-    }
-
-    .range-input::-webkit-slider-thumb {
-      width: 22px;
-      height: 22px;
-    }
-
-    /* Mobile Breakdown (<= 900px) */
-    @media (max-width: 900px) {
-      html, body {
-        height: auto;
-        overflow-y: auto;
-      }
-
-      .top-header {
-        height: auto;
-        padding: 8px 16px;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .studio-grid {
-        grid-template-columns: 1fr;
-        height: auto;
-        max-height: none;
-        overflow: visible;
-      }
-
-      .sidebar-pane {
-        max-height: none;
-        height: auto;
-        overflow: visible;
-        order: 2; /* Moves control sidebar below live stage canvas on mobile */
-      }
-
-      .stage-pane {
-        height: auto;
-        min-height: 360px;
-        padding: 24px 12px;
-        order: 1; /* Keeps live preview stage at the top of mobile screen */
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: var(--bg-dark);
-      }
-
-      .card-3d-wrapper {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-      }
-
-      .card-flipper {
-        width: min(540px, 92vw) !important;
-        height: calc(min(540px, 92vw) * (2.0 / 3.5)) !important;
-      }
-    }
-
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/card-studio.css?v=2050.4">
 </head>
 <body>
+  <div class="spectrum-line" aria-hidden="true"></div>
 
-  <!-- Top Header (Ultra-Sleek & Compact) -->
-  <header class="top-header">
-    <div class="brand-wrap">
-      <div class="app-title-box">
-        <h1>Card Studio & Print Engine</h1>
-        <p>10 Enterprise Styles • 9 Light & 1 Dark • ommnomi.in</p>
+  <!-- Header -->
+  <header class="studio-header">
+    <div class="hdr-left">
+      <a href="./" class="omm-plate" aria-label="OmmNoMi Automation LLP">
+        <img src="./assets/ommnomi_logo.png" alt="OmmNoMi Automation LLP" width="980" height="108">
+      </a>
+      <div class="hdr-title">
+        <h1>Card Studio Pro</h1>
+        <p>12 Templates · 300 DPI · Epson L3251 Duplex</p>
       </div>
     </div>
 
-    <div class="header-btns">
-      <a href="https://whardiksharma.in" class="btn btn-secondary" style="padding:4px 12px; font-size:0.76rem; display:flex; align-items:center; gap:6px;">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-        <span>Back to Website</span>
-      </a>
-      <button class="btn btn-print" onclick="openPrintModal()" style="padding:5px 14px; font-size:0.78rem; display:flex; align-items:center; gap:6px;" title="Open Epson L3251 A4 Business Card Print Engine">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>
-        <span>🖨️ Print Cards (A4)</span>
-      </button>
+    <div class="hdr-right">
+      <div class="theme-seg" role="group" aria-label="Studio theme">
+        <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="true" aria-label="Dark mode">☾ <span>Dark</span></button>
+        <button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" aria-label="Light mode">☀ <span>Light</span></button>
+      </div>
+      <a href="./" class="btn btn-secondary">← Portfolio</a>
+      <button type="button" id="btn-open-print" class="btn btn-primary">Print A4 Duplex</button>
     </div>
   </header>
 
-  <!-- Studio Work Area -->
   <div class="studio-grid">
-    
-    <!-- LEFT CONTROLS PANE -->
-    <aside class="sidebar-pane">
-      
-      <!-- 10 Themes Selection Grid (9 Light + 1 Dark) -->
-      <div class="panel-box">
-        <div class="box-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          Select Card Design (9 Light + 1 Dark)
-        </div>
-        <div class="template-selector-grid">
-          
-          <div class="template-card-btn active" onclick="applyTemplate('style-tpl-1', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #FFFDF9 60%, #D97706 60%);"></div>
-            <div class="tpl-info">
-              <h4>1. Warm Ivory</h4>
-              <p>Light • Amber Trim</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-2', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #FFFFFF 60%, #0052FF 60%);"></div>
-            <div class="tpl-info">
-              <h4>2. Platinum Blue</h4>
-              <p>Light • Clean Frame</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-3', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #FFFFFF 60%, #111827 60%);"></div>
-            <div class="tpl-info">
-              <h4>3. Minimalist Luxe</h4>
-              <p>Light • Pure White</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-4', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #F0FDF4 60%, #059669 60%);"></div>
-            <div class="tpl-info">
-              <h4>4. Mint & Emerald</h4>
-              <p>Light • Green Tech</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-5', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #F0F9FF 60%, #0284C7 60%);"></div>
-            <div class="tpl-info">
-              <h4>5. Nordic Frost</h4>
-              <p>Light • Cyan Blue</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-6', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #FFFDF5 60%, #CA8A04 60%);"></div>
-            <div class="tpl-info">
-              <h4>6. Champagne Gold</h4>
-              <p>Light • Luxury Gold</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-7', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #FFFFFF 60%, #000000 60%);"></div>
-            <div class="tpl-info">
-              <h4>7. Swiss Grid</h4>
-              <p>Light • Bauhaus</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-8', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #F8FAFC 50%, #EFF6FF 50%);"></div>
-            <div class="tpl-info">
-              <h4>8. FinTech Split</h4>
-              <p>Light • Two-Tone</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-9', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #FAF5FF 60%, #9333EA 60%);"></div>
-            <div class="tpl-info">
-              <h4>9. Lavender Mist</h4>
-              <p>Light • Lilac Tech</p>
-            </div>
-          </div>
-
-          <div class="template-card-btn" onclick="applyTemplate('style-tpl-10', this)">
-            <div class="tpl-swatch" style="background: linear-gradient(135deg, #0A0A0C 60%, #D4AF37 60%);"></div>
-            <div class="tpl-info">
-              <h4>10. Obsidian Gold</h4>
-              <p>Dark • Cyber Gold</p>
-            </div>
-          </div>
-
-        </div>
+    <!-- Left Controls Sidebar -->
+    <aside class="sidebar" aria-label="Card Customization Controls">
+      <div class="sidebar-tabs" role="tablist" aria-label="Editor sections">
+        <button type="button" role="tab" class="stab" data-stab="style" aria-selected="true">Style</button>
+        <button type="button" role="tab" class="stab" data-stab="details" aria-selected="false">Details</button>
+        <button type="button" role="tab" class="stab" data-stab="media" aria-selected="false">Logos</button>
+        <button type="button" role="tab" class="stab" data-stab="align" aria-selected="false">Align</button>
       </div>
 
-      <!-- Uploads: Profile Photo, Front Logo, Back Logo (3 Separate Fields) -->
-      <div class="panel-box">
-        <div class="box-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-          Upload Photo & Separate Logos
-        </div>
-        <div class="upload-row">
-          <!-- Profile Photo -->
-          <div class="drop-card" title="Upload Profile Picture">
-            <input type="file" id="upload-photo" accept="image/*" onchange="loadPhoto(event)">
-            <img id="thumb-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Avatar">
-            <span class="drop-label">Profile Photo</span>
-          </div>
-
-          <!-- Front Logo -->
-          <div class="drop-card" title="Upload Custom Front Logo">
-            <input type="file" id="upload-front-logo" accept="image/*" onchange="loadFrontLogo(event)">
-            <div style="width:32px; height:32px; background:#0B1019; border-radius:6px; display:flex; align-items:center; justify-content:center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <div class="sidebar-body">
+        <!-- TAB 1: STYLE & PRESETS -->
+        <div class="tab-panel active" data-spanel="style" role="tabpanel">
+          <div class="box">
+            <div class="box-head"><span>1-Click Identity Presets</span><small>Auto-saved</small></div>
+            <div class="preset-grid">
+              <button type="button" class="preset-btn active" data-preset="hardik">
+                <img src="./assets/whardiksharma.png" alt="Hardik Sharma">
+                <span>Hardik</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="nomeshwer">
+                <span class="preset-initials">NS</span>
+                <span>Nomeshwer</span>
+              </button>
+              <button type="button" class="preset-btn" data-preset="blank">
+                <span class="preset-initials" style="background:#475569">+</span>
+                <span>Custom</span>
+              </button>
             </div>
-            <span class="drop-label">Front Logo</span>
           </div>
 
-          <!-- Back Logo -->
-          <div class="drop-card" title="Upload Custom Back Logo">
-            <input type="file" id="upload-back-logo" accept="image/*" onchange="loadBackLogo(event)">
-            <div style="width:32px; height:32px; background:#0B1019; border-radius:6px; display:flex; align-items:center; justify-content:center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          <div class="box">
+            <div class="box-head"><span>12 Card Templates</span><small>10 Light · 2 Dark</small></div>
+            <div class="tpl-grid">
+              <button type="button" class="tpl-btn active" data-tpl="style-tpl-12"><span class="tpl-swatch" style="background:linear-gradient(135deg,#0D1526 55%,#38BDF8 55%)"></span><span class="tpl-info"><strong>Obsidian 2050</strong><span>Dark · Spectrum</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-10"><span class="tpl-swatch" style="background:linear-gradient(135deg,#FFF 50%,#4285F4 50%,#EA4335 80%)"></span><span class="tpl-info"><strong>OmmNoMi Chroma</strong><span>Light · Official</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-11"><span class="tpl-swatch" style="background:linear-gradient(135deg,#0A0A0C 58%,#D4AF37 58%)"></span><span class="tpl-info"><strong>Obsidian Gold</strong><span>Dark · Executive</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-1"><span class="tpl-swatch" style="background:linear-gradient(135deg,#FFFDF9 58%,#D97706 58%)"></span><span class="tpl-info"><strong>Warm Ivory</strong><span>Light · Amber</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-2"><span class="tpl-swatch" style="background:linear-gradient(135deg,#FFF 58%,#0B57D0 58%)"></span><span class="tpl-info"><strong>Platinum Blue</strong><span>Light · Clean</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-3"><span class="tpl-swatch" style="background:linear-gradient(135deg,#FFF 58%,#111827 58%)"></span><span class="tpl-info"><strong>Minimalist Luxe</strong><span>Light · Mono</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-4"><span class="tpl-swatch" style="background:linear-gradient(135deg,#F0FDF4 58%,#059669 58%)"></span><span class="tpl-info"><strong>Mint Emerald</strong><span>Light · Eco Tech</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-5"><span class="tpl-swatch" style="background:linear-gradient(135deg,#F0F9FF 58%,#0284C7 58%)"></span><span class="tpl-info"><strong>Nordic Frost</strong><span>Light · Cyan</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-6"><span class="tpl-swatch" style="background:linear-gradient(135deg,#FFFDF5 58%,#CA8A04 58%)"></span><span class="tpl-info"><strong>Champagne Gold</strong><span>Light · Luxury</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-7"><span class="tpl-swatch" style="background:linear-gradient(135deg,#FFF 58%,#000 58%)"></span><span class="tpl-info"><strong>Swiss Grid</strong><span>Light · Bauhaus</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-8"><span class="tpl-swatch" style="background:linear-gradient(135deg,#F8FAFC 50%,#2563EB 50%)"></span><span class="tpl-info"><strong>FinTech Split</strong><span>Light · Dual</span></span></button>
+              <button type="button" class="tpl-btn" data-tpl="style-tpl-9"><span class="tpl-swatch" style="background:linear-gradient(135deg,#FAF5FF 58%,#673AB7 58%)"></span><span class="tpl-info"><strong>Lavender Mist</strong><span>Light · Purple</span></span></button>
             </div>
-            <span class="drop-label">Back Logo</span>
           </div>
-        </div>
-      </div>
 
-      <!-- Canva-Style Visual Alignment & Size Control Studio -->
-      <div class="panel-box">
-        <div class="box-header" style="justify-content: space-between;">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            Canvas Alignment & Size Studio
-          </div>
-          <button class="btn btn-secondary" style="padding:2px 8px; font-size:0.68rem;" onclick="resetAdjustments()">Reset</button>
-        </div>
-
-        <!-- BACK CARD ALIGNMENT CONTROLS -->
-        <div style="margin-bottom:14px; border-bottom:1px solid rgba(148,163,184,0.15); padding-bottom:12px;">
-          <div style="font-size:0.75rem; font-weight:800; color:#38BDF8; margin-bottom:8px; display:flex; align-items:center; gap:5px;">
-            <span>🔄 Back Side Controls</span>
-          </div>
-          
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Back Logo Height (↕)</span>
-              <span class="tune-slider-val" id="val-back-logo-size">46px</span>
+          <div class="box">
+            <div class="box-head"><span>Backup &amp; Restore Design</span></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="btn-export-json" class="btn btn-secondary btn-sm" style="flex:1">Save .JSON</button>
+              <label for="inp-import-json" class="btn btn-secondary btn-sm" style="flex:1;cursor:pointer">Load .JSON<input id="inp-import-json" type="file" accept="application/json" style="display:none"></label>
             </div>
-            <input type="range" id="slider-back-logo-size" class="range-input" min="15" max="100" value="46" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Back Logo Max Width (↔)</span>
-              <span class="tune-slider-val" id="val-back-logo-w">340px</span>
-            </div>
-            <input type="range" id="slider-back-logo-w" class="range-input" min="60" max="440" value="340" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Back Logo Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-back-logo-y">0px</span>
-            </div>
-            <input type="range" id="slider-back-logo-y" class="range-input" min="-35" max="45" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Back Logo Left / Right (↔)</span>
-              <span class="tune-slider-val" id="val-back-logo-x">0px</span>
-            </div>
-            <input type="range" id="slider-back-logo-x" class="range-input" min="-40" max="40" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Gap Between Logo & Text</span>
-              <span class="tune-slider-val" id="val-back-gap">8px</span>
-            </div>
-            <input type="range" id="slider-back-gap" class="range-input" min="0" max="40" value="8" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Headline & Tagline Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-back-text-y">0px</span>
-            </div>
-            <input type="range" id="slider-back-text-y" class="range-input" min="-35" max="35" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Headline Font Size</span>
-              <span class="tune-slider-val" id="val-back-font-size">1.05rem</span>
-            </div>
-            <input type="range" id="slider-back-font-size" class="range-input" min="75" max="160" value="105" oninput="applyAdjustments()">
-          </div>
-
-          <!-- Address Line Controls -->
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Address Line Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-back-address-y">0px</span>
-            </div>
-            <input type="range" id="slider-back-address-y" class="range-input" min="-30" max="30" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Address Line Left / Right (↔)</span>
-              <span class="tune-slider-val" id="val-back-address-x">0px</span>
-            </div>
-            <input type="range" id="slider-back-address-x" class="range-input" min="-30" max="30" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Address Font Size</span>
-              <span class="tune-slider-val" id="val-back-address-size">0.58rem</span>
-            </div>
-            <input type="range" id="slider-back-address-size" class="range-input" min="45" max="90" value="58" oninput="applyAdjustments()">
-          </div>
-
-          <!-- Back Separator Line Controls -->
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Separator Line Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-back-line-y">0px</span>
-            </div>
-            <input type="range" id="slider-back-line-y" class="range-input" min="-30" max="30" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Separator Line Visibility</span>
-              <span class="tune-slider-val" id="val-back-line-opacity">20%</span>
-            </div>
-            <input type="range" id="slider-back-line-opacity" class="range-input" min="0" max="100" value="20" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Website & Global Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-back-footer-y">0px</span>
-            </div>
-            <input type="range" id="slider-back-footer-y" class="range-input" min="-25" max="25" value="0" oninput="applyAdjustments()">
           </div>
         </div>
 
-        <!-- FRONT CARD ALIGNMENT CONTROLS -->
-        <div>
-          <div style="font-size:0.75rem; font-weight:800; color:#38BDF8; margin-bottom:8px; display:flex; align-items:center; gap:5px;">
-            <span>👤 Front Side Controls</span>
+        <!-- TAB 2: DETAILS & QR -->
+        <div class="tab-panel" data-spanel="details" role="tabpanel">
+          <div class="box">
+            <div class="box-head"><span>Front Side Identity</span></div>
+            <div class="fields">
+              <div class="fg"><label for="inp-name">Full Name</label><input id="inp-name" class="input" type="text"></div>
+              <div class="fg"><label for="inp-badge">Photo Pill</label><input id="inp-badge" class="input" type="text"></div>
+              <div class="fg col-2"><label for="inp-role">Role Title</label><input id="inp-role" class="input" type="text"></div>
+              <div class="fg col-2"><label for="inp-subskills">Specializations</label><input id="inp-subskills" class="input" type="text"></div>
+              <div class="fg col-2"><label for="inp-tags">Tech Tags (comma separated)</label><input id="inp-tags" class="input" type="text"></div>
+            </div>
           </div>
 
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Photo Size Scale</span>
-              <span class="tune-slider-val" id="val-photo-size">100%</span>
+          <div class="box">
+            <div class="box-head"><span>Contact &amp; QR Engine</span></div>
+            <div class="fields">
+              <div class="fg"><label for="inp-email">Email</label><input id="inp-email" class="input" type="email"></div>
+              <div class="fg"><label for="inp-phone">Phone / Handle</label><input id="inp-phone" class="input" type="text"></div>
+              <div class="fg"><label for="inp-website">Website</label><input id="inp-website" class="input" type="text"></div>
+              <div class="fg">
+                <label for="inp-qr-mode">QR Payload</label>
+                <select id="inp-qr-mode" class="select">
+                  <option value="url">Website URL</option>
+                  <option value="vcard">Offline vCard</option>
+                </select>
+              </div>
+              <div class="fg col-2"><label for="inp-qr-link">QR Target Link</label><input id="inp-qr-link" class="input" type="url" placeholder="https://whardiksharma.in"></div>
             </div>
-            <input type="range" id="slider-photo-size" class="range-input" min="60" max="150" value="100" oninput="applyAdjustments()">
           </div>
 
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Photo Left / Right (↔)</span>
-              <span class="tune-slider-val" id="val-photo-x">0px</span>
+          <div class="box">
+            <div class="box-head"><span>Back Side Copy</span></div>
+            <div class="fields">
+              <div class="fg col-2"><label for="inp-headline">Headline</label><input id="inp-headline" class="input" type="text"></div>
+              <div class="fg col-2"><label for="inp-slogan">Mission Line</label><input id="inp-slogan" class="input" type="text"></div>
+              <div class="fg col-2"><label for="inp-address">Office Address</label><input id="inp-address" class="input" type="text"></div>
+              <div class="fg col-2"><label for="inp-global">Region Line</label><input id="inp-global" class="input" type="text"></div>
             </div>
-            <input type="range" id="slider-photo-x" class="range-input" min="-35" max="35" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Photo Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-photo-y">0px</span>
-            </div>
-            <input type="range" id="slider-photo-y" class="range-input" min="-25" max="25" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Front Logo Height (↕)</span>
-              <span class="tune-slider-val" id="val-front-logo-size">24px</span>
-            </div>
-            <input type="range" id="slider-front-logo-size" class="range-input" min="14" max="60" value="24" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Front Logo Max Width (↔)</span>
-              <span class="tune-slider-val" id="val-front-logo-w">220px</span>
-            </div>
-            <input type="range" id="slider-front-logo-w" class="range-input" min="40" max="320" value="220" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Front Logo Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-front-logo-y">0px</span>
-            </div>
-            <input type="range" id="slider-front-logo-y" class="range-input" min="-15" max="20" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Top Line Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-front-top-line-y">0px</span>
-            </div>
-            <input type="range" id="slider-front-top-line-y" class="range-input" min="-15" max="20" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Name & Role Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-front-text-y">0px</span>
-            </div>
-            <input type="range" id="slider-front-text-y" class="range-input" min="-25" max="25" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Tech Tags Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-front-tags-y">0px</span>
-            </div>
-            <input type="range" id="slider-front-tags-y" class="range-input" min="-20" max="20" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Contact Info Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-front-contact-y">0px</span>
-            </div>
-            <input type="range" id="slider-front-contact-y" class="range-input" min="-20" max="20" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Bottom Line Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-front-bottom-line-y">0px</span>
-            </div>
-            <input type="range" id="slider-front-bottom-line-y" class="range-input" min="-20" max="20" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>Front Lines Visibility</span>
-              <span class="tune-slider-val" id="val-front-lines-opacity">25%</span>
-            </div>
-            <input type="range" id="slider-front-lines-opacity" class="range-input" min="0" max="100" value="25" oninput="applyAdjustments()">
-          </div>
-
-          <!-- QR Scanner Adjustments -->
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>QR Scanner Box Size</span>
-              <span class="tune-slider-val" id="val-front-qr-size">66px</span>
-            </div>
-            <input type="range" id="slider-front-qr-size" class="range-input" min="45" max="85" value="66" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>QR Scanner Up / Down (↕)</span>
-              <span class="tune-slider-val" id="val-front-qr-y">0px</span>
-            </div>
-            <input type="range" id="slider-front-qr-y" class="range-input" min="-20" max="20" value="0" oninput="applyAdjustments()">
-          </div>
-
-          <div class="tune-slider-group">
-            <div class="tune-slider-header">
-              <span>QR Scanner Left / Right (↔)</span>
-              <span class="tune-slider-val" id="val-front-qr-x">0px</span>
-            </div>
-            <input type="range" id="slider-front-qr-x" class="range-input" min="-25" max="25" value="0" oninput="applyAdjustments()">
           </div>
         </div>
 
-      </div>
+        <!-- TAB 3: LOGOS & PHOTO -->
+        <div class="tab-panel" data-spanel="media" role="tabpanel">
+          <div class="box">
+            <div class="box-head"><span>Official Logo Selector</span></div>
+            <div class="logo-choice-grid">
+              <button type="button" class="logo-chip active" data-logo-preset="official">OmmNoMi Full</button>
+              <button type="button" class="logo-chip" data-logo-preset="lockup">OmmNoMi Stack</button>
+              <button type="button" class="logo-chip" data-logo-preset="hardik">HS Personal</button>
+            </div>
+            <p style="font-size:0.74rem;color:var(--ink-3);line-height:1.5">Uses the original transparent PNG lockup from <strong>OmmNoMi Automation LLP</strong> — automatically framed on a crisp white plate for dark card templates.</p>
+          </div>
 
-      <!-- Personal & Role Info -->
-      <div class="panel-box">
-        <div class="box-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Personal & Role Details
+          <div class="box">
+            <div class="box-head"><span>Custom Uploads</span></div>
+            <div class="upload-row">
+              <label class="drop-card" for="upload-photo">
+                <input type="file" id="upload-photo" accept="image/*">
+                <img id="thumb-photo" src="./assets/whardiksharma.png" alt="Portrait thumbnail">
+                <span class="drop-label">Portrait</span>
+              </label>
+              <label class="drop-card" for="upload-front-logo">
+                <input type="file" id="upload-front-logo" accept="image/*">
+                <span style="font-family:var(--font-mono);font-size:1.1rem;color:var(--accent)">+</span>
+                <span class="drop-label">Front Logo</span>
+              </label>
+              <label class="drop-card" for="upload-back-logo">
+                <input type="file" id="upload-back-logo" accept="image/*">
+                <span style="font-family:var(--font-mono);font-size:1.1rem;color:var(--om-yellow)">+</span>
+                <span class="drop-label">Back Logo</span>
+              </label>
+            </div>
+          </div>
         </div>
-        <div class="fields-grid">
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" id="inp-name" class="text-input" value="Nomeshwer Sharma" oninput="renderCard()">
+
+        <!-- TAB 4: ALIGNMENT & TUNING -->
+        <div class="tab-panel" data-spanel="align" role="tabpanel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-3)">PRECISION TUNING</span>
+            <button type="button" id="btn-reset-align" class="btn btn-secondary btn-sm">Reset All</button>
           </div>
-          <div class="form-group">
-            <label>Photo Pill Label</label>
-            <input type="text" id="inp-founder-pill" class="text-input" value="FOUNDER" oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Star Role Badge</label>
-            <input type="text" id="inp-role-badge" class="text-input" value="Founder & Automation Architect" oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Sub-Skills / Specializations</label>
-            <input type="text" id="inp-subskills" class="text-input" value="Frappe & ERPNext • AppSheet • Rational Workflows" oninput="renderCard()">
-          </div>
+
+          <details class="tune-group" open>
+            <summary>Front Side Controls</summary>
+            <div class="tune-body">
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-photo-size">Photo Scale</label><span class="tune-val" id="val-photo-size">100%</span></div><input id="slider-photo-size" class="range" type="range" min="60" max="150" value="100"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-photo-x">Photo X</label><span class="tune-val" id="val-photo-x">0px</span></div><input id="slider-photo-x" class="range" type="range" min="-35" max="35" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-photo-y">Photo Y</label><span class="tune-val" id="val-photo-y">0px</span></div><input id="slider-photo-y" class="range" type="range" min="-25" max="25" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-logo-size">Front Logo Height</label><span class="tune-val" id="val-front-logo-size">22px</span></div><input id="slider-front-logo-size" class="range" type="range" min="14" max="54" value="22"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-logo-w">Front Logo Max Width</label><span class="tune-val" id="val-front-logo-w">220px</span></div><input id="slider-front-logo-w" class="range" type="range" min="60" max="320" value="220"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-logo-y">Front Logo Y</label><span class="tune-val" id="val-front-logo-y">0px</span></div><input id="slider-front-logo-y" class="range" type="range" min="-15" max="20" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-top-line-y">Top Line Y</label><span class="tune-val" id="val-front-top-line-y">0px</span></div><input id="slider-front-top-line-y" class="range" type="range" min="-15" max="20" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-text-y">Name &amp; Role Y</label><span class="tune-val" id="val-front-text-y">0px</span></div><input id="slider-front-text-y" class="range" type="range" min="-25" max="25" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-tags-y">Tags Row Y</label><span class="tune-val" id="val-front-tags-y">0px</span></div><input id="slider-front-tags-y" class="range" type="range" min="-20" max="20" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-contact-y">Contact Y</label><span class="tune-val" id="val-front-contact-y">0px</span></div><input id="slider-front-contact-y" class="range" type="range" min="-20" max="20" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-bottom-line-y">Bottom Line Y</label><span class="tune-val" id="val-front-bottom-line-y">0px</span></div><input id="slider-front-bottom-line-y" class="range" type="range" min="-20" max="20" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-lines-opacity">Lines Opacity</label><span class="tune-val" id="val-front-lines-opacity">25%</span></div><input id="slider-front-lines-opacity" class="range" type="range" min="0" max="100" value="25"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-qr-size">QR Size</label><span class="tune-val" id="val-front-qr-size">64px</span></div><input id="slider-front-qr-size" class="range" type="range" min="45" max="84" value="64"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-qr-y">QR Y</label><span class="tune-val" id="val-front-qr-y">0px</span></div><input id="slider-front-qr-y" class="range" type="range" min="-20" max="20" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-front-qr-x">QR X</label><span class="tune-val" id="val-front-qr-x">0px</span></div><input id="slider-front-qr-x" class="range" type="range" min="-25" max="25" value="0"></div>
+            </div>
+          </details>
+
+          <details class="tune-group">
+            <summary>Back Side Controls</summary>
+            <div class="tune-body">
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-logo-size">Back Logo Height</label><span class="tune-val" id="val-back-logo-size">40px</span></div><input id="slider-back-logo-size" class="range" type="range" min="16" max="100" value="40"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-logo-w">Back Logo Max Width</label><span class="tune-val" id="val-back-logo-w">380px</span></div><input id="slider-back-logo-w" class="range" type="range" min="80" max="450" value="380"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-logo-y">Back Logo Y</label><span class="tune-val" id="val-back-logo-y">0px</span></div><input id="slider-back-logo-y" class="range" type="range" min="-35" max="45" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-logo-x">Back Logo X</label><span class="tune-val" id="val-back-logo-x">0px</span></div><input id="slider-back-logo-x" class="range" type="range" min="-40" max="40" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-gap">Logo ↔ Text Gap</label><span class="tune-val" id="val-back-gap">10px</span></div><input id="slider-back-gap" class="range" type="range" min="0" max="40" value="10"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-text-y">Headline Y</label><span class="tune-val" id="val-back-text-y">0px</span></div><input id="slider-back-text-y" class="range" type="range" min="-35" max="35" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-font-size">Headline Size</label><span class="tune-val" id="val-back-font-size">1.06rem</span></div><input id="slider-back-font-size" class="range" type="range" min="75" max="155" value="106"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-address-y">Address Y</label><span class="tune-val" id="val-back-address-y">0px</span></div><input id="slider-back-address-y" class="range" type="range" min="-25" max="25" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-address-x">Address X</label><span class="tune-val" id="val-back-address-x">0px</span></div><input id="slider-back-address-x" class="range" type="range" min="-30" max="30" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-address-size">Address Size</label><span class="tune-val" id="val-back-address-size">0.56rem</span></div><input id="slider-back-address-size" class="range" type="range" min="45" max="85" value="56"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-line-y">Footer Line Y</label><span class="tune-val" id="val-back-line-y">0px</span></div><input id="slider-back-line-y" class="range" type="range" min="-25" max="25" value="0"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-line-opacity">Footer Line Opacity</label><span class="tune-val" id="val-back-line-opacity">22%</span></div><input id="slider-back-line-opacity" class="range" type="range" min="0" max="100" value="22"></div>
+              <div class="tune-row"><div class="tune-row-head"><label for="slider-back-footer-y">Website Row Y</label><span class="tune-val" id="val-back-footer-y">0px</span></div><input id="slider-back-footer-y" class="range" type="range" min="-20" max="20" value="0"></div>
+            </div>
+          </details>
         </div>
       </div>
-
-      <!-- Contact & QR Generator -->
-      <div class="panel-box">
-        <div class="box-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-          Contact Details & QR Target Link
-        </div>
-        <div class="fields-grid">
-          <div class="form-group col-full">
-            <label>QR Code Target Link (Opens URL when scanned)</label>
-            <input type="url" id="inp-qr-link" class="text-input" value="https://ommnomi.in/associate/whardiksharma" placeholder="https://ommnomi.in/associate/whardiksharma" oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Email Address</label>
-            <input type="email" id="inp-email" class="text-input" value="nomeshwer@ommnomi.in" oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Phone Number</label>
-            <input type="text" id="inp-phone" class="text-input" value="+91 98765 43210" oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Website (ommnomi.in)</label>
-            <input type="text" id="inp-website" class="text-input" value="ommnomi.in" oninput="renderCard()">
-          </div>
-        </div>
-      </div>
-
-      <!-- Back Side Content -->
-      <div class="panel-box">
-        <div class="box-header">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-          Back Side: Branding & Headline
-        </div>
-        <div class="fields-grid">
-          <div class="form-group col-full">
-            <label>Headline Line (Centered)</label>
-            <input type="text" id="inp-headline" class="text-input" value="Get back control in your business." oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Tagline / Mission Line</label>
-            <input type="text" id="inp-slogan" class="text-input" value="Engineering self-sustaining, intelligent operational ecosystems." oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Office Address</label>
-            <input type="text" id="inp-address" class="text-input" value="1/1 Village Kalouta, PO Mahunag, Mandi, HP, India 175010" oninput="renderCard()">
-          </div>
-          <div class="form-group col-full">
-            <label>Global Reach Line</label>
-            <input type="text" id="inp-global" class="text-input" value="Global: India • Singapore • USA" oninput="renderCard()">
-          </div>
-        </div>
-      </div>
-
     </aside>
 
-    <!-- RIGHT STAGE: 3D Live Preview -->
-    <main class="stage-pane">
-      
-      <div class="stage-switch">
-        <button id="btn-tab-front" class="switch-btn active" onclick="flipTo(false)">Front Side</button>
-        <button id="btn-tab-back" class="switch-btn" onclick="flipTo(true)">Back Side</button>
-        <button class="btn btn-secondary" style="padding: 4px 12px; font-size: 0.76rem;" onclick="toggleFlip()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 21h5v-5"/></svg>
-          Flip 3D
-        </button>
+    <!-- Right Live 3D Stage -->
+    <main class="stage" aria-label="Live Card Preview">
+      <div class="stage-bar">
+        <button type="button" id="btn-tab-front" class="switch-btn active">Front</button>
+        <button type="button" id="btn-tab-back" class="switch-btn">Back</button>
+        <button type="button" id="btn-flip-3d" class="btn btn-secondary btn-sm">Flip 3D (F)</button>
       </div>
 
-      <!-- 3D Card Object -->
       <div class="card-3d-wrapper">
-        <div id="main-card-element" class="card-flipper style-tpl-1" onclick="toggleFlip()">
-          
-          <!-- ================= CARD FRONT ================= -->
+        <div id="main-card-element" class="card-flipper style-tpl-12 is-dark-card">
+          <!-- FRONT -->
           <div class="card-side side-front">
             <div class="card-accent-stripe"></div>
-            
-            <!-- Graphic Background Pattern (Fills Empty Space Elegantly) -->
+            <div class="card-top-spectrum"></div>
             <div class="card-bg-overlay">
-              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.05;">
-                <defs>
-                  <pattern id="grid-pattern-front" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.8"/>
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid-pattern-front)" />
-                <circle cx="85%" cy="30%" r="90" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4,4"/>
-                <circle cx="85%" cy="30%" r="60" fill="none" stroke="currentColor" stroke-width="1"/>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="opacity:0.06">
+                <defs><pattern id="gf" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="currentColor" stroke-width="0.7"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#gf)"/>
+                <circle cx="86%" cy="28%" r="86" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
               </svg>
             </div>
-
             <div class="card-content-area">
-              
-              <!-- Front Top Bar -->
               <div class="front-top-bar">
-                <div id="front-logo-render-target">
-                  <img src="assets/ommnomi-logo.svg" class="card-brand-logo" alt="OmmNoMi">
-                </div>
-                <div class="top-meta-badge">
-                  <span>★ Enterprise Solutions</span>
-                </div>
+                <div class="card-logo-wrap"><img id="front-logo-img" src="./assets/ommnomi_logo.png" class="card-brand-logo" alt="OmmNoMi Automation LLP"></div>
+                <div class="top-meta-badge">Enterprise Systems</div>
               </div>
-
-              <!-- Front Center Grid (Proportioned & Graphic Rich) -->
               <div class="front-center-grid">
-                
-                <!-- Left: Photo Box -->
                 <div class="photo-wrapper">
-                  <div class="photo-box-border">
-                    <img id="card-photo-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Profile">
-                  </div>
-                  <div class="founder-badge-pill" id="card-founder-pill">FOUNDER</div>
+                  <div class="photo-box-border"><img id="card-photo-img" src="./assets/whardiksharma.png" alt="Profile portrait"></div>
+                  <div class="founder-badge-pill" id="card-founder-pill">R&amp;D LEAD</div>
                 </div>
-
-                <!-- Right: Identity & Tech Tags Stack (No Empty Gaps) -->
                 <div class="identity-stack">
-                  <div class="person-name" id="card-name-text">Nomeshwer Sharma</div>
-                  <div class="badge-star-pill">
-                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    <span id="card-role-text">Founder & Automation Architect</span>
-                  </div>
-                  <div class="subskills-text" id="card-subskills-text">Frappe & ERPNext • AppSheet • Rational Workflows</div>
-                  
-                  <!-- Tech Specialization Badges Strip -->
-                  <div class="tech-tags-strip">
-                    <span class="tech-tag-pill">⚡ ERPNext</span>
-                    <span class="tech-tag-pill">☁️ Workspace</span>
-                    <span class="tech-tag-pill">🤖 AI Automation</span>
-                    <span class="tech-tag-pill">📱 AppSheet</span>
-                  </div>
+                  <div class="person-name" id="card-name-text">Hardik Sharma</div>
+                  <div class="badge-star-pill"><span id="card-role-text">Assistant Developer &amp; Product R&amp;D Lead</span></div>
+                  <div class="subskills-text" id="card-subskills-text">Frappe v16 · AppSheet · Offline PWAs · AI R&amp;D</div>
+                  <div class="tech-tags-strip" id="card-tags-container"></div>
                 </div>
-
               </div>
-
-              <!-- Front Bottom Row -->
               <div class="front-bottom-grid">
                 <div class="contact-lines-box">
-                  <div class="contact-row-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                    <span id="card-email-text">nomeshwer@ommnomi.in</span>
-                  </div>
-                  <div class="contact-row-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <span id="card-phone-text">+91 98765 43210</span>
-                  </div>
+                  <div class="contact-row-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="card-email-text">hardik@ommnomi.in</span></div>
+                  <div class="contact-row-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="card-phone-text">whardiksharma.in</span></div>
                 </div>
-
-                <div class="qr-badge-column">
-                  <div class="qr-white-card">
-                    <div id="qrcode-target"></div>
-                  </div>
-                </div>
+                <div class="qr-white-card"><div id="qrcode-target"></div></div>
               </div>
-
             </div>
           </div>
 
-          <!-- ================= CARD BACK ================= -->
+          <!-- BACK -->
           <div class="card-side side-back">
             <div class="card-accent-stripe"></div>
-            
+            <div class="card-top-spectrum"></div>
             <div class="card-bg-overlay">
-              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.05;">
-                <defs>
-                  <pattern id="grid-pattern-back" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-width="0.8"/>
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid-pattern-back)" />
-                <circle cx="15%" cy="75%" r="70" fill="none" stroke="currentColor" stroke-width="1"/>
+              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="opacity:0.05">
+                <defs><pattern id="gb" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="currentColor" stroke-width="0.7"/></pattern></defs>
+                <rect width="100%" height="100%" fill="url(#gb)"/>
               </svg>
             </div>
-
             <div class="back-content-area">
-              
-              <!-- Unified Center Brand Block (Tight, Natural Space) -->
               <div class="back-hero-brand-group">
-                <div class="back-logo-hero" id="back-logo-render-target">
-                  <img src="assets/ommnomi-logo.svg" id="back-logo-img" class="card-brand-logo-back" alt="OmmNoMi">
-                </div>
-
+                <div class="card-logo-wrap"><img id="back-logo-img" src="./assets/ommnomi_logo.png" class="card-brand-logo-back" alt="OmmNoMi Automation LLP"></div>
                 <div class="back-center-text-group">
-                  <div class="back-headline-text" id="card-headline-text">
-                    Get back control in your business.
-                  </div>
-                  <div class="back-mission-text" id="card-slogan-text">
-                    Engineering self-sustaining, intelligent operational ecosystems.
-                  </div>
+                  <div class="back-headline-text" id="card-headline-text">Get back control in your business.</div>
+                  <div class="back-mission-text" id="card-slogan-text">Engineering self-sustaining, intelligent operational ecosystems.</div>
                 </div>
               </div>
-
-              <!-- Back Bottom Address & Web Matrix (Centered) -->
               <div class="back-footer-centered">
-                <div class="address-col-centered" id="card-address-text">
-                  1/1 Village Kalouta, PO Mahunag, Mandi, HP, India 175010
-                </div>
+                <div class="address-col-centered" id="card-address-text">1/1 Vill. Kalouta, PO Mahunag, Teh. Karsog, Distt. Mandi, HP 175010</div>
                 <div class="back-site-badge-group">
-                  <div class="site-pill" id="card-site-text">ommnomi.in</div>
-                  <div class="global-presence-text" id="card-global-text">Global: India • Singapore • USA</div>
+                  <span class="site-pill" id="card-site-text">ommnomi.in</span>
+                  <span class="global-presence-text" id="card-global-text">Karsog, HP · India · Global</span>
                 </div>
               </div>
-
             </div>
           </div>
-
         </div>
       </div>
 
-      <div class="flip-instruction">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 0 0 0 12h3"/></svg>
-        Click the card or use toolbar to flip between front & back views
+      <div class="export-bar">
+        <button type="button" id="btn-export-front" class="btn btn-secondary btn-sm">Export Front PNG (300 DPI)</button>
+        <button type="button" id="btn-export-back" class="btn btn-secondary btn-sm">Export Back PNG (300 DPI)</button>
+        <button type="button" id="btn-export-vcf" class="btn btn-secondary btn-sm">Download vCard (.vcf)</button>
       </div>
-
+      <p class="stage-hint">Standard 3.5" × 2.0" (88.9 × 50.8 mm) · Click card or press <strong>F</strong> to flip · <strong>Ctrl/⌘+P</strong> for Epson A4 Print</p>
     </main>
   </div>
 
-  <!-- A4 PRINT & DUPLEX MODAL -->
-  <div id="print-sheet-modal" class="print-overlay">
-    
-    <div class="print-control-panel">
-      
-      <!-- Top Action Bar Header -->
-      <div class="print-bar-header" style="border-bottom:1px solid rgba(56,189,248,0.25); padding-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div style="width:42px; height:42px; background:rgba(0,82,255,0.15); border:1.5px solid #38BDF8; border-radius:10px; display:flex; align-items:center; justify-content:center;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>
-          </div>
-          <div>
-            <h3 style="font-size:1.1rem; font-weight:800; color:#fff; display:flex; align-items:center; gap:8px;">
-              Epson L3251 Print Engine
-              <span class="epson-badge">Dedicated Mode</span>
-            </h3>
-            <p style="font-size:0.75rem; color:#94A3B8;">Auto-Configured for Epson EcoTank L3251 • Standard 3.5" × 2.0" Business Cards</p>
-          </div>
+  <!-- EPSON L3251 MANUAL DUPLEX A4 PRINT ENGINE -->
+  <div id="print-sheet-modal" class="print-overlay" role="dialog" aria-modal="true" aria-label="Epson L3251 A4 Print Engine">
+    <div class="print-panel">
+      <div class="print-head">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.12rem;font-weight:700">Epson L3251 Manual Duplex A4 Engine</h2>
+          <p style="font-size:0.74rem;color:#94A3B8">Exact 88.9 × 50.8 mm (3.5" × 2.0") cards with edge registration crosshairs (⊕)</p>
         </div>
-
-        <!-- 2 Primary Action Buttons -->
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-secondary" onclick="closePrintModal()" style="padding:8px 14px; font-size:0.82rem;">✕ Close</button>
-          
-          <button class="btn btn-print" onclick="quickPrintPage(1)" style="padding:9px 18px; font-size:0.86rem; background:#0284C7; border:none; box-shadow:0 4px 14px rgba(2,132,199,0.4);" title="Step 1: Put blank A4 sheet in top tray and print fronts">
-            📄 1. Print Fronts (P1)
-          </button>
-
-          <button class="btn btn-print" onclick="quickPrintPage(2)" style="padding:9px 18px; font-size:0.86rem; background:#D97706; border:none; box-shadow:0 4px 14px rgba(217,119,6,0.4);" title="Step 2: Reload paper top-to-bottom and print backs">
-            📄 2. Print Backs (P2)
-          </button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="btn-close-print" class="btn btn-secondary btn-sm">Close</button>
+          <button type="button" id="btn-print-p1" class="btn btn-primary btn-sm">1. Print Fronts (P1)</button>
+          <button type="button" id="btn-print-p2" class="btn btn-amber btn-sm">2. Print Backs (P2)</button>
+          <button type="button" id="btn-print-both" class="btn btn-green btn-sm">Print Both</button>
         </div>
       </div>
 
-      <!-- Simple Epson Alignment & Paper Reload Mode Bar -->
-      <div style="background:#0B1019; border:1px solid rgba(56, 189, 248, 0.25); border-radius:10px; padding:10px 14px; display:flex; flex-direction:column; gap:10px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-          <!-- Paper Reload Flip Mode Selector -->
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="font-weight:800; color:#38BDF8; font-size:0.78rem;">🔄 Back Side Orientation:</span>
-            <button id="btn-flip-normal" type="button" class="btn btn-secondary active" onclick="setFlipMode('normal')" style="padding:6px 14px; font-size:0.78rem; font-weight:800; background:#0284C7; color:#FFF; border-color:#38BDF8;" title="Seedha Print (Normal 0° - Left to Right Book Flip)">
-              📖 Seedha / Upright (Normal 0°)
-            </button>
-            <button id="btn-flip-inverted" type="button" class="btn btn-secondary" onclick="setFlipMode('inverted')" style="padding:6px 14px; font-size:0.78rem; font-weight:700;" title="Ulta Print (180° Inverted - Top to Bottom Flip)">
-              🔄 Ulta / Inverted (180° Flip)
-            </button>
-          </div>
-
-          <!-- X-Ray Superimpose Preview Toggle -->
-          <div>
-            <button id="btn-xray-toggle" class="btn btn-secondary" onclick="toggleXrayView()" style="padding:5px 12px; font-size:0.75rem; color:#38BDF8; border-color:#38BDF8;">
-              🔍 X-Ray Superimpose View
-            </button>
-          </div>
+      <div class="print-ctrl-bar">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:#38BDF8;font-weight:700">Back Orientation:</span>
+          <button type="button" id="btn-flip-normal" class="btn btn-secondary btn-sm">Seedha 0°</button>
+          <button type="button" id="btn-flip-inverted" class="btn btn-primary btn-sm">Ulta 180°</button>
+          <label for="sel-grid-mode" style="font-family:var(--font-mono);font-size:0.68rem;color:#94A3B8;margin-left:6px">Grid:</label>
+          <select id="sel-grid-mode" class="select" style="min-height:32px;padding:3px 8px;font-size:0.72rem;background:#131A29;color:#F8FAFC">
+            <option value="zero-gap">8 Cards (Single-Cut)</option>
+            <option value="spaced">8 Cards (Spaced)</option>
+            <option value="10cards">10 Cards (2×5)</option>
+          </select>
+          <label for="sel-cut-mode" style="font-family:var(--font-mono);font-size:0.68rem;color:#94A3B8;margin-left:4px">Cut:</label>
+          <select id="sel-cut-mode" class="select" style="min-height:32px;padding:3px 8px;font-size:0.72rem;background:#131A29;color:#F8FAFC">
+            <option value="hairline">Hairline</option>
+            <option value="dashed">Dashed</option>
+            <option value="none">None</option>
+          </select>
+          <button type="button" id="btn-xray" class="btn btn-secondary btn-sm">X-Ray Overlay</button>
         </div>
 
-        <!-- Left / Right & Up / Down Fine Offset Tuning for Epson L3251 -->
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid rgba(148,163,184,0.15); padding-top:8px;">
-          <!-- X Axis -->
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-weight:700; color:#94A3B8; font-size:0.74rem;">↔️ Left/Right (X):</span>
-            <span id="val-print-calib-x" style="font-family:var(--font-mono); font-size:0.74rem; font-weight:800; color:#38BDF8; background:#1E293B; padding:2px 6px; border-radius:4px;">0.0 mm</span>
-            <button type="button" class="btn btn-secondary" onclick="nudgeCalib('x', -1.0)" style="padding:2px 7px; font-size:0.68rem;">◀ -1mm</button>
-            <button type="button" class="btn btn-secondary" onclick="nudgeCalib('x', 1.0)" style="padding:2px 7px; font-size:0.68rem;">+1mm ▶</button>
-          </div>
-
-          <!-- Y Axis -->
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <span style="font-weight:700; color:#94A3B8; font-size:0.74rem;">↕️ Up/Down (Y):</span>
-            <span id="val-print-calib-y" style="font-family:var(--font-mono); font-size:0.74rem; font-weight:800; color:#F59E0B; background:#1E293B; padding:2px 6px; border-radius:4px;">0.0 mm</span>
-            <button type="button" class="btn btn-secondary" onclick="nudgeCalib('y', -1.0)" style="padding:2px 7px; font-size:0.68rem;">▲ -1mm</button>
-            <button type="button" class="btn btn-secondary" onclick="nudgeCalib('y', 1.0)" style="padding:2px 7px; font-size:0.68rem;">+1mm ▼</button>
-          </div>
-
-          <!-- Reset -->
-          <div>
-            <button type="button" class="btn btn-secondary" onclick="resetPrintCalibration()" style="padding:3px 10px; font-size:0.7rem; color:#10B981; font-weight:700;">🎯 Reset Center (0, 0)</button>
-          </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.7rem">
+          <span>X: <strong id="val-calib-x" style="color:#38BDF8">0.0 mm</strong></span>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="x:-1">-1</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="x:-0.5">-0.5</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="x:0.5">+0.5</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="x:1">+1</button>
+          <span style="margin-left:4px">Y: <strong id="val-calib-y" style="color:#FBBF24">0.0 mm</strong></span>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="y:-1">-1</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="y:-0.5">-0.5</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="y:0.5">+0.5</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-nudge="y:1">+1</button>
+          <button type="button" id="btn-reset-calib" class="btn btn-secondary btn-sm">Center (0,0)</button>
         </div>
       </div>
 
-      <!-- Epson L3251 Step-by-Step Illustrated Reload Guide -->
-      <div class="epson-guide-banner">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="font-weight:800; color:#38BDF8; font-size:0.82rem; display:flex; align-items:center; gap:8px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect width="12" height="8" x="6" y="14"></rect></svg>
-            <span>🧭 Epson L3251 Two-Pass Paper Flip & Reload Instructions (Manual Duplex Guide)</span>
-          </div>
-          <span class="epson-badge">Top-Rear Feeder Guide</span>
-        </div>
-
-        <div class="epson-steps-grid">
-          <!-- Step 1 -->
-          <div class="epson-step-card">
-            <div class="epson-step-num">
-              <span>Step 1 • Print Fronts (P1)</span>
-            </div>
-            <div class="epson-step-desc">
-              Place blank A4 sheet in Epson top-rear tray. Click <b>📄 Print Fronts (P1)</b>. The page exits into the front tray with card fronts printed facing UP.
-            </div>
-            <div class="epson-step-diagram">
-              <span>Top Tray ➔ [Blank A4] ➔ Prints Fronts (P1)</span>
-            </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="epson-step-card">
-            <div class="epson-step-num" style="color:#F59E0B;">
-              <span>Step 2 • The Paper Flip (Turn Over)</span>
-            </div>
-            <div class="epson-step-desc">
-              Pick up printed sheet from front tray. <b>Turn it over top-to-bottom</b> (so the blank back is now facing UP / towards you). <b>Keep the top edge at the top!</b>
-            </div>
-            <div class="epson-step-diagram" style="color:#FCD34D;">
-              <span>🔄 Turn Over: Top-to-Bottom (Blank Side UP)</span>
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="epson-step-card">
-            <div class="epson-step-num" style="color:#10B981;">
-              <span>Step 3 • Reload & Print Backs (P2)</span>
-            </div>
-            <div class="epson-step-desc">
-              Slide that top edge straight back into the top feeder. Click <b>📄 Print Backs (P2)</b>. Both sides will print right-side up, with exact cut alignment!
-            </div>
-            <div class="epson-step-diagram" style="color:#34D399;">
-              <span>Top Tray ➔ [Blank Side Faces You] ➔ Print Backs (P2)</span>
-            </div>
-          </div>
-        </div>
-
-        <div style="background:#0F172A; border:1px solid #334155; padding:8px 12px; border-radius:8px; font-size:0.68rem; color:#94A3B8; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <b style="color:#E2E8F0;">⚙️ Browser Print Dialog:</b> 
-            Scale: <b style="color:#38BDF8;">100% (Default)</b> • Margins: <b style="color:#38BDF8;">None / Minimum</b> • Background Graphics: <b style="color:#10B981;">ON</b>
-          </div>
-          <div style="color:#CBD5E1;">
-            💡 <i>Hold printed page up to a window/light to check alignment of outer ⊕ crosshairs!</i>
-          </div>
-        </div>
+      <div class="print-guide-grid">
+        <div class="guide-step"><strong>Step 1 · Print Fronts (P1)</strong>Load blank A4 sheet into Epson top-rear feeder. Scale <b>100%</b>, Margins <b>None</b>, Background Graphics <b>ON</b>.</div>
+        <div class="guide-step"><strong style="color:#FBBF24">Step 2 · Flip Top-to-Bottom</strong>Take printed sheet from front tray, flip top-to-bottom so the blank back faces you, keeping top edge at the top.</div>
+        <div class="guide-step"><strong style="color:#34A853">Step 3 · Print Backs (P2)</strong>Reload into top tray and print Pass 2. Hold up to light to verify outer ⊕ crosshairs; nudge X/Y if offset.</div>
       </div>
-
     </div>
 
-    <!-- A4 Paper Sheets Output (Exact 210mm x 297mm) -->
     <div class="a4-sheets-wrapper">
-      
-      <!-- PAGE 1: FRONTS -->
       <div class="a4-paper-sheet" id="print-sheet-page-1">
         <div class="a4-page-badge">PAGE 1: FRONTS</div>
-        
-        <div class="a4-feed-arrow-banner">
-          <span>⬆ 1. FEED THIS TOP EDGE FIRST INTO PRINTER TOP TRAY ⬆</span>
-        </div>
-        
-        <!-- Registration Crosshairs (⊕) on all 4 Page Edges -->
-        <div class="reg-mark reg-mark-top">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-        <div class="reg-mark reg-mark-bottom">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-        <div class="reg-mark reg-mark-left">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-        <div class="reg-mark reg-mark-right">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-
-        <div class="a4-grid-container" id="grid-container-front">
-          <div class="a4-cards-grid" id="grid-fronts-target"></div>
-        </div>
-
-        <div class="a4-feed-footer-banner">
-          <span>• OMMNOMI A4 DUPLEX PRINT ENGINE • EPSON L3251 PASS 1 •</span>
-        </div>
+        <div class="a4-feed-top">⬆ 1. FEED THIS TOP EDGE FIRST INTO EPSON TOP TRAY ⬆</div>
+        <div class="reg-mark reg-top"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="reg-mark reg-bot"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="reg-mark reg-left"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="reg-mark reg-right"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="a4-grid-container" id="grid-container-front"><div class="a4-cards-grid" id="grid-fronts-target"></div></div>
+        <div class="a4-feed-bot">OMMNOMI AUTOMATION LLP · EPSON L3251 PASS 1</div>
       </div>
 
-      <!-- PAGE 2: BACKS (WITH SUB-MILLIMETER NUDGE & 180° FLIP CAPABILITY) -->
       <div class="a4-paper-sheet" id="print-sheet-page-2">
         <div class="a4-page-badge">PAGE 2: BACKS</div>
-        
-        <div class="a4-feed-arrow-banner">
-          <span>⬆ 2. RELOAD THIS TOP EDGE INTO TOP TRAY (BLANK SIDE FACING YOU) ⬆</span>
-        </div>
-        
-        <!-- Registration Crosshairs (⊕) on all 4 Page Edges -->
-        <div class="reg-mark reg-mark-top">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-        <div class="reg-mark reg-mark-bottom">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-        <div class="reg-mark reg-mark-left">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-        <div class="reg-mark reg-mark-right">
-          <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg>
-        </div>
-
-        <div class="a4-grid-container" id="grid-container-back">
-          <div class="a4-cards-grid" id="grid-backs-target"></div>
-        </div>
-
-        <div class="a4-feed-footer-banner">
-          <span>• OMMNOMI A4 DUPLEX PRINT ENGINE • EPSON L3251 PASS 2 •</span>
-        </div>
+        <div class="a4-feed-top">⬆ 2. RELOAD THIS TOP EDGE (BLANK SIDE FACING YOU) ⬆</div>
+        <div class="reg-mark reg-top"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="reg-mark reg-bot"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="reg-mark reg-left"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="reg-mark reg-right"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="10" fill="none"/><line x1="20" y1="2" x2="20" y2="38"/><line x1="2" y1="20" x2="38" y2="20"/></svg></div>
+        <div class="a4-grid-container" id="grid-container-back"><div class="a4-cards-grid" id="grid-backs-target"></div></div>
+        <div class="a4-feed-bot">OMMNOMI AUTOMATION LLP · EPSON L3251 PASS 2</div>
       </div>
-
     </div>
-
   </div>
 
-  <!-- Pure JS QR Engine -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    // State
-    const state = {
-      name: "Nomeshwer Sharma",
-      founderPill: "FOUNDER",
-      roleBadge: "Founder & Automation Architect",
-      subskills: "Frappe & ERPNext • AppSheet • Rational Workflows",
-      email: "nomeshwer@ommnomi.in",
-      phone: "+91 98765 43210",
-      website: "ommnomi.in",
-      qrLink: "https://ommnomi.in/associate/whardiksharma",
-      headline: "Get back control in your business.",
-      slogan: "Engineering self-sustaining, intelligent operational ecosystems.",
-      address: "1/1 Village Kalouta, PO Mahunag, Mandi, HP, India 175010",
-      global: "Global: India • Singapore • USA",
-      photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
-      frontLogoUrl: null,
-      backLogoUrl: null,
-      currentTheme: "style-tpl-1"
-    };
-
-    // Print & Calibration State
-    const printState = {
-      activeVersion: "v1",
-      flipMode: "inverted", // "normal" | "inverted" (Inverted default for Epson L3251 top-feeder)
-      pageMode: "both",     // "both" | "front" | "back"
-      gridMode: "zero-gap", // "zero-gap" | "spaced" | "10cards"
-      cutLineMode: "hairline", // "hairline" | "dashed" | "none"
-      cardStandard: "standard",
-      bgGraphMode: "clean",
-      regMarksMode: "show",
-      calibX: 0.0, // mm
-      calibY: 0.0  // mm
-    };
-
-    let qrcodeObj = null;
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadSavedPrintCalibration();
-      renderCard();
-      applyAdjustments();
-    });
-
-    // Flip logic
-    function toggleFlip() {
-      const card = document.getElementById('main-card-element');
-      const isFlipped = card.classList.toggle('is-flipped');
-      updateTabBtns(isFlipped);
-    }
-
-    function flipTo(isBack) {
-      const card = document.getElementById('main-card-element');
-      if (isBack) card.classList.add('is-flipped');
-      else card.classList.remove('is-flipped');
-      updateTabBtns(isBack);
-    }
-
-    function updateTabBtns(isBack) {
-      document.getElementById('btn-tab-front').classList.toggle('active', !isBack);
-      document.getElementById('btn-tab-back').classList.toggle('active', isBack);
-    }
-
-    // 10 Templates Selector
-    function applyTemplate(styleClass, elem) {
-      state.currentTheme = styleClass;
-      document.getElementById('main-card-element').className = `card-flipper ${styleClass}`;
-      document.querySelectorAll('.template-card-btn').forEach(b => b.classList.remove('active'));
-      if (elem) elem.classList.add('active');
-
-      if (document.getElementById('print-sheet-modal').classList.contains('is-visible')) {
-        populateA4Grids();
-      }
-    }
-
-    // 3 Separate Upload Handlers (Photo, Front Logo, Back Logo)
-    function loadPhoto(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const r = new FileReader();
-        r.onload = ev => {
-          state.photoUrl = ev.target.result;
-          document.getElementById('card-photo-img').src = state.photoUrl;
-          document.getElementById('thumb-photo').src = state.photoUrl;
-        };
-        r.readAsDataURL(file);
-      }
-    }
-
-    function loadFrontLogo(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const r = new FileReader();
-        r.onload = ev => {
-          state.frontLogoUrl = ev.target.result;
-          updateFrontLogoDisplay();
-        };
-        r.readAsDataURL(file);
-      }
-    }
-
-    function loadBackLogo(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const r = new FileReader();
-        r.onload = ev => {
-          state.backLogoUrl = ev.target.result;
-          updateBackLogoDisplay();
-        };
-        r.readAsDataURL(file);
-      }
-    }
-
-    // Automatic transparent background generator for exact logo (Preserves 100% true aspect ratio)
-    function removeBgFromImage(imgElement, callback) {
-      const naturalW = imgElement.naturalWidth || imgElement.width || 400;
-      const naturalH = imgElement.naturalHeight || imgElement.height || 100;
-
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = naturalW;
-      canvas.height = naturalH;
-
-      // Draw exactly 1:1 without ANY non-uniform scaling or stretching
-      ctx.drawImage(imgElement, 0, 0, naturalW, naturalH);
-      
-      try {
-        const imgData = ctx.getImageData(0, 0, naturalW, naturalH);
-        const d = imgData.data;
-
-        for (let i = 0; i < d.length; i += 4) {
-          const r = d[i];
-          const g = d[i + 1];
-          const b = d[i + 2];
-          const a = d[i + 3];
-          if (a > 0 && r > 238 && g > 238 && b > 238) {
-            const brightness = (r + g + b) / 3;
-            if (brightness > 250) {
-              d[i + 3] = 0;
-            } else {
-              d[i + 3] = Math.round((255 - brightness) * (255 / 17));
-            }
-          }
-        }
-
-        ctx.putImageData(imgData, 0, 0);
-        callback(canvas.toDataURL('image/png'));
-      } catch (e) {
-        callback(imgElement.src);
-      }
-    }
-
-    function updateFrontLogoDisplay() {
-      const frontTarget = document.getElementById('front-logo-render-target');
-      const headerLogo = document.querySelector('.brand-logo-img');
-      const logoSrc = state.frontLogoUrl || "assets/ommnomi-logo.svg";
-
-      if (typeof logoSrc === 'string' && (logoSrc.endsWith('.svg') || logoSrc.startsWith('data:image/svg'))) {
-        if (frontTarget) frontTarget.innerHTML = `<img src="${logoSrc}" class="card-brand-logo" alt="Front Logo">`;
-        if (headerLogo) headerLogo.src = logoSrc;
-      } else {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          removeBgFromImage(img, (transparentDataUrl) => {
-            if (frontTarget) frontTarget.innerHTML = `<img src="${transparentDataUrl}" class="card-brand-logo" alt="Front Logo">`;
-            if (headerLogo) headerLogo.src = transparentDataUrl;
-          });
-        };
-        img.src = logoSrc;
-      }
-    }
-
-    function updateBackLogoDisplay() {
-      const backTarget = document.getElementById('back-logo-render-target');
-      const logoSrc = state.backLogoUrl || "assets/ommnomi-logo.svg";
-
-      if (typeof logoSrc === 'string' && (logoSrc.endsWith('.svg') || logoSrc.startsWith('data:image/svg'))) {
-        if (backTarget) backTarget.innerHTML = `<img src="${logoSrc}" class="card-brand-logo-back" alt="Back Logo">`;
-      } else {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => {
-          removeBgFromImage(img, (transparentDataUrl) => {
-            if (backTarget) backTarget.innerHTML = `<img src="${transparentDataUrl}" class="card-brand-logo-back" alt="Back Logo">`;
-          });
-        };
-        img.src = logoSrc;
-      }
-    }
-
-    function updateLogoDisplay() {
-      updateFrontLogoDisplay();
-      updateBackLogoDisplay();
-    }
-
-    // Canva-Style Visual Alignment & Size Tuning Engine (Full Granular Field Control)
-    function applyAdjustments() {
-      // Back side sliders
-      const backLogoSize = document.getElementById('slider-back-logo-size').value;
-      const backLogoW = (document.getElementById('slider-back-logo-w') ? document.getElementById('slider-back-logo-w').value : 340);
-      const backLogoY = document.getElementById('slider-back-logo-y').value;
-      const backLogoX = document.getElementById('slider-back-logo-x').value;
-      const backGap = document.getElementById('slider-back-gap').value;
-      const backTextY = document.getElementById('slider-back-text-y').value;
-      const backFontSize = document.getElementById('slider-back-font-size').value;
-      const backAddressY = document.getElementById('slider-back-address-y').value;
-      const backAddressX = document.getElementById('slider-back-address-x').value;
-      const backAddressSize = document.getElementById('slider-back-address-size').value;
-      const backLineY = document.getElementById('slider-back-line-y').value;
-      const backLineOpacity = document.getElementById('slider-back-line-opacity').value;
-      const backFooterY = document.getElementById('slider-back-footer-y').value;
-
-      // Front side sliders
-      const photoSize = document.getElementById('slider-photo-size').value;
-      const photoX = document.getElementById('slider-photo-x').value;
-      const photoY = document.getElementById('slider-photo-y').value;
-      const frontLogoSize = document.getElementById('slider-front-logo-size').value;
-      const frontLogoW = (document.getElementById('slider-front-logo-w') ? document.getElementById('slider-front-logo-w').value : 220);
-      const frontLogoY = document.getElementById('slider-front-logo-y').value;
-      const frontTopLineY = document.getElementById('slider-front-top-line-y').value;
-      const frontTextY = document.getElementById('slider-front-text-y').value;
-      const frontTagsY = document.getElementById('slider-front-tags-y').value;
-      const frontContactY = document.getElementById('slider-front-contact-y').value;
-      const frontBottomLineY = document.getElementById('slider-front-bottom-line-y').value;
-      const frontLinesOpacity = document.getElementById('slider-front-lines-opacity').value;
-      const frontQrSize = document.getElementById('slider-front-qr-size').value;
-      const frontQrY = document.getElementById('slider-front-qr-y').value;
-      const frontQrX = document.getElementById('slider-front-qr-x').value;
-
-      // Update Labels
-      document.getElementById('val-back-logo-size').textContent = backLogoSize + 'px';
-      if (document.getElementById('val-back-logo-w')) document.getElementById('val-back-logo-w').textContent = backLogoW + 'px';
-      document.getElementById('val-back-logo-y').textContent = (backLogoY > 0 ? '+' : '') + backLogoY + 'px';
-      document.getElementById('val-back-logo-x').textContent = (backLogoX > 0 ? '+' : '') + backLogoX + 'px';
-      document.getElementById('val-back-gap').textContent = backGap + 'px';
-      document.getElementById('val-back-text-y').textContent = (backTextY > 0 ? '+' : '') + backTextY + 'px';
-      document.getElementById('val-back-font-size').textContent = (backFontSize / 100).toFixed(2) + 'rem';
-      document.getElementById('val-back-address-y').textContent = (backAddressY > 0 ? '+' : '') + backAddressY + 'px';
-      document.getElementById('val-back-address-x').textContent = (backAddressX > 0 ? '+' : '') + backAddressX + 'px';
-      document.getElementById('val-back-address-size').textContent = (backAddressSize / 100).toFixed(2) + 'rem';
-      document.getElementById('val-back-line-y').textContent = (backLineY > 0 ? '+' : '') + backLineY + 'px';
-      document.getElementById('val-back-line-opacity').textContent = backLineOpacity + '%';
-      document.getElementById('val-back-footer-y').textContent = (backFooterY > 0 ? '+' : '') + backFooterY + 'px';
-
-      document.getElementById('val-photo-size').textContent = photoSize + '%';
-      document.getElementById('val-photo-x').textContent = (photoX > 0 ? '+' : '') + photoX + 'px';
-      document.getElementById('val-photo-y').textContent = (photoY > 0 ? '+' : '') + photoY + 'px';
-      document.getElementById('val-front-logo-size').textContent = frontLogoSize + 'px';
-      if (document.getElementById('val-front-logo-w')) document.getElementById('val-front-logo-w').textContent = frontLogoW + 'px';
-      document.getElementById('val-front-logo-y').textContent = (frontLogoY > 0 ? '+' : '') + frontLogoY + 'px';
-      document.getElementById('val-front-top-line-y').textContent = (frontTopLineY > 0 ? '+' : '') + frontTopLineY + 'px';
-      document.getElementById('val-front-text-y').textContent = (frontTextY > 0 ? '+' : '') + frontTextY + 'px';
-      document.getElementById('val-front-tags-y').textContent = (frontTagsY > 0 ? '+' : '') + frontTagsY + 'px';
-      document.getElementById('val-front-contact-y').textContent = (frontContactY > 0 ? '+' : '') + frontContactY + 'px';
-      document.getElementById('val-front-bottom-line-y').textContent = (frontBottomLineY > 0 ? '+' : '') + frontBottomLineY + 'px';
-      document.getElementById('val-front-lines-opacity').textContent = frontLinesOpacity + '%';
-      document.getElementById('val-front-qr-size').textContent = frontQrSize + 'px';
-      document.getElementById('val-front-qr-y').textContent = (frontQrY > 0 ? '+' : '') + frontQrY + 'px';
-      document.getElementById('val-front-qr-x').textContent = (frontQrX > 0 ? '+' : '') + frontQrX + 'px';
-
-      // Set CSS Variables on document root
-      const root = document.documentElement;
-      root.style.setProperty('--back-logo-h', backLogoSize + 'px');
-      root.style.setProperty('--back-logo-w', backLogoW + 'px');
-      root.style.setProperty('--back-logo-y', backLogoY + 'px');
-      root.style.setProperty('--back-logo-x', backLogoX + 'px');
-      root.style.setProperty('--back-gap', backGap + 'px');
-      root.style.setProperty('--back-text-y', backTextY + 'px');
-      root.style.setProperty('--back-font-size', (backFontSize / 100) + 'rem');
-      root.style.setProperty('--back-address-y', backAddressY + 'px');
-      root.style.setProperty('--back-address-x', backAddressX + 'px');
-      root.style.setProperty('--back-address-size', (backAddressSize / 100) + 'rem');
-      root.style.setProperty('--back-line-y', backLineY + 'px');
-      root.style.setProperty('--back-line-opacity', (backLineOpacity / 100).toString());
-      root.style.setProperty('--back-footer-y', backFooterY + 'px');
-
-      root.style.setProperty('--front-photo-scale', (photoSize / 100).toString());
-      root.style.setProperty('--front-photo-x', photoX + 'px');
-      root.style.setProperty('--front-photo-y', photoY + 'px');
-      root.style.setProperty('--front-logo-h', frontLogoSize + 'px');
-      root.style.setProperty('--front-logo-w', frontLogoW + 'px');
-      root.style.setProperty('--front-logo-y', frontLogoY + 'px');
-      root.style.setProperty('--front-top-line-y', frontTopLineY + 'px');
-      root.style.setProperty('--front-top-line-opacity', (frontLinesOpacity / 100).toString());
-      root.style.setProperty('--front-text-y', frontTextY + 'px');
-      root.style.setProperty('--front-tags-y', frontTagsY + 'px');
-      root.style.setProperty('--front-contact-y', frontContactY + 'px');
-      root.style.setProperty('--front-bottom-line-y', frontBottomLineY + 'px');
-      root.style.setProperty('--front-bottom-line-opacity', (frontLinesOpacity / 100).toString());
-      root.style.setProperty('--front-qr-size', frontQrSize + 'px');
-      root.style.setProperty('--front-qr-y', frontQrY + 'px');
-      root.style.setProperty('--front-qr-x', frontQrX + 'px');
-    }
-
-    function resetAdjustments() {
-      document.getElementById('slider-back-logo-size').value = 46;
-      if (document.getElementById('slider-back-logo-w')) document.getElementById('slider-back-logo-w').value = 340;
-      document.getElementById('slider-back-logo-y').value = 0;
-      document.getElementById('slider-back-logo-x').value = 0;
-      document.getElementById('slider-back-gap').value = 8;
-      document.getElementById('slider-back-text-y').value = 0;
-      document.getElementById('slider-back-font-size').value = 105;
-      document.getElementById('slider-back-address-y').value = 0;
-      document.getElementById('slider-back-address-x').value = 0;
-      document.getElementById('slider-back-address-size').value = 58;
-      document.getElementById('slider-back-line-y').value = 0;
-      document.getElementById('slider-back-line-opacity').value = 20;
-      document.getElementById('slider-back-footer-y').value = 0;
-
-      document.getElementById('slider-photo-size').value = 100;
-      document.getElementById('slider-photo-x').value = 0;
-      document.getElementById('slider-photo-y').value = 0;
-      document.getElementById('slider-front-logo-size').value = 24;
-      if (document.getElementById('slider-front-logo-w')) document.getElementById('slider-front-logo-w').value = 220;
-      document.getElementById('slider-front-logo-y').value = 0;
-      document.getElementById('slider-front-top-line-y').value = 0;
-      document.getElementById('slider-front-text-y').value = 0;
-      document.getElementById('slider-front-tags-y').value = 0;
-      document.getElementById('slider-front-contact-y').value = 0;
-      document.getElementById('slider-front-bottom-line-y').value = 0;
-      document.getElementById('slider-front-lines-opacity').value = 25;
-      document.getElementById('slider-front-qr-size').value = 66;
-      document.getElementById('slider-front-qr-y').value = 0;
-      document.getElementById('slider-front-qr-x').value = 0;
-
-      applyAdjustments();
-    }
-
-    // Live Render
-    function renderCard() {
-      state.name = document.getElementById('inp-name').value || "Nomeshwer Sharma";
-      state.founderPill = document.getElementById('inp-founder-pill').value || "FOUNDER";
-      state.roleBadge = document.getElementById('inp-role-badge').value || "Founder & Automation Architect";
-      state.subskills = document.getElementById('inp-subskills').value || "Frappe & ERPNext • AppSheet • Rational Workflows";
-      state.email = document.getElementById('inp-email').value || "nomeshwer@ommnomi.in";
-      state.phone = document.getElementById('inp-phone').value || "+91 98765 43210";
-      state.website = document.getElementById('inp-website').value || "ommnomi.in";
-      state.qrLink = (document.getElementById('inp-qr-link') && document.getElementById('inp-qr-link').value) ? document.getElementById('inp-qr-link').value : "https://ommnomi.in/associate/whardiksharma";
-      state.headline = document.getElementById('inp-headline').value || "Get back control in your business.";
-      state.slogan = document.getElementById('inp-slogan').value || "Engineering self-sustaining, intelligent operational ecosystems.";
-      state.address = document.getElementById('inp-address').value || "1/1 Village Kalouta, PO Mahunag, Mandi, HP, India 175010";
-      state.global = document.getElementById('inp-global').value || "Global: India • Singapore • USA";
-
-      // Apply Front Values
-      document.getElementById('card-name-text').textContent = state.name;
-      document.getElementById('card-founder-pill').textContent = state.founderPill;
-      document.getElementById('card-role-text').textContent = state.roleBadge;
-      document.getElementById('card-subskills-text').textContent = state.subskills;
-      document.getElementById('card-email-text').textContent = state.email;
-      document.getElementById('card-phone-text').textContent = state.phone;
-
-      // Apply Back Values
-      document.getElementById('card-headline-text').textContent = state.headline;
-      document.getElementById('card-slogan-text').textContent = state.slogan;
-      document.getElementById('card-address-text').textContent = state.address;
-      document.getElementById('card-site-text').textContent = state.website;
-      document.getElementById('card-global-text').textContent = state.global;
-
-      // Update Logos & QR
-      updateLogoDisplay();
-      buildQRCode();
-    }
-
-    // High-Resolution Permanent QR Generator for Direct URL Link
-    function buildQRCode() {
-      const qrEl = document.getElementById('qrcode-target');
-      if (!qrEl) return;
-      qrEl.innerHTML = "";
-
-      let targetUrl = (state.qrLink || "").trim();
-      if (!targetUrl) {
-        targetUrl = "https://ommnomi.in/associate/whardiksharma";
-      } else if (!targetUrl.startsWith("http://") && !targetUrl.startsWith("https://")) {
-        targetUrl = `https://${targetUrl}`;
-      }
-
-      const qrImg = document.createElement('img');
-      qrImg.className = "qr-code-img";
-      qrImg.alt = "Scan Profile";
-      qrImg.crossOrigin = "anonymous";
-      
-      const encodedUrl = encodeURIComponent(targetUrl);
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=2&format=svg&data=${encodedUrl}`;
-
-      qrImg.onerror = () => {
-        qrEl.innerHTML = "";
-        try {
-          new QRCode(qrEl, {
-            text: targetUrl,
-            width: 56,
-            height: 56,
-            colorDark: "#000000",
-            colorLight: "#FFFFFF",
-            correctLevel: QRCode.CorrectLevel.H
-          });
-        } catch (err) {
-          console.warn("QR code fallback error:", err);
-        }
-      };
-
-      qrEl.appendChild(qrImg);
-    }
-
-    // ================= EPSON L3251 DEDICATED PRINT ENGINE =================
-
-    function openEpsonL3251MasterMode() {
-      openPrintModal();
-    }
-
-    function setFlipMode(mode) {
-      printState.flipMode = mode;
-      const bInv = document.getElementById('btn-flip-inverted');
-      const bNorm = document.getElementById('btn-flip-normal');
-      if (bInv) {
-        bInv.classList.toggle('active', mode === 'inverted');
-        bInv.style.background = (mode === 'inverted') ? '#0284C7' : '';
-        bInv.style.borderColor = (mode === 'inverted') ? '#38BDF8' : '';
-        bInv.style.color = (mode === 'inverted') ? '#FFF' : '';
-      }
-      if (bNorm) {
-        bNorm.classList.toggle('active', mode === 'normal');
-        bNorm.style.background = (mode === 'normal') ? '#0284C7' : '';
-        bNorm.style.borderColor = (mode === 'normal') ? '#38BDF8' : '';
-        bNorm.style.color = (mode === 'normal') ? '#FFF' : '';
-      }
-      updateBackPageTransform();
-    }
-
-    function openPrintModal() {
-      printState.cardStandard = 'standard';
-      printState.bgGraphMode = 'clean';
-      printState.regMarksMode = 'show';
-      printState.gridMode = 'zero-gap';
-      printState.cutLineMode = 'hairline';
-      printState.pageMode = 'both';
-
-      const root = document.documentElement;
-      root.style.setProperty('--card-print-w', '88.9mm');
-      root.style.setProperty('--card-print-h', '50.8mm');
-      root.style.setProperty('--card-scale-x', '0.622222');
-      root.style.setProperty('--card-scale-y', '0.623377');
-
-      const valX = document.getElementById('val-print-calib-x');
-      const valY = document.getElementById('val-print-calib-y');
-      if (valX) valX.textContent = (printState.calibX > 0 ? '+' : '') + printState.calibX.toFixed(1) + ' mm';
-      if (valY) valY.textContent = (printState.calibY > 0 ? '+' : '') + printState.calibY.toFixed(1) + ' mm';
-
-      const modal = document.getElementById('print-sheet-modal');
-      if (modal) {
-        modal.classList.add('hide-bg-graph');
-        modal.classList.remove('hide-reg-marks', 'xray-mode');
-        modal.classList.add('is-visible');
-      }
-
-      setFlipMode(printState.flipMode || 'normal');
-      setPageMode('both');
-      populateA4Grids();
-    }
-
-    function closePrintModal() {
-      const modal = document.getElementById('print-sheet-modal');
-      if (modal) modal.classList.remove('is-visible', 'xray-mode');
-    }
-
-    function setPageMode(mode) {
-      printState.pageMode = mode;
-      const p1 = document.getElementById('print-sheet-page-1');
-      const p2 = document.getElementById('print-sheet-page-2');
-
-      if (p1 && p2) {
-        if (mode === 'both') {
-          p1.classList.remove('hide-in-preview', 'hide-in-print');
-          p2.classList.remove('hide-in-preview', 'hide-in-print');
-        } else if (mode === 'front') {
-          p1.classList.remove('hide-in-preview', 'hide-in-print');
-          p2.classList.add('hide-in-preview', 'hide-in-print');
-        } else if (mode === 'back') {
-          p1.classList.add('hide-in-preview', 'hide-in-print');
-          p2.classList.remove('hide-in-preview', 'hide-in-print');
-        }
-      }
-    }
-
-    function quickPrintPage(pageNum) {
-      setPageMode(pageNum === 1 ? 'front' : 'back');
-      setTimeout(() => {
-        window.print();
-      }, 120);
-    }
-
-    window.addEventListener('afterprint', () => {
-      setPageMode('both');
-    });
-
-    function nudgeCalib(axis, delta) {
-      if (axis === 'x') {
-        printState.calibX = Math.round((printState.calibX + delta) * 10) / 10;
-        const valX = document.getElementById('val-print-calib-x');
-        if (valX) valX.textContent = (printState.calibX > 0 ? '+' : '') + printState.calibX.toFixed(1) + ' mm';
-      } else {
-        printState.calibY = Math.round((printState.calibY + delta) * 10) / 10;
-        const valY = document.getElementById('val-print-calib-y');
-        if (valY) valY.textContent = (printState.calibY > 0 ? '+' : '') + printState.calibY.toFixed(1) + ' mm';
-      }
-      updateBackPageTransform();
-      savePrintCalibration();
-    }
-
-    function resetPrintCalibration() {
-      printState.calibX = 0.0;
-      printState.calibY = 0.0;
-      const valX = document.getElementById('val-print-calib-x');
-      const valY = document.getElementById('val-print-calib-y');
-      if (valX) valX.textContent = '0.0 mm';
-      if (valY) valY.textContent = '0.0 mm';
-      updateBackPageTransform();
-      savePrintCalibration();
-    }
-
-    function savePrintCalibration() {
-      try {
-        localStorage.setItem('ommnomi_epson_calib', JSON.stringify({
-          x: printState.calibX,
-          y: printState.calibY
-        }));
-      } catch (e) {
-        console.warn("Storage error:", e);
-      }
-    }
-
-    function toggleXrayView() {
-      const modal = document.getElementById('print-sheet-modal');
-      const btn = document.getElementById('btn-xray-toggle');
-      if (!modal) return;
-      const isXray = modal.classList.toggle('xray-mode');
-      if (btn) {
-        btn.classList.toggle('active', isXray);
-        btn.innerHTML = isXray ? '🔍 Exit X-Ray' : '🔍 X-Ray Superimpose View';
-        btn.style.background = isXray ? '#0284C7' : '';
-        btn.style.color = isXray ? '#FFFFFF' : '#38BDF8';
-      }
-    }
-
-
-
-    function loadSavedPrintCalibration() {
-      try {
-        const saved = localStorage.getItem('ommnomi_epson_calib');
-        if (saved) {
-          const cfg = JSON.parse(saved);
-          if (cfg.x !== undefined) {
-            printState.calibX = cfg.x;
-            const valX = document.getElementById('val-print-calib-x');
-            if (valX) valX.textContent = (cfg.x > 0 ? '+' : '') + cfg.x.toFixed(1) + ' mm';
-          }
-          if (cfg.y !== undefined) {
-            printState.calibY = cfg.y;
-            const valY = document.getElementById('val-print-calib-y');
-            if (valY) valY.textContent = (cfg.y > 0 ? '+' : '') + cfg.y.toFixed(1) + ' mm';
-          }
-        }
-      } catch (e) {
-        console.warn("Error loading calibration:", e);
-      }
-    }
-
-    function updateBackPageTransform() {
-      const backContainer = document.getElementById('grid-container-back');
-      if (!backContainer) return;
-
-      const rot = (printState.flipMode === 'inverted') ? 'rotate(180deg)' : '';
-      const trans = `translate(${printState.calibX}mm, ${printState.calibY}mm)`;
-      backContainer.style.transform = `${trans} ${rot}`.trim();
-    }
-
-    // Grid Builder
-    function populateA4Grids() {
-      const frontTarget = document.getElementById('grid-fronts-target');
-      const backTarget = document.getElementById('grid-backs-target');
-
-      if (!frontTarget || !backTarget) return;
-
-      frontTarget.innerHTML = "";
-      backTarget.innerHTML = "";
-
-      const frontGridClass = `a4-cards-grid ${printState.gridMode === 'spaced' ? 'mode-spaced' : (printState.gridMode === '10cards' ? 'mode-10cards' : '')}`;
-      frontTarget.className = frontGridClass;
-      backTarget.className = frontGridClass;
-
-      let frontHTML = document.querySelector('.side-front').innerHTML;
-      let backHTML = document.querySelector('.side-back').innerHTML;
-
-      // If clean background mode is selected, remove the background graph circle & grid SVG from cards
-      if (printState.bgGraphMode === 'clean') {
-        const tempDivFront = document.createElement('div');
-        tempDivFront.innerHTML = frontHTML;
-        const bgFront = tempDivFront.querySelector('.card-bg-overlay');
-        if (bgFront) bgFront.remove();
-        frontHTML = tempDivFront.innerHTML;
-
-        const tempDivBack = document.createElement('div');
-        tempDivBack.innerHTML = backHTML;
-        const bgBack = tempDivBack.querySelector('.card-bg-overlay');
-        if (bgBack) bgBack.remove();
-        backHTML = tempDivBack.innerHTML;
-      }
-
-      const cardCount = (printState.gridMode === '10cards') ? 10 : 8;
-
-      let cutBorderClass = "";
-      if (printState.cutLineMode === 'dashed') cutBorderClass = "dashed-cut";
-      else if (printState.cutLineMode === 'none') cutBorderClass = "no-cut-lines";
-
-      // PAGE 1: Front Cards (Clean bounding box without corner ticks)
-      for (let i = 0; i < cardCount; i++) {
-        const cardFront = document.createElement('div');
-        cardFront.className = `print-card-box ${state.currentTheme} ${cutBorderClass}`;
-        cardFront.innerHTML = `
-          <div class="print-card-scaler ${state.currentTheme}">
-            ${frontHTML}
-          </div>
-        `;
-        frontTarget.appendChild(cardFront);
-      }
-
-      // PAGE 2: Back Cards
-      for (let i = 0; i < cardCount; i++) {
-        const cardBack = document.createElement('div');
-        cardBack.className = `print-card-box ${state.currentTheme} ${cutBorderClass}`;
-        cardBack.innerHTML = `
-          <div class="print-card-scaler ${state.currentTheme}">
-            ${backHTML}
-          </div>
-        `;
-        backTarget.appendChild(cardBack);
-      }
-
-      updateBackPageTransform();
-      setPageMode(printState.pageMode);
-    }
-  </script>
-
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="./assets/js/card-studio.js?v=2050.3" defer></script>
 </body>
 </html>
