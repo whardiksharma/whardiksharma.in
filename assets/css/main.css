@@ -650,11 +650,11 @@ button { background: none; border: none; cursor: pointer; }
 
 /* Live Pure-CSS Visual Simulator Box inside each card */
 .sys-sim {
-  height: 122px; border-radius: 16px; background: var(--inset);
-  border: 1px solid var(--line); padding: 14px; position: relative; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  min-height: 138px; border-radius: 16px; background: var(--inset);
+  border: 1px solid var(--line); padding: 11px 14px 14px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
 }
-.sim-label { position: absolute; top: 9px; right: 12px; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-3); text-transform: uppercase; }
+.sim-label { align-self: flex-end; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-3); text-transform: uppercase; line-height: 1.1; }
 
 /* Sim 1: Multi-Region HRMS Packet Flow */
 .sim-flow { container-type: inline-size; display: flex; align-items: center; justify-content: space-between; position: relative; padding: 0 6px; }
@@ -687,7 +687,7 @@ button { background: none; border: none; cursor: pointer; }
 
 /* Sim 6: RBAC CSV Stream */
 .sim-rbac { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600; }
-.rbac-row { display: flex; justify-content: space-between; padding: 5px 9px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); }
+.rbac-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 5px 9px; border-radius: 6px; background: var(--bg-2); border: 1px solid var(--line); }
 
 .sys-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--ink-3); }
 .sys-top .st-pill { padding: 0.22rem 0.66rem; border-radius: 99px; border: 1px solid var(--cyan); color: var(--cyan); font-weight: 700; font-size: 0.69rem; white-space: nowrap; }
