@@ -34,12 +34,20 @@
     });
   }
 
-  /* Live IST Clock */
+  /* Live 12-Hour IST Clock (AM/PM per India standard) */
   function initClock() {
     const els = document.querySelectorAll("[data-live-ist]");
     const tick = () => {
       let s = "UTC+05:30 IST";
-      try { s = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(new Date()) + " IST"; } catch (_) {}
+      try {
+        s = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(new Date()).toUpperCase() + " IST";
+      } catch (_) {}
       els.forEach(e => { e.textContent = s; });
     };
     tick(); setInterval(tick, 1000);
@@ -252,17 +260,45 @@
 
     const mBtn = document.getElementById("menu-btn");
     const mNav = document.getElementById("mobile-menu");
+    const closeMenu = () => {
+      if (!mBtn || !mNav) return;
+      mBtn.setAttribute("aria-expanded", "false");
+      mNav.classList.remove("open");
+    };
     if (mBtn && mNav) {
       mBtn.addEventListener("click", () => {
         const open = mBtn.getAttribute("aria-expanded") === "true";
         mBtn.setAttribute("aria-expanded", open ? "false" : "true");
         mNav.classList.toggle("open", !open);
       });
-      mNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { mBtn.setAttribute("aria-expanded", "false"); mNav.classList.remove("open"); }));
+      mNav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+      document.addEventListener("click", e => {
+        if (mNav.classList.contains("open") && !mNav.contains(e.target) && !mBtn.contains(e.target)) closeMenu();
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 780) closeMenu();
+      }, { passive: true });
     }
 
     document.getElementById("drawer-bg")?.addEventListener("click", e => { if (e.target.id === "drawer-bg") closeDrawer(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeMenu();
+        return;
+      }
+      // Keyboard Tab focus trap inside open blueprint drawer
+      if (e.key === "Tab") {
+        const bg = document.getElementById("drawer-bg");
+        if (!bg || !bg.classList.contains("open")) return;
+        const focusables = bg.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
 
     // Scroll spy nav (clear highlight when scrolled near top hero)
     const links = document.querySelectorAll(".nav a[href^='#']");

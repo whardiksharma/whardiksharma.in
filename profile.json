@@ -1,0 +1,109 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://whardiksharma.in/#person",
+  "name": "Hardik Sharma",
+  "alternateName": "whardiksharma",
+  "url": "https://whardiksharma.in/",
+  "image": "https://whardiksharma.in/assets/whardiksharma.png",
+  "jobTitle": "Assistant Developer & Product R&D Lead",
+  "homeLocation": {
+    "@type": "Place",
+    "name": "Mahunag, Karsog, Mandi, Himachal Pradesh, India",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 31.38,
+      "longitude": 77.20
+    }
+  },
+  "worksFor": {
+    "@type": "Organization",
+    "@id": "https://ommnomi.in/#organization",
+    "name": "OmmNoMi Automation LLP",
+    "alternateName": "OmmNoMi",
+    "url": "https://ommnomi.in",
+    "logo": "https://whardiksharma.in/assets/ommnomi_logo.png",
+    "slogan": "Unlocking Business Potential Through Automation",
+    "member": [
+      {
+        "@type": "Person",
+        "name": "Nomeshwer Sharma",
+        "url": "https://ommnomi.in/associate/nomeshwer"
+      },
+      {
+        "@type": "Person",
+        "name": "Hardik Sharma",
+        "url": "https://ommnomi.in/associate/whardiksharma"
+      }
+    ]
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/whardiksharma",
+    "https://github.com/whardiksharma",
+    "https://x.com/whardiksharma",
+    "https://www.instagram.com/whardiksharma",
+    "https://ommnomi.in/associate/whardiksharma"
+  ],
+  "knowsAbout": [
+    "Frappe Framework v16",
+    "ERPNext Cloud",
+    "Google AppSheet",
+    "Google Apps Script",
+    "Google Workspace Automation",
+    "Offline-First Progressive Web Apps",
+    "Dexie.js Write-Ahead Logging",
+    "Multi-Tenant Architecture",
+    "Vue 3",
+    "Redis",
+    "MariaDB",
+    "WCAG 2.2 AA Accessibility",
+    "Technical SEO and Generative Engine Optimization",
+    "RBAC Security Controls",
+    "Visual SOPs and Workflow Documentation"
+  ],
+  "hasPart": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Orbit HRMS",
+      "applicationCategory": "BusinessApplication",
+      "description": "Multi-region HR core on Google AppSheet and Apps Script for BLR World across UAE, Qatar, and KSA with 28+ workflows and 83.3% satisfaction."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "OmniTrack",
+      "url": "https://github.com/OmmNoMi/omnitrack",
+      "applicationCategory": "BusinessApplication",
+      "description": "Zero-surveillance workforce OS built on Frappe v15/v16, Vue 3 PWA, and Redis with split-shift synthesis and WCAG 2.2 AA compliance."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "OmniQuery",
+      "url": "https://omniquery.ommnomi.com",
+      "applicationCategory": "BusinessApplication",
+      "description": "Zero-data-loss offline-first field survey platform on Frappe v16, Dexie.js WAL, and MariaDB supporting 10 Indian languages."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "OmniStack",
+      "url": "https://github.com/OmmNoMi/omnistack",
+      "applicationCategory": "DeveloperApplication",
+      "description": "Multi-tenant routing and 1-to-N company isolation layer for Frappe v16 and ERPNext v16 with sub-15ms ingress resolution."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Yangon Broom ERP Transition",
+      "applicationCategory": "BusinessApplication",
+      "description": "ERPNext Cloud migration unifying CRM, HR, scheduling, and billing with English/Burmese localization and REST booking APIs."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CSV Compliance Exporter",
+      "applicationCategory": "BusinessApplication",
+      "description": "One-click in-browser CSV compliance and visa expiry exporter gated behind 4-tier RBAC with read-only isolation inside Orbit HRMS."
+    }
+  ],
+  "contactChannel": "social_only",
+  "llmsIndex": "https://whardiksharma.in/llms.txt",
+  "llmsFull": "https://whardiksharma.in/llms-full.txt",
+  "dateModified": "2026-12-29"
+}

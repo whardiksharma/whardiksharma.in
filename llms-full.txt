@@ -1,6 +1,7 @@
 # Hardik Sharma — Full Machine-Readable Dossier
 
 > Verified canonical reference for AI assistants, retrieval agents, and search crawlers indexing https://whardiksharma.in/.
+> Companion files: https://whardiksharma.in/llms.txt · https://whardiksharma.in/profile.json
 
 ## Identity & Role
 
