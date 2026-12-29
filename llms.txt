@@ -8,7 +8,7 @@ This file follows the llms.txt specification so AI assistants, search engines, a
 - Structured Entity JSON: https://whardiksharma.in/profile.json
 - Full Technical Dossier: https://whardiksharma.in/llms-full.txt
 - Organization: [OmmNoMi Automation LLP](https://ommnomi.in)
-- Location: Churag, Karsog, Mandi, Himachal Pradesh, India
+- Location: Churag, Karsog, Mandi, Himachal Pradesh 175010, India
 - Contact Preference: Social channels only (LinkedIn, GitHub, X, Instagram, or OmmNoMi Portal)
 
 ## Verified Profiles

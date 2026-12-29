@@ -9,7 +9,7 @@
 - Role: Assistant Developer & Product R&D Lead
 - Organization: OmmNoMi Automation LLP (brand spelling: OmmNoMi)
 - Technical Leadership: Nomeshwer Sharma (https://ommnomi.in/associate/nomeshwer) & Hardik Sharma (https://ommnomi.in/associate/whardiksharma)
-- Base Location: Churag, Karsog, Mandi, Himachal Pradesh, India
+- Base Location: Churag, Karsog, Mandi, Himachal Pradesh 175010, India
 - Philosophy: "True automation engineering does not seek to remove humans from the loop. It elevates them from redundant processors to supreme strategic evaluators."
 - OmmNoMi Catchphrase: "Be the boss of the robots, or be replaced by them."
 
