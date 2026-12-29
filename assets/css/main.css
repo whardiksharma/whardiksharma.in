@@ -75,8 +75,8 @@
   100% { transform: translateX(calc(100cqw - 52px)); opacity: 0; }
 }
 @keyframes pulse-halo {
-  0% { transform: scale(0.8); opacity: 0.9; }
-  100% { transform: scale(2.35); opacity: 0; }
+  0% { transform: scale(0.8); opacity: 0.85; }
+  100% { transform: scale(1.45); opacity: 0; }
 }
 @keyframes playhead-move {
   0%, 100% { transform: translateX(0); }
@@ -186,6 +186,7 @@
 /* 3. Base Reset & Accessibility */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html {
+  background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
   overflow-x: clip;
@@ -204,6 +205,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   min-height: 100vh;
+  min-height: 100dvh;
   transition: background-color 0.4s var(--ease), color 0.3s ease;
 }
 body.drawer-open { overflow: hidden; }
@@ -431,14 +433,14 @@ button { background: none; border: none; cursor: pointer; }
 .hero-copy { animation: rise-in 0.85s var(--ease) both; }
 
 .eyebrow-pill {
-  display: inline-flex; align-items: center; gap: 0.55rem;
-  padding: 0.4rem 0.98rem; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: 0.72rem;
+  padding: 0.42rem 1rem; border-radius: 99px;
   background: var(--glass); border: 1px solid var(--line-hi);
   font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
   text-transform: uppercase; color: var(--ink-2); margin-bottom: 1.25rem;
 }
-.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); position: relative; }
-.live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--green); animation: pulse-halo 2.2s ease-out infinite; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); position: relative; flex-shrink: 0; }
+.live-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--green); animation: pulse-halo 2.2s ease-out infinite; }
 
 .hero-title {
   font-family: var(--font-display);
