@@ -148,6 +148,7 @@
   --rim: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --max-w: 1280px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --hdr-top: max(14px, env(safe-area-inset-top, 0px));
 }
 
 [data-theme="light"] {
@@ -188,7 +189,7 @@
 html {
   background: var(--bg);
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: calc(var(--hdr-top) + 78px);
   overflow-x: clip;
   scrollbar-width: thin;
   scrollbar-color: rgba(56, 189, 248, 0.42) transparent;
@@ -220,7 +221,7 @@ button { background: none; border: none; cursor: pointer; }
   background: var(--cyan); color: #031320; font-family: var(--font-mono);
   font-size: 0.8rem; font-weight: 700; padding: 0.7rem 1.2rem; border-radius: 99px;
 }
-.skip-link:focus { top: 16px; }
+.skip-link:focus { top: max(16px, env(safe-area-inset-top, 0px)); }
 
 .wrap { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(1.1rem, 3.5vw, 2.25rem); }
 
@@ -314,13 +315,13 @@ button { background: none; border: none; cursor: pointer; }
 
 /* 6. Floating Liquid Glass Header Dock (Smart auto-hide on scroll down) */
 .site-header {
-  position: fixed; top: max(14px, env(safe-area-inset-top)); left: 0; right: 0; z-index: 900;
+  position: fixed; top: var(--hdr-top); left: 0; right: 0; z-index: 900;
   display: flex; justify-content: center; padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left)); pointer-events: none;
   transition: transform 0.34s var(--ease), opacity 0.26s ease;
   will-change: transform, opacity;
 }
 .site-header.nav-hidden {
-  transform: translate3d(0, calc(-100% - 28px), 0);
+  transform: translate3d(0, calc(-100% - var(--hdr-top) - 14px), 0);
   opacity: 0;
 }
 .site-header.nav-hidden .dock { pointer-events: none; }
@@ -384,7 +385,7 @@ button { background: none; border: none; cursor: pointer; }
 .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .mobile-menu {
-  position: fixed; top: 82px; left: 1rem; right: 1rem; z-index: 890;
+  position: fixed; top: calc(var(--hdr-top) + 70px); left: max(1rem, env(safe-area-inset-left, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); z-index: 890;
   padding: 0.85rem; border-radius: 22px; background: var(--glass-strong);
   border: 1px solid var(--line-hi); backdrop-filter: blur(26px);
   display: none; flex-direction: column; gap: 0.45rem;
@@ -425,7 +426,7 @@ button { background: none; border: none; cursor: pointer; }
 .omm-plate.lg img { height: clamp(24px, 3vw, 36px); }
 
 /* 7. HERO — AUTONOMOUS SYSTEMS CORE STAGE */
-.hero { padding: clamp(5.8rem, 8.5vw, 7.2rem) 0 clamp(2.5rem, 5vw, 4rem); position: relative; }
+.hero { padding: calc(var(--hdr-top) + clamp(4.9rem, 7.6vw, 6.3rem)) 0 clamp(2.5rem, 5vw, 4rem); position: relative; }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(1.5rem, 4vw, 3rem); align-items: center;
@@ -849,7 +850,7 @@ button { background: none; border: none; cursor: pointer; }
 .drawer {
   width: 100%; max-width: 740px; height: 100%; overflow-y: auto;
   background: var(--bg-2); border-left: 1px solid var(--line-hi);
-  padding: clamp(1.5rem, 3.5vw, 2.6rem);
+  padding: max(clamp(1.5rem, 3.5vw, 2.6rem), calc(env(safe-area-inset-top, 0px) + 1rem)) clamp(1.5rem, 3.5vw, 2.6rem) max(clamp(1.5rem, 3.5vw, 2.6rem), env(safe-area-inset-bottom, 0px));
   transform: translateX(40px); transition: transform 0.32s var(--ease);
 }
 .drawer-bg.open .drawer { transform: translateX(0); }
@@ -892,7 +893,7 @@ button { background: none; border: none; cursor: pointer; }
   .dr-snap, .dr-pipe { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 580px) {
-  .hero { padding-top: 6.25rem; }
+  .hero { padding-top: calc(var(--hdr-top) + 5.5rem); }
   .hero-title .kinetic-text { white-space: normal; }
   .hero-ctas { flex-direction: column; align-items: stretch; }
   .hero-ctas .btn { width: 100%; }
