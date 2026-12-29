@@ -822,17 +822,13 @@ button { background: none; border: none; cursor: pointer; }
 .sp-arr { font-family: var(--font-mono); font-size: 0.95rem; color: var(--ink-3); transition: color 0.2s ease, transform 0.2s ease; }
 .sp-card:hover .sp-arr { color: var(--cyan); transform: translate(2px, -2px); }
 
-/* 15. Symmetrical Two-Row Official Footer */
-.site-footer { border-top: 1px solid var(--line); background: var(--glass-strong); padding: 2.2rem 0 1.9rem; margin-top: 2rem; }
-.f-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.f-row + .f-row { margin-top: 1rem; }
-.f-addr { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-2); }
-.f-tag { font-size: 0.86rem; font-style: italic; color: var(--ink-3); }
-.f-socials { display: flex; gap: 0.5rem; }
-.f-soc { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; transition: transform 0.2s ease; }
-.f-soc:hover { transform: translateY(-2px) scale(1.08); }
-.f-legal { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
-.f-legal-top { margin-top: 0; margin-bottom: 1.25rem; padding-top: 0; padding-bottom: 0.95rem; border-top: none; border-bottom: 1px solid var(--line); justify-content: center; text-align: center; }
+/* 15. Compact Symmetrical Two-Row Footer */
+.site-footer { border-top: 1px solid var(--line); background: var(--glass-strong); padding: 1.25rem 0 1.2rem; margin-top: 1.25rem; }
+.f-row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem 1.25rem; flex-wrap: wrap; min-height: 24px; }
+.f-row + .f-row { margin-top: 0.65rem; }
+.f-addr { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ink-2); }
+.f-tag { font-size: 0.84rem; font-style: italic; color: var(--ink-3); }
+.f-copy { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--ink-3); }
 
 /* 16. Slide-Over Blueprint Drawer */
 .drawer-bg {
