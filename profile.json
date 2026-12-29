@@ -9,12 +9,7 @@
   "jobTitle": "Assistant Developer & Product R&D Lead",
   "homeLocation": {
     "@type": "Place",
-    "name": "Mahunag, Karsog, Mandi, Himachal Pradesh, India",
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 31.38,
-      "longitude": 77.2
-    }
+    "name": "Churag, Karsog, Mandi, Himachal Pradesh, India"
   },
   "worksFor": {
     "@type": "Organization",

@@ -9,8 +9,8 @@ window.SITE_DATA = {
     role: "Assistant Developer & Product R&D Lead",
     org: "OmmNoMi",
     orgLegal: "OmmNoMi Automation LLP",
-    base: "Mahunag, Karsog, Mandi, Himachal Pradesh, India",
-    address: "1/1 Vill. Kalouta PO Mahun Teh. Karsog, Distt. Mandi, HP 175010",
+    base: "Churag, Karsog, Mandi, Himachal Pradesh, India",
+    address: "Churag, Karsog, Mandi, Himachal Pradesh, India",
     links: {
       linkedin: "https://www.linkedin.com/in/whardiksharma",
       github: "https://github.com/whardiksharma",
